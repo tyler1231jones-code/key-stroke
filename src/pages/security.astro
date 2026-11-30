@@ -1,0 +1,19 @@
+---
+// The security and build standard statement (KS-POL-05), the public summary
+// of the Keystroke Build Standard. Text in src/content/legal.json.
+import Base from '../layouts/Base.astro';
+import LegalDoc from '../components/LegalDoc.astro';
+import '../styles/pages.css';
+---
+<Base
+  title="Security and build standard"
+  description="How KEYSTROKE protects client data and access, how it builds and checks what it delivers, and what it does and does not claim."
+  page="security"
+  crumbs={[{ name: 'Security', href: '/security' }]}
+>
+  <LegalDoc doc="security" />
+</Base>
+
+<script>
+  import '../scripts/page.ts';
+</script>

@@ -84,6 +84,8 @@ export function llmsIndex(blog: Post[] = []): string {
     `- [How we count keystrokes](${abs('/counting')}): the published counting method.`,
     `- [Privacy policy](${abs('/privacy')})`,
     `- [Website terms of use](${abs('/terms')})`,
+    `- [Security and build standard](${abs('/security')}): how we protect client data and access, how we build and check work, and what we do not claim.`,
+    `- [Client terms of engagement, v1.6](${abs('/legal/client-terms-v1.6.pdf')}): the contract for paid work.`,
     '',
   ].join('\n');
 }

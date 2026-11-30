@@ -29,6 +29,7 @@ export const GET: APIRoute = async () => {
     '/counting',
     '/privacy',
     '/terms',
+    '/security',
   ].map((path) => ({ path }));
   // The blog once a post is published. Drafts never reach an ordinary build.
   if (blog.length) {

@@ -24,6 +24,8 @@ const company = [
   { label: 'Counting method', href: '/counting' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
+  { label: 'Security', href: '/security' },
+  { label: 'Client terms', href: '/legal/client-terms-v1.6.pdf' },
 ]
   .filter((link) => link.href !== '/crew' || crew.length > 0) // Crew once an agent runs for clients
   .filter((link) => link.href !== '/blog' || blog); // the blog once a post is published
@@ -58,7 +60,7 @@ const company = [
     </div>}
     <div class="foot-line">
       <p>{site.origin}{has('location') && <> Based in {site.location}.</>}</p>
-      {minimal && <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>}
+      {minimal && <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/security">Security</a> · <a href="/legal/client-terms-v1.6.pdf">Client terms</a></p>}
       <p>&copy; <span class="fig" data-copy-year>{year}</span> {site.name}</p>
     </div>
   </div>

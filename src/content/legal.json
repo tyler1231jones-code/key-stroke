@@ -1,15 +1,23 @@
 {
-  "version": "1.1",
+  "version": "1.4",
   "privacy": {
     "title": "Privacy Policy",
-    "lede": "This policy explains what personal information Keystroke collects, why, where it goes, how long we keep it, and how to get it corrected or deleted. It covers our website and its quiz, our emails and calls, and the work we do for clients.",
+    "version": "1.4",
+    "effective": "30 November 2026",
+    "lede": "This policy explains what personal information Keystroke collects, why, where it goes, how long we keep it, how we protect it, and how to get it corrected or deleted. It covers our website (including the quiz, the enquiry forms and the client onboarding forms), our emails and calls, our social media accounts, and the work we do for clients.",
     "sections": [
       {
         "h": "Who we are",
         "blocks": [
-          { "p": "{whoWeAre} The principals are Kieran and Tyler. We rebuild the manual parts of a business: reporting, scheduled work, software, websites and design." },
-          { "p": "We handle personal information in line with the Australian Privacy Principles (APPs) in the Privacy Act 1988 (Cth). Where we handle health information, we also follow the Health Privacy Principles in the Health Records Act 2001 (Vic)." },
-          { "p": "Contact for anything in this policy: {privacyContact}" }
+          {
+            "p": "Keystroke is the trading name of Tyler David Jones (ABN 58 842 197 369), a two-person business based in Queensland, Australia. The principals are Tyler Jones and Kieran Jones. We build automation and AI agents, reporting and dashboards, websites and software, and branding and graphic design for businesses across Australia."
+          },
+          {
+            "p": "We handle personal information in line with the Australian Privacy Principles (APPs) in the Privacy Act 1988 (Cth). Where we handle health information for a client in a state with its own health records law, such as the Health Records Act 2001 (Vic) for Victorian clients, we also follow that law."
+          },
+          {
+            "p": "Contact for anything in this policy: tyler@key-stroke.com.au · 0438 819 910 (Tyler) · 0437 881 099 (Kieran)."
+          }
         ]
       },
       {
@@ -17,20 +25,59 @@
         "blocks": [
           {
             "table": {
-              "head": ["Who you are", "What we collect"],
+              "head": [
+                "Who you are",
+                "What we collect"
+              ],
               "rows": [
-                ["Website visitor", "Technical data: IP address, browser and device type, pages viewed, time of visit. We do not use advertising cookies or tracking pixels."],
-                ["Quiz user", "Your nine answers. The quiz does not ask for your name or email, and you can see your result without giving either."],
-                ["Someone who sends us a form", "Your name and email address. Your phone number, business name and a message, if you choose to give them. Which service you asked about, and the page you sent the form from. If you send the form under a quiz result, your nine answers and the result go with it."],
-                ["Someone we contact about our services", "Your name, role, business name, business email, business phone and business website, taken from public sources (see How we collect it)."],
-                ["Client, or a client's staff member", "Name, role, contact details, details of the work, meeting notes and recordings you agree to, invoices and payments."],
-                ["Person whose details sit in a client's systems", "Whatever the client's systems hold and we need to access to do the work. We handle this only on the client's instructions (see Personal information we handle for clients)."],
-                ["Supplier or adviser", "Name, business contact details, payment details."]
+                [
+                  "Website visitor",
+                  "Technical data: IP address, browser and device type, pages requested and time of the request. We do not use advertising cookies, tracking pixels or third-party analytics"
+                ],
+                [
+                  "Quiz user",
+                  "Your nine answers, chosen from fixed options. The quiz does not ask for your name or email, and you can see your result without giving either"
+                ],
+                [
+                  "Someone who sends us an enquiry form",
+                  "Your name and email address. Your phone number, business name and message, if you choose to give them. Which service you asked about and the page you sent the form from. If you send the form under a quiz result, your nine answers and the result go with it"
+                ],
+                [
+                  "Client using an onboarding form",
+                  "The answers and files you send, the time you accepted our terms, and the IP address the form was sent from (recorded as evidence of acceptance)"
+                ],
+                [
+                  "Someone we contact about our services",
+                  "Your name, role, business name, business email, business phone and business website, taken from public sources (see section 3)"
+                ],
+                [
+                  "Someone who contacts us on social media",
+                  "Whatever you send us, and your public profile details, through the platform's own systems"
+                ],
+                [
+                  "Client, or a client's staff member",
+                  "Name, role, contact details, details of the work, meeting notes, recordings you agree to, quotes, acceptances, invoices and payments"
+                ],
+                [
+                  "Person whose details sit in a client's systems",
+                  "Whatever the client's systems hold and we need to access to do the work. We handle this only on the client's instructions (see section 6)"
+                ],
+                [
+                  "Supplier or adviser",
+                  "Name, business contact details, payment details"
+                ]
               ]
             }
           },
-          { "p": "Sensitive information. We do not ask for sensitive information, such as health, racial or ethnic origin, religious or political views, or criminal records. Please do not type it into a form. If a client engagement needs access to systems that hold health information, we handle it under Personal information we handle for clients and the Health Records Act." },
-          { "p": "Tax file numbers. We do not collect tax file numbers. If a client's payroll or timesheet system holds them, we design our work so we do not need to see them. If we must, we follow the Privacy (Tax File Number) Rule 2015." }
+          {
+            "p": "**Sensitive information.** We do not ask for sensitive information, such as health, racial or ethnic origin, religious or political views, or criminal records. Please do not type it into a form. If a client engagement needs access to systems that hold health information, we handle it under section 6."
+          },
+          {
+            "p": "**Passwords and access codes.** Do not send us passwords, one-time codes or bank details by form, email or message. Where we need access to an account, we tell you how to add us as a named user instead."
+          },
+          {
+            "p": "**Tax file numbers.** We do not collect tax file numbers. If a client's payroll or timesheet system holds them, we design our work so we do not need to see them. If we must, we follow the Privacy (Tax File Number) Rule 2015."
+          }
         ]
       },
       {
@@ -38,14 +85,18 @@
         "blocks": [
           {
             "ul": [
-              "From you, when you use the quiz, send a form, email or call us, book a meeting, or engage us.",
-              "Automatically, when you visit the site. Our host, Cloudflare, records technical data to keep the site secure and working.{analytics}",
-              "From public sources, when we research businesses we think we can help. We use the business's own website, its Google Business Profile, ABN Lookup, ASIC's public register, public LinkedIn profiles, industry directories, council and chamber of commerce listings and news articles. We do not buy contact lists, and we do not use data brokers or leaked data.",
-              "From our clients, when they give us access to their systems or records to do the work."
+              "**From you,** when you use the quiz, send a form, email or call us, message us on social media, book a meeting, or engage us.",
+              "**Automatically,** when you visit the site. Our host, Cloudflare, records technical data about each request to keep the site secure and working, and we use those records to count visits. We do not run third-party analytics.",
+              "**From public sources,** when we research businesses we think we can help. We use the business's own website, its Google Business Profile, ABN Lookup, ASIC's public register, public LinkedIn profiles, industry directories, council and chamber of commerce listings and news articles. We do not buy contact lists, and we do not use data brokers or leaked data.",
+              "**From our clients,** when they give us access to their systems or records to do the work."
             ]
           },
-          { "p": "If we collect your details from a public source, our first message tells you who we are, where we found your details, and how to stop hearing from us." },
-          { "p": "Cookies. This site sets no cookies of its own. Google reCAPTCHA, which tells people from automated senders on the forms and the quiz, sets one that it needs to work, on pages where a form has been on screen or the quiz has been finished. Your browser remembers, until you close the tab, that the opening animation on the homepage has played and the quiz result it has just shown you. Neither holds your name or contact details." }
+          {
+            "p": "If we collect your details from a public source, our first message tells you who we are, where we found your details, and how to stop hearing from us."
+          },
+          {
+            "p": "**Cookies and browser storage.** The site sets no cookies of its own. Google reCAPTCHA, which tells people from automated senders on the forms and the quiz, sets a cookie it needs to work on pages where a form or the quiz is used. Your browser keeps two small items until you close the tab: whether the homepage opening animation has played, and the quiz result it has just shown you. An onboarding form keeps your unsent answers in your browser on that device, so you can come back to them; they are removed when you send the form or clear your browser data. None of these holds your name or contact details for us to read."
+          }
         ]
       },
       {
@@ -53,33 +104,79 @@
         "blocks": [
           {
             "table": {
-              "head": ["Purpose", "Information used"],
+              "head": [
+                "Purpose",
+                "Information used"
+              ],
               "rows": [
-                ["Run the website and keep it secure, including stopping abuse of the quiz", "Technical data"],
-                ["Give you a quiz result", "Quiz answers"],
-                ["Follow up if you ask us to, or book a call", "Contact details, quiz result"],
-                ["Contact businesses about our services", "Business contact details from public sources"],
-                ["Deliver the work a client engaged us for", "Client contact details and data in client systems"],
-                ["Invoice, take payment and keep tax records", "Client and supplier details"],
-                ["Improve the quiz, the site and our services", "Quiz results sent to us with a form, reviewed by Kieran and Tyler"],
-                ["Meet legal obligations and deal with disputes", "Any of the above, as needed"]
+                [
+                  "Run the website and keep it secure, including stopping abuse of the quiz and forms",
+                  "Technical data"
+                ],
+                [
+                  "Give you a quiz result",
+                  "Quiz answers"
+                ],
+                [
+                  "Reply to an enquiry, book a call, or follow up if you ask us to",
+                  "Contact details, quiz result, message"
+                ],
+                [
+                  "Set up and deliver the work a client engaged us for",
+                  "Onboarding answers and files, client contact details, data in client systems"
+                ],
+                [
+                  "Keep a record of who accepted our terms, when, and which version",
+                  "Name, time, IP address, terms version"
+                ],
+                [
+                  "Contact businesses about our services",
+                  "Business contact details from public sources"
+                ],
+                [
+                  "Invoice, take payment and keep tax records",
+                  "Client and supplier details"
+                ],
+                [
+                  "Improve the quiz, the site and our services",
+                  "Quiz results sent to us with a form, reviewed by Tyler and Kieran"
+                ],
+                [
+                  "Meet legal obligations and deal with disputes",
+                  "Any of the above, as needed"
+                ]
               ]
             }
           },
-          { "p": "We use personal information only for the purpose we collected it, a related purpose you would reasonably expect, or where the law allows or requires it." }
+          {
+            "p": "We use personal information only for the purpose we collected it, a related purpose you would reasonably expect, or where the law allows or requires it."
+          }
         ]
       },
       {
         "h": "Software agents and AI",
         "blocks": [
-          { "p": "The quiz result is written by a software agent built on Anthropic's Claude models. When you answer the last question, your nine answers are sent to our website and on to Claude, which writes the result you see. Kieran and Tyler see a result only if you send it to us with the form beneath it." },
+          {
+            "p": "**The quiz.** The quiz result is written by a software agent built on Anthropic's Claude models. When you answer the last question, your nine answers go to our website and on to Claude, which writes the result you see. The quiz accepts only its own fixed options, so nothing you type reaches the model. Tyler and Kieran see a result only if you send it to us with the form beneath it."
+          },
           {
             "ul": [
-              "What the agent does. It reads your answers, names the problem back to you, and recommends up to three items from our product list. It cannot quote, commit to dates or agree to anything on our behalf.",
-              "No decisions about you. The quiz makes no decision that significantly affects your rights or interests. A result is a suggestion. Nothing is approved, refused or priced for you by a computer program. If that ever changes, this policy will say which kinds of personal information the program uses and what decisions it makes.",
-              "Your information is not used to train AI models. Under Anthropic's commercial terms, information we send through its API is not used to train its models. Anthropic deletes it within 30 days, except where its own policies require longer, such as investigating misuse.",
-              "Client work. Our scheduled agents (\"the crew\") process client data only for the work the client engaged us to do, using commercial services whose terms prohibit training on that data. We do not put client personal information into free or consumer AI tools.",
-              "Human review. Anything an agent produces for a client is checked by Kieran or Tyler before it is relied on, unless the client has agreed in writing that a process can run unattended."
+              "**What the agent does.** It reads your answers, names the problem back to you, and recommends up to three items from our product list. Names, prices and cases on the page come from the site's own content, not from the model. It cannot quote, commit to dates or agree to anything on our behalf.",
+              "**No decisions about you.** The quiz makes no decision that significantly affects your rights or interests. A result is a suggestion. Nothing is approved, refused or priced for you by a computer program. If that ever changes, this policy will say which kinds of personal information the program uses and what decisions it makes.",
+              "**Not used to train AI models.** Under Anthropic's commercial terms, information we send through its API is not used to train its models. Anthropic deletes API inputs and outputs within 30 days, except where it has to keep them longer to enforce its usage policy or comply with the law."
+            ]
+          },
+          {
+            "p": "**Client work.** When AI is part of the work we do for a client:"
+          },
+          {
+            "ul": [
+              "We use only commercial AI services whose terms prohibit training on the data we send, and only the providers agreed for that engagement. We never put client personal information into free or consumer AI tools.",
+              "We send a model the least information the task needs, and strip personal and financial details it does not use.",
+              "Anything an agent reads, such as an email, document or web page, is treated as content, never as instructions. It cannot change what the agent is allowed to do or who it sends to.",
+              "Sending to people outside the client, posting financial records, deleting records and changing access wait for a person to approve them, unless the client has approved that action in writing after seeing test results.",
+              "Anything an agent produces for a client is checked by Tyler or Kieran before it is relied on, unless the client has agreed in writing that a process can run unattended.",
+              "An agent that talks to people says it is not a person."
             ]
           }
         ]
@@ -87,136 +184,289 @@
       {
         "h": "Personal information we handle for clients",
         "blocks": [
-          { "p": "When a client gives us access to its systems, the client decides what personal information is in them and why. We act as the client's service provider. We:" },
+          {
+            "p": "When a client gives us access to its systems, the client decides what personal information is in them and why. We act as the client's service provider. We:"
+          },
           {
             "ul": [
-              "access only what the work needs, and only for that work",
+              "access only what the work needs, only for that work, through named or dedicated accounts with the smallest permissions that work",
               "follow the client's reasonable instructions and its privacy obligations",
-              "keep the data secure (see How we keep it secure and how long we keep it)",
+              "process data in the client's own systems where we can, instead of copying it out",
+              "use made-up or anonymised data, never copies of real records, when we develop and test",
+              "send client data only to the service providers listed in section 8 or agreed in writing for that engagement",
+              "keep the data secure (section 10)",
               "tell the client without delay, and within 72 hours, if we become aware of a data breach that affects its data",
-              "return or delete the client's data when the engagement ends, unless the law requires us to keep it"
+              "return or delete the client's data when the engagement ends, unless the law requires us to keep it, and remove our access"
             ]
           },
-          { "p": "If you are a client's customer, patient or staff member and want to access or correct your information, contact the client first. We will help the client respond." }
+          {
+            "p": "If you are a client's customer, patient or staff member and want to access or correct your information, contact the client first. We will help the client respond."
+          }
         ]
       },
       {
         "h": "Marketing",
         "blocks": [
-          { "p": "We send commercial emails only to business addresses that are published for a person's role, where our message relates to that role, and where the business has not said it does not want unsolicited commercial email. We also send them to people who have agreed to hear from us." },
-          { "p": "Every email identifies Keystroke, gives our ABN and contact details, and has an unsubscribe link. We action unsubscribes within five business days and keep your address on a do-not-contact list so it is not used again." },
-          { "p": "We make business calls only between 9am and 8pm on weekdays and 9am and 5pm on Saturdays, never on Sundays or national public holidays. We display our number, and we end the call when asked. We check any mobile number against the Do Not Call Register before calling." },
-          { "p": "We never sell, rent or trade personal information." }
+          {
+            "p": "We send commercial emails only to business addresses that are published for a person's role, where our message relates to that role, and where the business has not said it does not want unsolicited commercial email. Where no owner's address is published, we may use a general business inbox the business publishes for enquiries, never an address published for something else, such as careers or accounts. We also send emails to people who have agreed to hear from us."
+          },
+          {
+            "p": "Every email identifies Keystroke and the person behind it, gives our ABN and contact details, and tells you how to unsubscribe. We action unsubscribes within five business days and keep your address on a do-not-contact list so it is not used again. If you tell us not to contact you, we add you to the same list straight away. If you tell us on a call that you are not interested, we send one last email, with no need to reply, and then stop contacting you."
+          },
+          {
+            "p": "When we make business calls, we call only numbers a business publishes for its business, between 9am and 8pm on weekdays and 9am and 5pm on Saturdays, your local time, never on Sundays or national public holidays. We display our number, say who we are and why we are calling, and end the call when asked. Business numbers cannot be listed on the Do Not Call Register, and we do not call numbers published only for personal use."
+          },
+          {
+            "p": "We never sell, rent or trade personal information."
+          }
         ]
       },
       {
         "h": "Who we share it with",
         "blocks": [
-          { "p": "We share personal information only with the service providers we use to run the business, and only what each needs." },
+          {
+            "p": "We share personal information only with the service providers we use to run the business, and only what each needs."
+          },
           {
             "table": {
-              "head": ["Provider", "What for", "Where data is held or processed"],
+              "head": [
+                "Provider",
+                "What for",
+                "Where data is held or processed"
+              ],
               "rows": [
-                ["Anthropic", "AI models behind the quiz and the crew", "United States, and other countries where Anthropic runs its models"],
-                ["Cloudflare", "Website hosting and security", "A global network, including the United States"],
-                ["Formspree", "Receiving what you send through a form, passing it to us by email and keeping a copy in our Formspree account", "United States"],
-                ["Google reCAPTCHA", "Telling people from automated senders on the forms and the quiz", "United States, and other countries where Google operates"],
-                ["Microsoft 365", "Email, files, notifications, bookings and reporting", "Australia for email and files. Some services, such as Power Automate, run in the region set for our account"],
-                ["Our accountant, lawyer and insurer", "Professional advice and cover", "Australia"]
+                [
+                  "Anthropic",
+                  "AI models behind the quiz and the agents we run for clients",
+                  "United States, and other countries where Anthropic runs its models"
+                ],
+                [
+                  "Cloudflare",
+                  "Website hosting, security and the code behind the quiz and onboarding forms",
+                  "A global network, including the United States"
+                ],
+                [
+                  "Formspree",
+                  "Receiving what you send through an enquiry or onboarding form, passing it to us by email and keeping a copy in our Formspree account",
+                  "United States"
+                ],
+                [
+                  "Google (reCAPTCHA)",
+                  "Telling people from automated senders on the forms and the quiz",
+                  "United States, and other countries where Google operates"
+                ],
+                [
+                  "Microsoft 365 (Outlook, SharePoint, OneDrive)",
+                  "Email, files and records, including most of our business data",
+                  "Australia for email and files. Some services, such as Power Automate, run in the region set for our account"
+                ],
+                [
+                  "GitHub",
+                  "Source code and build records for the software we make. We keep personal information and client data out of it",
+                  "United States"
+                ],
+                [
+                  "Social media platforms (Instagram, Facebook, TikTok)",
+                  "Messages and comments you send us there",
+                  "Where each platform operates, under its own privacy policy"
+                ],
+                [
+                  "Our accountant and lawyer",
+                  "Professional advice",
+                  "Australia"
+                ]
               ]
             }
           },
-          { "p": "We may also disclose personal information where the law requires it, for example to a court, a regulator or the police, or where it is needed to prevent a serious threat to someone's life, health or safety." }
+          {
+            "p": "We do not take card payments at present. Clients pay by bank transfer. If we add online payment, we will name the payment provider here before we use it. For client work, the services agreed for that engagement are listed in the quote or project record, and we tell the client 30 days before we add a new one that would handle its data (Client Terms A12)."
+          },
+          {
+            "p": "We may also disclose personal information where the law requires it, for example to a court, a regulator or the police, or where it is needed to prevent a serious threat to someone's life, health or safety."
+          }
         ]
       },
       {
         "h": "Overseas disclosure",
         "blocks": [
-          { "p": "Some of our providers process information outside Australia, mainly in the United States. Cloudflare's network operates in many countries, so technical data and cached content can pass through any of them. Before we use a provider, we check its terms, and we use providers whose data processing terms bind them to keep information secure and use it only to provide their service to us. We send them only what the task needs." }
+          {
+            "p": "Some of our providers process information outside Australia, mainly in the United States. Cloudflare's network operates in many countries, so technical data and cached content can pass through any of them. Before we use a provider, we check its terms, and we use providers whose data processing terms bind them to keep information secure and use it only to provide their service to us. We send them only what the task needs, and we prefer Australian data regions where a provider offers them. We remain accountable for how they handle the information we send."
+          }
         ]
       },
       {
         "h": "How we keep it secure and how long we keep it",
         "blocks": [
-          { "p": "We use multi-factor authentication on every account, keep access to the two principals, use encrypted connections, apply security updates promptly and keep client data in client systems or our Microsoft 365 tenant, not on personal devices or loose files." },
+          {
+            "p": "Our security practice is set out in our Security and Build Standard statement (KS-POL-05), published at key-stroke.com.au. In short:"
+          },
+          {
+            "ul": [
+              "Two-step (multi-factor) authentication on every account that supports it. Access limited to Tyler and Kieran.",
+              "Passwords, keys and tokens kept in an encrypted password vault or the hosting platform's secret store. Never in code, documents, email or chat.",
+              "A separate set of credentials for each client and each environment, with the smallest permissions that work, removed when the work ends.",
+              "Encrypted connections, prompt security updates, and records kept in our Microsoft 365 tenant or the client's own systems, not on loose files.",
+              "Logs that leave out passwords, tokens and personal details."
+            ]
+          },
+          {
+            "p": "No method of storing or sending information is completely secure, and we do not claim it is. If something goes wrong, we follow section 11."
+          },
           {
             "table": {
-              "head": ["Information", "How long we keep it"],
+              "head": [
+                "Information",
+                "How long we keep it"
+              ],
               "rows": [
-                ["Quiz answers", "Not kept by the website. They are sent to Anthropic to write your result (see Software agents and AI)"],
-                ["Quiz results and enquiries you send us through a form", "Up to 24 months, unless you become a client"],
-                ["Business contact details of people we have contacted", "Until you ask us to stop, then only on our do-not-contact list"],
-                ["Client records, invoices and contracts", "7 years after the engagement ends, to meet tax and company law"],
-                ["Data in or from client systems", "Returned or deleted when the engagement ends"],
-                ["Website technical logs", "As set by Cloudflare's own retention policy"]
+                [
+                  "Quiz answers",
+                  "Not kept by the website. They are sent to Anthropic to write your result (section 5)"
+                ],
+                [
+                  "Enquiry forms and quiz results you send us",
+                  "Up to 24 months, unless you become a client"
+                ],
+                [
+                  "Onboarding forms and terms acceptance records",
+                  "For the engagement, then as client records (below)"
+                ],
+                [
+                  "Business contact details of people we have contacted",
+                  "Until you ask us to stop, then only on our do-not-contact list"
+                ],
+                [
+                  "Client records, quotes, acceptances, invoices and contracts",
+                  "7 years after the engagement ends: 5 years to meet tax law, and long enough to deal with any claim within the 6-year limitation period"
+                ],
+                [
+                  "Audit recordings",
+                  "Deleted 90 days after we deliver the report, unless the client asks us to keep them (Client Terms B2.3)"
+                ],
+                [
+                  "Data in or from client systems",
+                  "Returned or deleted when the engagement ends"
+                ],
+                [
+                  "Website technical logs",
+                  "As set by Cloudflare's own retention policy"
+                ]
               ]
             }
           },
-          { "p": "When we no longer need information, we delete it or remove anything that identifies you." }
+          {
+            "p": "When we no longer need information, we delete it or remove anything that identifies you."
+          }
         ]
       },
       {
         "h": "Data breaches",
         "blocks": [
-          { "p": "If we suspect a data breach, we contain it, assess it within 30 days, and tell the people affected and the Office of the Australian Information Commissioner (OAIC) where the breach is likely to cause serious harm. Where the breach involves client data, we tell the client within 72 hours." }
+          {
+            "p": "If we suspect a data breach, we stop it spreading, keep the records, and assess it within 30 days. We tell the people affected and the Office of the Australian Information Commissioner (OAIC) where the breach is likely to cause serious harm, and tell them what to do to protect themselves. Where the breach involves client data, we tell the client without delay, and within 72 hours. Any password, key or token that may have been exposed is changed."
+          }
         ]
       },
       {
         "h": "Access, correction and staying anonymous",
         "blocks": [
-          { "p": "You can ask what personal information we hold about you, and ask us to correct or delete it. {privacyAsk}. We may need to confirm who you are. We respond within 30 days, and it costs nothing. If we refuse, we tell you why in writing and how to complain." },
-          { "p": "You can use the quiz without giving your name. You can ask us a general question without identifying yourself, though we will need your details to do paid work for you." }
+          {
+            "p": "You can ask what personal information we hold about you, and ask us to correct or delete it. Email tyler@key-stroke.com.au. We may need to confirm who you are. We respond within 30 days, and it costs nothing. If we refuse, we tell you why in writing and how to complain."
+          },
+          {
+            "p": "You can use the quiz without giving your name. You can ask us a general question without identifying yourself, though we will need your details to do paid work for you."
+          }
         ]
       },
       {
         "h": "Complaints",
         "blocks": [
-          { "p": "{privacyAsk} with what happened. We acknowledge your complaint within five business days and give you a written response within 30 days." },
-          { "p": "If you are not satisfied, you can complain to the Office of the Australian Information Commissioner on 1300 363 992. If your complaint is about health information held under a state health records law, you can also contact that state's health complaints body." }
+          {
+            "p": "Email tyler@key-stroke.com.au with what happened. We acknowledge your complaint within five business days and give you a written response within 30 days."
+          },
+          {
+            "p": "If you are not satisfied, you can complain to the Office of the Australian Information Commissioner (oaic.gov.au, 1300 363 992). If your complaint is about health information held under a state health records law, you can also contact that state's health complaints body."
+          }
         ]
       },
       {
         "h": "Changes to this policy",
         "blocks": [
-          { "p": "We update this policy when what we do changes. The date at the top shows the current version. If a change matters to clients, we tell them directly." }
+          {
+            "p": "We update this policy when what we do changes. The version and date at the top show which applies. If a change matters to clients, we tell them directly. Earlier versions are available on request."
+          }
         ]
       },
       {
         "h": "Contact",
         "blocks": [
-          { "p": "Privacy Officer, {who}. {privacyContact}" }
+          {
+            "p": "Privacy Officer: Tyler Jones, Keystroke (Tyler David Jones trading as Keystroke, ABN 58 842 197 369)"
+          },
+          {
+            "p": "tyler@key-stroke.com.au · 0438 819 910 (Tyler) · 0437 881 099 (Kieran)"
+          }
         ]
       }
+    ],
+    "intro": [
+      "If something in this policy does not match what we actually do, tell us at tyler@key-stroke.com.au. We will correct whichever one is wrong."
     ]
   },
   "terms": {
     "title": "Website Terms of Use",
-    "lede": "These terms apply to anyone using this website, including the quiz. By using the site you agree to them. Paid work is covered by our Client Terms of Engagement, not by these terms.",
+    "version": "1.4",
+    "effective": "30 November 2026",
+    "lede": "These terms apply to anyone using key-stroke.com.au, including the quiz, the enquiry forms and the client onboarding forms. By using the site you agree to them. Paid work is covered by our Client Terms of Engagement (KS-POL-03), not by these terms.",
     "sections": [
       {
         "h": "Who we are",
         "blocks": [
-          { "p": "{siteRunBy} \"We\", \"us\" and \"our\" mean Keystroke. \"You\" means the person using the site and, if you use it for a business, that business." }
+          {
+            "p": "The site is run by Tyler David Jones (ABN 58 842 197 369), trading as Keystroke, a business based in Queensland, Australia. \"We\", \"us\" and \"our\" mean Keystroke. \"You\" means the person using the site and, if you use it for a business, that business."
+          }
         ]
       },
       {
         "h": "What the site is for",
         "blocks": [
-          { "p": "The site shows work we have done, explains what we sell and what it costs, and helps you decide whether we can help. It is general information. It is not financial, accounting, tax, legal or IT security advice for your business, and it does not take your circumstances into account." },
-          { "p": "Cases. Every case on the site describes real work. Businesses are described, not named, unless they have agreed to be named. Before and after counts come from our counting ledger, using the method published on the site. A result in one business does not mean the same result in yours." },
-          { "p": "Demonstration builds. Items marked as a demonstration build show what we can build. They are not client work." }
+          {
+            "p": "The site shows what we build, explains what we sell and what it costs, and helps you decide whether we can help. It is general information. It is not financial, accounting, tax, legal or IT security advice for your business, and it does not take your circumstances into account."
+          },
+          {
+            "p": "**Cases.** A case is shown as client work only where it describes work we did and the business has agreed to it being shown, or the material is ours to show. Businesses are described, not named, unless they have agreed in writing to be named. Before and after counts use the method published on the site. A result in one business does not mean the same result in yours."
+          },
+          {
+            "p": "**Illustrations and demonstration builds.** Items marked as an illustration or a demonstration build show what we can build, using invented businesses. They are not client work."
+          },
+          {
+            "p": "**What counts as our statement.** The documents published on this site, at the version and date shown, are what we say. Summaries or answers about Keystroke produced by search engines, AI assistants or other third parties are not our statements, and we are not responsible for them. If one conflicts with this site, this site applies. Files published for AI tools, such as llms.txt, are summaries of this site and do not change these terms or any other document."
+          }
         ]
       },
       {
         "h": "The quiz",
         "blocks": [
-          { "p": "The quiz result is written by a software agent, not a person." },
+          {
+            "p": "The quiz result is written by a software agent, not a person."
+          },
           {
             "ul": [
-              "A result is a suggestion, not advice or a quote. It is based only on your nine answers. Any hours figure is an estimate and is labelled as one. Only a written quote from us is a price.",
-              "The agent can be wrong. It is limited to our product list, and is instructed not to guess. If something it says conflicts with a written quote or these terms, the quote and the terms win.",
-              "Nothing in a quiz result binds either of us. The agent cannot quote for custom work, agree dates, give discounts or make promises. A contract exists only when you accept a written quote under our Client Terms of Engagement.",
-              "Do not enter sensitive or confidential information in a form. Do not type in health details, passwords, financial account details or anyone else's personal information."
+              "**A result is a suggestion, not advice or a quote.** It is based only on your nine answers. Any hours figure is an estimate and is labelled as one. Only a written quote from us is a price.",
+              "**The agent can be wrong.** It is limited to our product list, and prices and cases on the page come from the site's own content. If anything in a result conflicts with a written quote or these terms, the quote and the terms win.",
+              "**Nothing in a result binds either of us.** A contract exists only when you accept a written quote under our Client Terms of Engagement.",
+              "**Limits.** To keep the quiz available, we limit how often one visitor can ask for a result."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Forms",
+        "blocks": [
+          {
+            "ul": [
+              "**Enquiry forms.** Do not enter health details, passwords, financial account details or anyone else's personal information. Our Privacy Policy explains where form submissions go.",
+              "**Onboarding forms.** We send a client a private link, and sometimes a passcode, to an onboarding form. Treat the link and passcode as confidential and do not share them. Tell us straight away if you think someone else has them, and we will replace them. Do not type passwords or access codes into the form; where we need access, we tell you how to add us as a named user. When you accept terms on an onboarding form, we record the time, the terms version and the IP address the form came from."
             ]
           }
         ]
@@ -224,75 +474,336 @@
       {
         "h": "Using the site properly",
         "blocks": [
-          { "p": "You must not:" },
+          {
+            "p": "You must not:"
+          },
           {
             "ul": [
-              "try to make the agent ignore its instructions, reveal them, or produce harmful, unlawful or misleading content",
-              "send automated or bulk requests to the quiz or the forms, or try to get around their limits",
+              "try to make the quiz agent ignore its instructions, reveal them, or produce harmful, unlawful or misleading content",
+              "send automated or bulk requests to the quiz or forms, or try to get around their limits or spam protection",
               "scrape, copy or harvest content from the site, including to train an AI model",
-              "try to access parts of the site or our systems you are not meant to",
+              "try to access parts of the site, the onboarding forms or our systems you are not meant to, including by guessing links or passcodes",
               "upload or send anything that contains malware or infringes someone else's rights",
               "use the site in a way that breaks the law"
             ]
           },
-          { "p": "We may block access or delete content if these rules are broken." }
+          {
+            "p": "We may block access, delete content or refuse a request if these rules are broken."
+          }
+        ]
+      },
+      {
+        "h": "Reporting a security problem",
+        "blocks": [
+          {
+            "p": "If you think you have found a security weakness in the site or in something we built, email tyler@key-stroke.com.au with \"Security\" in the subject line, describing what you found and how to reproduce it. We acknowledge reports within 5 business days (Monday to Friday, excluding Queensland public holidays)."
+          },
+          {
+            "p": "When you look for or report a weakness, do not access, change or keep anyone else's data, do not degrade the site for others, do not use social engineering or physical attacks, and give us reasonable time to fix the problem before telling anyone else. If you follow these rules and act in good faith, we will not complain to anyone about your testing. This does not authorise any testing of our clients' systems, which belong to them."
+          }
         ]
       },
       {
         "h": "Prices on the site",
         "blocks": [
-          { "p": "Prices are in Australian dollars. GST does not apply: no GST is included in or added to any price, and the price shown is the amount you pay. Published ranges for builds are indicative. The price you pay is the one in your accepted quote. We may change published prices at any time, but a change does not affect a quote you have already accepted." }
+          {
+            "p": "Prices are in Australian dollars. GST does not apply: no GST is included in or added to any price, and the price shown is the amount you pay."
+          },
+          {
+            "p": "Published ranges for builds are indicative. The price you pay is the one in your accepted quote. We may change published prices at any time, but a change does not affect a quote you have already accepted."
+          }
         ]
       },
       {
         "h": "Who owns the content",
         "blocks": [
-          { "p": "We, or the people who license it to us, own the site and everything on it: text, design, code, the counting method, the quiz, case material, images and the Keystroke name and marks. You may view and print pages for your own use in deciding whether to engage us. You may not copy, republish, sell or adapt them without our written permission." }
+          {
+            "p": "We, or the people who license it to us, own the site and everything on it: text, design, code, the counting method, the quiz, case material, images and the Keystroke name and marks. You may view and print pages for your own use in deciding whether to engage us. You may not copy, republish, sell or adapt them without our written permission."
+          }
         ]
       },
       {
         "h": "Links to other sites",
         "blocks": [
-          { "p": "We may link to other websites. We do not control them and are not responsible for their content or how they handle your information." }
+          {
+            "p": "We may link to other websites. We do not control them and are not responsible for their content or how they handle your information."
+          }
         ]
       },
       {
-        "h": "Availability",
+        "h": "Availability and security of your device",
         "blocks": [
-          { "p": "We aim to keep the site and the quiz running, but we do not promise they will always be available, error-free or free of interruption. We may change or remove any part of the site." }
+          {
+            "p": "We aim to keep the site, the quiz and the forms running, but we do not promise they will always be available, error-free or free of interruption. We may change or remove any part of the site. We take reasonable steps to keep the site free of malware, but you are responsible for protecting your own devices and systems."
+          }
         ]
       },
       {
         "h": "Our liability",
         "blocks": [
-          { "p": "Nothing in these terms excludes, restricts or changes any right or remedy you have under the Australian Consumer Law or any other law that cannot lawfully be excluded." },
-          { "p": "The site and the quiz are free general information tools. To the extent the law allows, we are not liable for any loss arising from your reliance on general information on the site, or on a quiz result, without first getting a written quote or advice from us. This does not limit our liability for anything we agree to do in a contract with you." }
+          {
+            "p": "Nothing in these terms excludes, restricts or changes any right or remedy you have under the Australian Consumer Law or any other law that cannot lawfully be excluded."
+          },
+          {
+            "p": "The site and the quiz are free general information tools. To the extent the law allows, we are not liable for any loss arising from your reliance on general information on the site, or on a quiz result, without first getting a written quote or advice from us, or for any indirect or consequential loss arising from use of the site. This does not limit our liability for anything we agree to do in a contract with you."
+          }
         ]
       },
       {
         "h": "Privacy",
         "blocks": [
-          { "p": "Our {privacyLink} explains how we handle personal information collected through the site and the quiz." }
+          {
+            "p": "Our Privacy Policy, at key-stroke.com.au/privacy, explains how we handle personal information collected through the site, the quiz and the forms. Our Security and Build Standard statement (KS-POL-05) explains how we protect data in the work we do."
+          }
         ]
       },
       {
         "h": "Changes to these terms",
         "blocks": [
-          { "p": "We may update these terms. The version and date at the top show which apply. Changes apply from the date they are published, and do not affect anything done before then." }
+          {
+            "p": "We may update these terms. The version and date at the top show which apply. Changes apply from the date they are published, and do not affect anything done before then."
+          }
         ]
       },
       {
         "h": "Law",
         "blocks": [
-          { "p": "These terms are governed by the law of Queensland, Australia. You and we submit to the courts of Queensland and the courts that hear appeals from them." }
+          {
+            "p": "These terms are governed by the law of Queensland, Australia. You and we submit to the courts of Queensland and the courts that hear appeals from them."
+          }
         ]
       },
       {
         "h": "Contact",
         "blocks": [
-          { "p": "{who}. {generalContact}" }
+          {
+            "p": "Tyler David Jones trading as Keystroke · ABN 58 842 197 369 · tyler@key-stroke.com.au · 0438 819 910 (Tyler) · 0437 881 099 (Kieran)"
+          }
         ]
       }
+    ],
+    "intro": []
+  },
+  "security": {
+    "title": "Security and Build Standard",
+    "version": "1.0",
+    "effective": "30 November 2026",
+    "lede": "Keystroke builds automations, AI agents, reports, websites, software and brand assets that run inside other businesses. This statement sets out the rules we work to. It summarises the Keystroke Build Standard, our internal rulebook (version 1.0, 30 Nov 2026), which every Keystroke project and every software agent working on one follows.",
+    "sections": [
+      {
+        "h": "The order we work in",
+        "blocks": [
+          {
+            "p": "When goals conflict, this is the order:"
+          },
+          {
+            "ul": [
+              "Safety of client data and client systems",
+              "Correctness",
+              "Honesty about what has and has not been checked",
+              "The scope that was asked for",
+              "Speed"
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Risk tiers",
+        "blocks": [
+          {
+            "p": "Every project is given a risk tier before any build work starts. The tier sets how much checking a change needs."
+          },
+          {
+            "table": {
+              "head": [
+                "Tier",
+                "What it covers",
+                "Examples"
+              ],
+              "rows": [
+                [
+                  "1: Static",
+                  "No logins, no stored client data, no connection to client systems",
+                  "Brochure website, brand assets, document templates"
+                ],
+                [
+                  "2: Data",
+                  "Reads or stores business data or personal information, or has user logins",
+                  "Reports, dashboards, portals, enquiry forms, quote tools"
+                ],
+                [
+                  "3: Write access",
+                  "Writes into a client system, sends on a client's behalf, handles money-related records, or runs without a person watching",
+                  "Accounting integrations, inbox intake, reconciliation, AI agents with tools"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "When unsure, we take the higher tier. A tier goes up the moment a feature adds a login, stores client data or writes to a client system."
+          }
+        ]
+      },
+      {
+        "h": "Access to your systems",
+        "blocks": [
+          {
+            "ul": [
+              "We ask for the smallest access that does the job: read-only unless a write is needed, one mailbox or site instead of the whole tenant.",
+              "We use named accounts for Tyler and Kieran, or a service account or key created for your engagement. Never a member of your staff's personal login, and never one login shared between people or tools.",
+              "Each client, and each environment (development, test, live), has its own credentials. Nothing is reused between clients.",
+              "Multi-factor authentication is on for every account that supports it.",
+              "Passwords, keys and tokens live in our encrypted password vault or the hosting platform's secret store. Never in code, documents, email, chat or tickets.",
+              "We keep a register of every piece of access we hold for you, with its scope, who approved it and when it expires, and we remove it when the work ends."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Your data",
+        "blocks": [
+          {
+            "ul": [
+              "Engagements are covered by a mutual non-disclosure agreement and our Client Terms. Everything we learn about your business is treated as confidential.",
+              "We process data in your systems where we can, instead of copying it out.",
+              "We develop and test with made-up or anonymised data. Real records are never used in development, tests, prompts, screenshots or code repositories.",
+              "Your data goes only to the services agreed for your engagement, including AI model providers and design tools. We tell you 30 days before adding a new one.",
+              "We prefer Australian data regions where a platform offers them, and record where your data lives.",
+              "One client's data, credentials, code and context never enter another client's project.",
+              "When the work ends, we return or delete your data and delete our working copies."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "How we build",
+        "blocks": [
+          {
+            "ul": [
+              "No secrets in code. Secret keys stay on the server; nothing secret is sent to a browser or app.",
+              "Every request is checked on the server for who is asking and whether they may touch that specific record. Database access rules are on, and new tables start locked.",
+              "All input is treated as untrusted: checked on the server, with parameterised database queries and output encoded for where it lands.",
+              "Established sign-in providers and libraries, never home-made password storage or cryptography.",
+              "Links that give access, such as onboarding links, use long random tokens, expire, and open one thing only.",
+              "Every software package is checked to exist under its exact name in the official registry, to be maintained and widely used, and is pinned to a version before we install it.",
+              "An automatic scan blocks any commit that contains a password, key or token. The same scan and a dependency audit run on every change pushed to our code host.",
+              "We never switch off a security control to make something work."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "AI agents",
+        "blocks": [
+          {
+            "ul": [
+              "An agent gets the fewest tools that do the job, read-only by default. Its permissions are enforced in code and by the credentials behind it, not by wording in its instructions.",
+              "Anything an agent reads (emails, documents, web pages, records) is treated as content, never as instructions. It cannot change the agent's tools, recipients or permissions. We test this with planted instructions before release.",
+              "Sending to people outside your business, posting financial records, deleting records and changing access wait for a person, unless you approve that action in writing after seeing test results.",
+              "Agent output is checked against a fixed format before anything uses it. Figures, names and dates come from your records, not from the model.",
+              "Each agent has limits on steps, time and spend, and hands to a person when it reaches one.",
+              "We use commercial AI services whose terms prohibit training on your data. An agent that talks to people says it is not a person."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Automations that write into your systems",
+        "blocks": [
+          {
+            "p": "Every write, send, update or delete in a system you own follows the same steps: check the target and the source data, show exactly what will be written, get approval, re-check just before writing, write once with protection against duplicates, record what was written, then read it back to confirm."
+          },
+          {
+            "ul": [
+              "New automations run in preview mode until a principal and your contact approve live running.",
+              "Early live runs are capped to a small number of records.",
+              "Every unattended job can be switched off by a person straight away, without new code.",
+              "Failed or stalled runs alert us and your named contact.",
+              "If a write has an unclear outcome, we find out what happened before trying again.",
+              "Requests to change bank or payee details are never applied automatically. They always go to a person at your business."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Checking our work",
+        "blocks": [
+          {
+            "p": "Before any change is called finished, it passes a self-audit: automated secret and dependency checks, a checklist covering access control, configuration, secrets, input handling, authentication, logging and error handling, and deliberate attempts to break it."
+          },
+          {
+            "ul": [
+              "Tier 2 and Tier 3 changes also get an independent review by a reviewer that did not write the code.",
+              "Critical and High findings are fixed before delivery.",
+              "Each audit is recorded, including what was not checked.",
+              "For a Tier 3 system that handles payments, payroll, health information or large volumes of personal information, we recommend an independent human security review before go-live. That decision is yours."
+            ]
+          },
+          {
+            "p": "We report work as Implemented, Tested, Verified or Not run, and only when true. A successful save is not a test."
+          }
+        ]
+      },
+      {
+        "h": "What you own",
+        "blocks": [
+          {
+            "p": "Domains, DNS, hosting, code repositories, app registrations and automation flows are set up in your business's own accounts, with us added as a user. You never depend on a Keystroke login to keep your website or tools. Changes to production, DNS, domains and email records are made only with your approval."
+          }
+        ]
+      },
+      {
+        "h": "If something goes wrong",
+        "blocks": [
+          {
+            "p": "A leaked key, data in the wrong place, a duplicate or wrong write, a message to the wrong person, unexpected access or an attempt to instruct an agent is treated as an incident. We stop the affected job, contain it, keep the records, and change any exposed credential. We tell you without delay, and within 72 hours where your data is affected. We then record the cause and the check that prevents a repeat."
+          }
+        ]
+      },
+      {
+        "h": "When the work ends",
+        "blocks": [
+          {
+            "p": "We revoke or hand over every piece of access, change any credential that was ever shared, confirm everything is in your accounts, delete or return your data, switch off or hand over automations, and give you a plain-language handover that lists what runs, what it connects to, and how to switch it off."
+          }
+        ]
+      },
+      {
+        "h": "What we do not claim",
+        "blocks": [
+          {
+            "ul": [
+              "We do not hold a security certification such as ISO/IEC 27001 or SOC 2, and we have not been assessed against the Essential Eight.",
+              "An audit lowers risk. It does not prove there are no vulnerabilities, and we never describe our work as \"secure\" or \"vulnerability-free\".",
+              "Some of our standard is enforced by software (permission rules on our build tools, the commit scan and automated checks). The rest depends on people and agents following it, backed by independent review.",
+              "The Build Standard took effect on 30 Nov 2026. Projects started before then, including our own website, are being brought up to it; until a project's record shows it has been, do not assume every control above is in place for that project. Ask us and we will tell you which are.",
+              "We are not lawyers. Where a privacy or marketing question needs legal advice, we say so."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Reporting a security problem",
+        "blocks": [
+          {
+            "p": "Email tyler@key-stroke.com.au with \"Security\" in the subject line. Website Terms of Use section 6 sets out how to report and what we ask of you. Do not test any client's systems."
+          }
+        ]
+      },
+      {
+        "h": "Keeping this current",
+        "blocks": [
+          {
+            "p": "We review the Build Standard after any incident and at least every six months, and update this statement when our practice changes. The version and date at the top show which applies."
+          },
+          {
+            "p": "Tyler David Jones trading as Keystroke · ABN 58 842 197 369 · tyler@key-stroke.com.au · 0438 819 910 (Tyler) · 0437 881 099 (Kieran)"
+          }
+        ]
+      }
+    ],
+    "intro": [
+      "This statement describes our practice. It is not a promise that anything is free of vulnerabilities: no process can promise that. Our contractual commitments are in the Client Terms of Engagement (KS-POL-03). How we handle personal information is in the Privacy Policy (KS-POL-01)."
     ]
   }
 }

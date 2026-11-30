@@ -35,6 +35,8 @@ pnpm-debug.log*
 # the internal business documents, anything that holds personal details, and
 # notes that describe unpublished pricing.
 *.pdf
+# Published legal documents are public by design.
+!public/legal/*.pdf
 *.docx
 *.zip
 HANDOVER.md
