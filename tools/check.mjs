@@ -377,10 +377,10 @@ for (const { where, page } of built) {
     const m = text.match(word);
     if (m) fail(where, `banned word "${m[0]}" outside an approved copy bank line`);
   }
-  // The privacy policy and the terms are the principals' own legal wording.
-  // They may name the ledger, demonstration builds and software agents; they
-  // still may not print TODO.
-  const legalDoc = /^(privacy|terms)(\.html|\/|$)/.test(where);
+  // The privacy policy, the terms and the security statement are the
+  // principals' own legal wording. They may name the ledger, demonstration
+  // builds and software agents; they still may not print TODO.
+  const legalDoc = /^(privacy|terms|security)(\.html|\/|$)/.test(where);
   // The products pages print the catalogue (catalogue.json) word for word,
   // and it keeps "Not a person." on the two crew products.
   const catalogue = /^products(\.html|\/)/.test(where);
