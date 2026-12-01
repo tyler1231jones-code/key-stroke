@@ -140,6 +140,11 @@ export function postHtml(post: Post, opts: { feed?: boolean } = {}): string {
 
 export const personId = (p: Person): string => abs(`${personHref(p)}`);
 
+// A person's photo: src/assets/people/<id>.jpg, .png or .webp, named after their id in people.json.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.{jpg,jpeg,png,webp}', { eager: true });
+export const photoOf = (p: Person): ImageMetadata | undefined =>
+  Object.entries(photos).find(([path]) => path.split('/').pop()?.replace(/\.\w+$/, '') === p.id)?.[1].default;
+
 function personNode(p: Person) {
   return { '@type': 'Person', '@id': personId(p), name: p.name, jobTitle: p.role, url: abs(personHref(p)), worksFor: { '@id': ORG } };
 }
@@ -210,12 +215,19 @@ export function blogSchema(list: Post[]) {
   };
 }
 
-/** The two principals, for the About page. */
-export function peopleSchema() {
-  return people.map((p) => ({
-    '@context': 'https://schema.org',
-    ...personNode(p),
-    description: p.line,
-    knowsAbout: p.knows.map((id) => services.find((s) => s.id === id)?.name).filter(Boolean),
-  }));
+/** The two founders, for the About page, each with their photo once it is saved. */
+export async function peopleSchema() {
+  return Promise.all(
+    people.map(async (p) => {
+      const photo = photoOf(p);
+      const image = photo ? (await getImage({ src: photo, width: 600, height: 600, fit: 'cover', position: 'top', format: 'jpg', quality: 82 })).src : undefined;
+      return {
+        '@context': 'https://schema.org',
+        ...personNode(p),
+        description: p.line,
+        knowsAbout: p.knows.map((id) => services.find((s) => s.id === id)?.name).filter(Boolean),
+        ...(image ? { image: abs(image) } : {}),
+      };
+    }),
+  );
 }

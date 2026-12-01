@@ -31,7 +31,7 @@ function facts(): string[] {
     ...(has('email') ? [`- Email: ${site.email}`] : []),
     ...(has('location') ? [`- Based in: ${[site.location, site.region].filter(Boolean).join(', ')}, Australia`] : []),
     ...(has('serviceArea') ? [`- Serves: ${site.serviceArea}`] : []),
-    `- People: ${people.map((p) => `${p.name} (${p.role.toLowerCase()})`).join(' and ')}. ${abs('/about')}`,
+    `- Founders: ${people.map((p) => `${p.name} (${p.role.toLowerCase()})`).join(' and ')}. ${abs('/about')}`,
   ];
 }
 
@@ -80,7 +80,7 @@ export function llmsIndex(blog: Post[] = []): string {
     '## Optional',
     '',
     `- [Everything in one file](${abs('/llms-full.txt')}): every service, its products and questions, the audit, Savers and each case in full.`,
-    `- [About us](${abs('/about')}): the two people who are KEYSTROKE.`,
+    `- [About us](${abs('/about')}): the two founders, who are KEYSTROKE.`,
     `- [How we count keystrokes](${abs('/counting')}): the published counting method.`,
     `- [Privacy policy](${abs('/privacy')})`,
     `- [Website terms of use](${abs('/terms')})`,
@@ -195,7 +195,7 @@ export function llmsFull(blog: Post[] = []): string {
       : []),
     '## Who we are',
     '',
-    ...people.map((p) => `- ${p.name}, ${p.role.toLowerCase()}. ${p.line}`),
+    ...people.map((p) => `- ${p.name}, ${p.founder ? 'co-founder and ' : ''}${p.role.toLowerCase()}. ${p.line}`),
     `- More: ${abs('/about')}`,
     '',
     '## Contact',

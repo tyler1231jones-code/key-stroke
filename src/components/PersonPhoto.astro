@@ -5,7 +5,7 @@
 // needs changing when a photo arrives. The name always sits beside it, so the
 // picture is not read out.
 import { Image } from 'astro:assets';
-import type { Person } from '../lib/blog';
+import { photoOf, type Person } from '../lib/blog';
 
 interface Props {
   person: Person;
@@ -13,8 +13,7 @@ interface Props {
   size?: number;
 }
 const { person, size = 72 } = Astro.props;
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.{jpg,jpeg,png,webp}', { eager: true });
-const photo = Object.entries(photos).find(([path]) => path.split('/').pop()?.replace(/\.\w+$/, '') === person.id)?.[1].default;
+const photo = photoOf(person);
 ---
 {photo ? (
   <Image class="person-photo" src={photo} alt="" width={size * 2} height={size * 2} fit="cover" position="top" style={`--size: ${size}px`} />

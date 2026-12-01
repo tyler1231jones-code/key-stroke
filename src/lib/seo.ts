@@ -11,6 +11,7 @@
 //     and the address names the city only: no street is published.
 import faqsJson from '../content/faqs.json';
 import socialJson from '../content/social.json';
+import peopleJson from '../content/people.json';
 import { site, services, products, origin, has, serviceHref, type Service } from './data';
 
 export interface Crumb {
@@ -51,6 +52,10 @@ const place = () => ({
     : {}),
 });
 
+const founders = peopleJson
+  .filter((p) => p.founder)
+  .map((p) => ({ '@type': 'Person', '@id': abs(`/about#${p.id}`), name: p.name }));
+
 export function organization() {
   return {
     '@context': 'https://schema.org',
@@ -66,6 +71,8 @@ export function organization() {
     ...(has('email') ? { email: site.email } : {}),
     // The profiles that point back to the site, so search engines know they are the same business.
     ...(Object.values(socialJson.profiles).length ? { sameAs: Object.values(socialJson.profiles) } : {}),
+    // The founders, by the same ids the About page and every post byline use.
+    ...(founders.length ? { founder: founders } : {}),
     ...place(),
   };
 }

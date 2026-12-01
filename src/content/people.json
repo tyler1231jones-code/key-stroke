@@ -3,13 +3,15 @@
     "id": "tyler",
     "name": "Tyler Jones",
     "role": "Software and digital developer",
+    "founder": true,
     "line": "Tyler designs and builds the websites, the software and the brand work.",
     "knows": ["web-software", "brand-design", "reporting"]
   },
   {
     "id": "kieran",
-    "name": "Kieran",
+    "name": "Kieran Jones",
     "role": "Automation and integration engineer",
+    "founder": true,
     "line": "Kieran builds the automations, the links between systems and the AI agents.",
     "knows": ["automation"]
   }
