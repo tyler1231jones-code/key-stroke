@@ -64,13 +64,15 @@ export function initRolls(root: ParentNode = document): void {
 /**
  * The bar at the foot of a phone screen. It comes up once the first screen has
  * scrolled past, and goes away while a form or the footer is on screen, so it
- * never sits on top of the thing it points to.
+ * never sits on top of the thing it points to. It also stays down while the
+ * words of a blog post are on screen, so it never covers a line being read; it
+ * comes back under the post, beside the line that asks the reader to book.
  */
 export function initCtaBar(): void {
   const bar = document.querySelector<HTMLElement>('[data-cta-bar]');
   const first = document.querySelector<HTMLElement>('main > section, main > article > section');
   if (!bar || !first || !('IntersectionObserver' in window)) return;
-  const blockers = Array.from(document.querySelectorAll<HTMLElement>('[data-form-wrap], .foot'));
+  const blockers = Array.from(document.querySelectorAll<HTMLElement>('[data-form-wrap], .foot, [data-post-body]'));
   const onScreen = new Set<Element>();
   let past = false;
   const sync = () => {

@@ -43,6 +43,7 @@ const ask =
   service={s?.id}
   noindex={draft}
   crumbs={[{ name: 'Blog', href: '/blog' }, { name: title, href: `/blog/${post.id}` }]}
+  trail={[{ name: 'Blog', href: '/blog' }, { name: categoryLabel(category), href: `/blog?kind=${category}` }]}
   schema={[postSchema(post, share.src)]}
   shareImage={cover ? share : undefined}
   article={{ published: date, modified: updated ?? date, author: abs(personHref(author)), section: categoryLabel(category) }}
@@ -51,7 +52,6 @@ const ask =
     <header class="page-head post-head">
       <div class="wrap">
         {draft && <p class="plate post-draft">Draft. Not published.</p>}
-        <p class="load-in"><a class="tag" href={`/blog?kind=${category}`}>{categoryLabel(category)}</a></p>
         <h1 class="display-l load-in" style="--i:1"><Fig text={title} /></h1>
         <p class="lede load-in" style="--i:2"><Fig text={description} /></p>
         <p class="body-s muted post-byline load-in" style="--i:3">
@@ -75,6 +75,15 @@ const ask =
 
     <div class="wrap post-layout">
       <div class="post-main">
+      {/* Below a laptop's width the column on the right is not there, so the contents open from the top of the post. */}
+      {contents.length > 2 && (
+        <details class="post-fold">
+          <summary class="plate">On this page</summary>
+          <ol>
+            {contents.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}
+          </ol>
+        </details>
+      )}
       <div class="prose" data-post-body set:html={postHtml(post)} />
 
       <div class="post-foot">

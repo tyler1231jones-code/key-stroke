@@ -45,8 +45,11 @@ const schema = await peopleSchema();
               <div class="person-copy">
                 <p class="body">{p.line}</p>
                 {theirs.length > 0 && (
-                  <div class="post-cards post-cards-2">
-                    {theirs.map((post) => <PostCard post={post} />)}
+                  <div class="person-posts">
+                    <p class="plate muted">Posts by {p.name.split(' ')[0]}</p>
+                    <div class="post-cards post-cards-2">
+                      {theirs.map((post) => <PostCard post={post} />)}
+                    </div>
                   </div>
                 )}
               </div>

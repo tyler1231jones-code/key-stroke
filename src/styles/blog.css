@@ -19,7 +19,8 @@
 .post-card-meta { margin-top: auto; }
 .post-card:has(.card-link:hover) .post-card-cover { border-color: var(--ink); }
 .post-card:has(.card-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 6px; }
-@media (max-width: 719px) { .post-card-title { font-size: 26px; line-height: 31px; } }
+/* On a phone a card's title sits well under a section heading (40px), so the two are not mistaken for each other. */
+@media (max-width: 719px) { .post-card-title { font-size: 22px; line-height: 26px; } }
 
 /* /blog: a shorter head than other pages, so the first row of cards is on screen. */
 .blog-head { padding-bottom: var(--space-8); }
@@ -51,7 +52,18 @@
 .post-author-name a { color: inherit; text-decoration: none; }
 .post-author-name a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .post-contents { display: none; }
+/* The same contents, folded, at the top of the post where the right-hand column is not shown. */
+.post-fold { margin-bottom: var(--space-8); border-block: 1px solid var(--rule); }
+.post-fold > summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 48px; cursor: pointer; list-style: none; color: var(--ink); }
+.post-fold > summary::-webkit-details-marker { display: none; }
+.post-fold > summary::after { content: "+"; font-family: var(--font-data); font-size: 24px; line-height: 24px; font-weight: 500; color: var(--ink-muted); }
+.post-fold[open] > summary::after { content: "-"; }
+.post-fold ol { list-style: none; margin: 0; padding: 0 0 var(--space-4); display: grid; counter-reset: part; }
+.post-fold li { counter-increment: part; display: grid; grid-template-columns: 3ch minmax(0, 1fr); align-items: center; border-top: 1px solid var(--hairline); font-size: 16px; line-height: 24px; }
+.post-fold li::before { content: counter(part); font-family: var(--font-data); color: var(--ink-muted); }
+.post-fold a { display: flex; align-items: center; min-height: 48px; padding-block: var(--space-2); color: var(--readout); text-decoration: none; }
 @media (min-width: 1024px) {
+  .post-fold { display: none; }
   .post-layout { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
   .post-side-inner { position: sticky; top: calc(var(--bar-h) + var(--space-6)); }
   .post-contents { display: grid; gap: var(--space-3); border-top: 1px solid var(--hairline); padding-top: var(--space-6); }
@@ -175,8 +187,16 @@
 .person, .about-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--space-12); border-top: 1px solid var(--rule); padding-top: var(--space-6); }
 .person { scroll-margin-top: calc(var(--bar-h) + var(--space-6)); }
 .person-head { display: grid; gap: var(--space-2); align-content: start; }
+.person-head .person-photo { margin-bottom: var(--space-2); }
 .person-copy { display: grid; gap: var(--space-6); align-content: start; }
+/* Their posts, under a line that says whose they are, so the cards are not read as more of the bio. */
+.person-posts { display: grid; gap: var(--space-4); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--hairline); }
 .about-work { margin-top: var(--space-19); }
+@media (max-width: 719px) {
+  .people { gap: var(--space-19); }
+  .pager, .post-feed + .social, .post-cards + .more + .social { margin-top: var(--space-12); }
+  .post-cover { margin-bottom: var(--space-8); }
+}
 @media (min-width: 960px) {
   .person, .about-work { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 }

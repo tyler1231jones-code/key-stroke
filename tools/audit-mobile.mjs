@@ -104,7 +104,7 @@ for (const route of ROUTES) {
         if (el.matches('a') && el.closest('p, li, dd') && !el.matches('.key, .more, .tag, .card-link') && el.closest('p, li, dd').textContent.trim().length > el.textContent.trim().length + 8) continue;
         if (el.matches('input[type="radio"], input[type="checkbox"]')) continue; // the label is the target
         // A card link's tap area is the whole card.
-        const box = (el.matches('.card-link') ? el.closest('.card') : el).getBoundingClientRect();
+        const box = ((el.matches('.card-link') && el.closest('.card, .post-card, .pcard')) || el).getBoundingClientRect();
         if (box.height < 47.5 || box.width < 47.5) small.push({ what: label(el), where: el.closest('header, footer, section, [data-demo]')?.className?.split(' ')[0] || el.closest('header, footer')?.tagName.toLowerCase() || 'main', w: Math.round(box.width), h: Math.round(box.height) });
       }
 

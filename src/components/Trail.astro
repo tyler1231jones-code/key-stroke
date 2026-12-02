@@ -1,0 +1,24 @@
+---
+// The trail above a page's title: the section the page sits in, so a reader
+// who arrived from a search or a share knows where they are and has one tap
+// back up. Base draws it on every page two levels down. The page it is on is
+// named last, as plain text; everything before it is a link.
+import type { Crumb } from '../lib/seo';
+
+interface Props {
+  items: Crumb[];
+  /** The address of the page it is on, so its own entry is not a link to itself. */
+  path: string;
+}
+const { items, path } = Astro.props;
+---
+<div class="wrap trail">
+  <nav class="plate crumb" aria-label="Breadcrumb">
+    {items.map((c, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {c.href === path ? <span class="crumb-here" aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}
+      </>
+    ))}
+  </nav>
+</div>

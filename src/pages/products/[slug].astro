@@ -63,15 +63,12 @@ const service = {
   page="product"
   band="none"
   crumbs={[{ name: 'Products', href: '/products' }, { name: p.name, href: productHref(p) }]}
+  trail={[{ name: 'Products', href: '/products' }, { name: practiceLabel(practice), href: `/products#${practice.id}` }]}
   schema={[service]}
   shareImage={{ src: `/img/products/${p.animation}.gif`, width: 480, height: 300 }}
 >
   <section class="page-head">
     <div class="wrap">
-      <nav class="plate crumb" aria-label="Breadcrumb">
-        <a href="/products">Products</a><span aria-hidden="true">/</span><a href={`/products#${practice.id}`}>{practiceLabel(practice)}</a>
-      </nav>
-      <p class="plate prod-eyebrow">{practiceLabel(practice)}</p>
       <h1 class="display-xl">{p.name}</h1>
       <p class="lede">{p.headline}</p>
     </div>

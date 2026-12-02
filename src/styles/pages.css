@@ -185,6 +185,13 @@
 .quiz-back, .result-back a { display: inline-flex; align-items: center; min-height: 48px; }
 
 /* "Consultation." set at 64px is wider than a small phone. */
+/* On a phone, the large gaps inside a page come down to one step, so each part stays close to the next. */
+@media (max-width: 719px) {
+  .audit-price, .contact-grid, .result { gap: var(--space-12); }
+  .doc-summary { margin-bottom: var(--space-12); }
+  .quiz-enquiry { margin-top: var(--space-12); }
+  .shero { padding-block: var(--space-12) var(--space-8); }
+}
 @media (max-width: 719px) {
   [data-page="contact"] .page-head h1 { font-size: min(64px, 15vw); line-height: min(60px, 14vw); }
 }

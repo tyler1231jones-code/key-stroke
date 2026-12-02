@@ -8,15 +8,17 @@ interface Props {
   current?: string;
   /** The mark alone, for a client's working page such as an onboarding form. */
   minimal?: boolean;
+  /** The first step of the page's trail, named beside the mark on a phone or a tablet. */
+  section?: { name: string; href: string };
 }
-const { current, minimal = false } = Astro.props;
+const { current, minimal = false, section } = Astro.props;
 
 // Each item is its own page. The live underline marks the one the visitor is on.
 // Crew is listed only once an agent runs for clients (a crew.json record not
 // marked demo). Blog joins once there are MENU_AT posts (owner, 28 November
 // 2026); until then the footer and the pages link to it.
 const inMenu = (await posts()).length >= MENU_AT;
-const items = [
+const all = [
   { key: 'services', label: 'Services', href: '/services' },
   { key: 'products', label: 'Products', href: '/products' },
   { key: 'cases', label: 'Cases', href: '/cases' },
@@ -25,9 +27,14 @@ const items = [
   { key: 'savers', label: 'Savers', href: '/savers' },
   { key: 'blog', label: 'Blog', href: '/blog' },
   { key: 'quiz', label: 'Quiz', href: '/quiz' },
-]
+];
+const items = all
   .filter((item) => item.key !== 'crew' || crew.length > 0)
   .filter((item) => item.key !== 'blog' || inMenu);
+// Once the menu is folded away, the header names the section the page is in, by its menu name where it has one, and
+// links back to the top of it: a post says Blog, and one tap goes back to the list.
+const own = all.find((item) => item.key === current);
+const here = own ? { name: own.label, href: own.href } : section ? { name: section.name.replace(/ method$/, ''), href: section.href } : null;
 ---
 <header class="bar">
   <div class="wrap">
@@ -35,6 +42,7 @@ const items = [
       <Logotype variant="lockup" />
       <Logotype variant="mark" />
     </a>
+    {!minimal && here && <a class="plate bar-here" href={here.href}>{here.name}</a>}
     {!minimal && <nav class="bar-nav" aria-label="Site">
       <ul class="nav-list plate">
         {items.map((item) => (

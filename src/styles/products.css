@@ -42,7 +42,7 @@
 .pcard { position: relative; display: grid; grid-template-rows: auto 1fr auto; background: var(--base-000); min-width: 0; border-right: 2px solid var(--hairline); border-bottom: 2px solid var(--hairline); }
 .pcard:has(.card-link:hover) { outline: 1px solid var(--ink); outline-offset: -1px; z-index: 1; }
 .pcard:has(.card-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; z-index: 1; }
-.pcard-body { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4) var(--space-4) var(--space-6); }
+.pcard-body { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-4) var(--space-4) var(--space-6); }
 .pcard-eyebrow { color: var(--ink-muted); }
 .pcard-name { text-transform: uppercase; }
 .pcard-headline { color: var(--ink-muted); }
@@ -51,9 +51,7 @@
 .pcard-figure { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 15px; line-height: 22px; color: var(--ink); }
 .pcard-kind { font-family: var(--font-data); font-size: 11px; line-height: 14px; letter-spacing: 0.08em; color: var(--ink-muted); }
 
-/* /products/<slug> */
-.crumb { display: flex; flex-wrap: wrap; gap: var(--space-2); color: var(--ink-muted); }
-.crumb a { color: var(--ink); }
+/* /products/<slug> (its trail is Trail.astro, styled in parts.css) */
 .prod-page { display: grid; gap: var(--space-12); }
 .prod-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; max-width: 960px; border-top: 1px solid var(--rule); }
 .prod-facts > div { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-bottom: 1px solid var(--hairline); }
@@ -83,10 +81,14 @@
   .prod-facts { grid-template-columns: 220px minmax(0, 1fr); }
   .prod-facts > div { grid-column: 1 / -1; grid-template-columns: subgrid; }
 }
+/* One card to a row on a phone: each card has its own frame and room around it, so one ends before the next starts. */
 @media (max-width: 559px) {
-  .pgrid { grid-template-columns: minmax(0, 1fr); }
+  .pgrid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); border: 0; }
+  .pcard { border: 1px solid var(--rule); }
 }
 @media (max-width: 719px) {
+  .pgroup { padding-top: var(--space-12); }
+  .prod-close { margin-top: var(--space-12); padding-top: var(--space-8); }
   .ks-housing, .prod-price { padding: var(--space-4); }
   .prod-step a { max-width: 100%; }
 }

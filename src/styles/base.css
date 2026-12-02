@@ -10,7 +10,8 @@
 }
 [data-theme="light"] { color-scheme: light; }
 @media (max-width: 719px) {
-  :root { --bar-h: 56px; --margin: var(--space-4); --section: var(--space-24); }
+  /* Between two sections on a phone: 128px, enough to mark the change without a near-empty screen. */
+  :root { --bar-h: 56px; --margin: var(--space-4); --section: calc(var(--space-12) + var(--space-4)); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -107,6 +108,8 @@ section { position: relative; }
 .bar-book { flex: none; min-height: 40px; padding: 0 var(--space-4); font-size: 14px; line-height: 21px; white-space: nowrap; }
 .bar-book-short { display: none; }
 .menu { display: none; }
+/* The section the page is in, beside the mark, once the menu is folded away (Nav.astro). */
+.bar-here { display: none; }
 
 @media (max-width: 1179px) {
   .bar-home .lockup { display: none; }
@@ -122,6 +125,10 @@ section { position: relative; }
   .menu-list { position: fixed; inset: var(--bar-h) 0 0 0; z-index: 30; background: var(--base-000); padding: var(--space-8) var(--margin); display: grid; align-content: start; overflow-y: auto; }
   .menu-list a { display: block; padding: var(--space-4) 0; border-bottom: 1px solid var(--hairline); text-decoration: none; font-family: var(--font-display); font-size: 34px; line-height: 34px; font-weight: 500; text-transform: uppercase; }
   .menu-list a[aria-current="page"] { border-bottom: 2px solid var(--live); }
+  .bar-here { display: block; flex: 0 1 auto; min-width: 0; margin-right: auto; padding-block: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-here::before { content: "/"; margin-right: var(--space-3); color: var(--ink-muted); }
+  .bar-here:hover { text-decoration: underline; }
+  .menu-open .bar-here { visibility: hidden; }
 }
 
 /* ---------- Key-shaped controls ---------- */
@@ -221,6 +228,8 @@ html.menu-open { overflow: hidden; }
   .menu > summary { padding: 0; margin-right: calc(var(--space-2) * -1); }
   .bar .bar-book > .bar-book-full { display: none; }
   .bar .bar-book > .bar-book-short { display: inline-flex; }
+  .bar-here { letter-spacing: 0.08em; }
+  .bar-here::before { margin-right: var(--space-2); }
 }
 /* Narrower than any current phone: the button leaves the header. The hero and the bar at the foot still carry it. */
 @media (max-width: 349px) {
@@ -231,4 +240,10 @@ html.menu-open { overflow: hidden; }
 @media (max-width: 719px) {
   /* While the bar at the foot of the screen is up, the header does not repeat its button. */
   .cta-on .bar-book { visibility: hidden; }
+  .band { padding-block: calc(var(--space-12) + var(--space-4)); }
+  .foot { padding-top: var(--space-12); }
+  .foot-line { margin-top: var(--space-12); }
+  .more { margin-top: var(--space-8); }
+  /* The footer's long list of short links sits in two columns, so the footer is not a screen and a half of single links. */
+  .foot .foot-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); }
 }

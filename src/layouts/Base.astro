@@ -16,6 +16,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ClosingBand from '../components/ClosingBand.astro';
 import StickyCta from '../components/StickyCta.astro';
+import Trail from '../components/Trail.astro';
 import { site, origin, has } from '../lib/data';
 import { dateInZone } from '../lib/ledger';
 import { abs, shareKey, fullTitle, organization, website, breadcrumbs, faqSchema, faqsFor, type Crumb } from '../lib/seo';
@@ -40,6 +41,8 @@ interface Props {
   bookHref?: string;
   /** The trail from the homepage to this page, for BreadcrumbList. */
   crumbs?: Crumb[];
+  /** The trail shown above the title. By default the crumbs, on a page two levels down; false when the page draws its own. */
+  trail?: Crumb[] | false;
   /** The key in faqs.json of the questions on this page, for FAQPage. */
   faq?: string;
   /** Further JSON-LD for this page. */
@@ -55,7 +58,7 @@ interface Props {
 }
 const {
   title, description, theme = 'dark', canvas = false, current, page, band = 'close',
-  service, bookHref, crumbs = [], faq, schema = [], noindex = false, minimal = false, shareImage, article,
+  service, bookHref, crumbs = [], trail, faq, schema = [], noindex = false, minimal = false, shareImage, article,
 } = Astro.props;
 // The feed is linked from every page once there is a post to read.
 const feed = (await posts()).length > 0;
@@ -67,6 +70,8 @@ const image = abs(shareImage?.src ?? `/og/${shareKey(path)}.png`);
 const imageWidth = shareImage?.width ?? 1200;
 const imageHeight = shareImage?.height ?? 630;
 const jsonLd = [organization(), website(), breadcrumbs(crumbs), faq ? faqSchema(faqsFor(faq)) : null, ...schema].filter(Boolean);
+// A page one level down has its name as its title, so the trail starts two levels down.
+const shownTrail = trail === false ? [] : (trail ?? (crumbs.length > 1 ? crumbs : []));
 ---
 <!doctype html>
 <html lang="en-AU" data-theme={theme === 'light' ? 'light' : undefined} data-page={page}>
@@ -150,8 +155,9 @@ const jsonLd = [organization(), website(), breadcrumbs(crumbs), faq ? faqSchema(
   <body>
     <a class="skip plate" href="#main">Skip to content</a>
     {canvas && <canvas id="stage" aria-hidden="true"></canvas>}
-    <Nav current={current} minimal={minimal} />
+    <Nav current={current} minimal={minimal} section={crumbs[0]} />
     <main id="main">
+      {shownTrail.length > 0 && !minimal && <Trail items={shownTrail} path={path} />}
       <slot />
       {band !== 'none' && !minimal && <ClosingBand service={service} />}
     </main>
