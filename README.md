@@ -11,7 +11,7 @@ The three audits are `AUDIT-motion.md`, `AUDIT-mobile.md` and `AUDIT-seo.md`.
 
 ## Run
 
-Needs Node 22.12 or later.
+Needs Node 22.23.4 or later (Astro 7.4 refuses to start on older Node 22).
 
 ```bash
 npm install
