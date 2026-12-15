@@ -6,6 +6,9 @@
 // other page it is not fetched until a mouse first moves. Either way it costs
 // the page nothing to load.
 //
+// The hero's wake belongs to version A of the homepage (the K keyboard). Under
+// version B (docs/ab-homepage.md) there is only the page's, below B's hero.
+//
 // It is for a mouse only: a touch screen has no pointer to follow. With
 // reduced motion there is no wake at all, nor on a client's working page (an
 // onboarding form), nor on a light page, where added light would not show.
@@ -26,7 +29,9 @@ if (!reduced && mouse && !off) {
     if (e.pointerType === 'mouse') start(e);
   };
   window.addEventListener('pointermove', onMove, { passive: true });
-  if (root.dataset.page === 'home' && document.getElementById('hero')) {
+  // Only version A's hero greets. Under version B of the homepage test (#hero is not drawn) the wake waits for the
+  // mouse, as on any other page.
+  if (root.dataset.page === 'home' && document.getElementById('hero')?.getClientRects().length) {
     const quiet = () => ('requestIdleCallback' in window ? requestIdleCallback(() => start(), { timeout: 1500 }) : setTimeout(() => start(), 300));
     if (document.readyState === 'complete') quiet();
     else window.addEventListener('load', quiet, { once: true });

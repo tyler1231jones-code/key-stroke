@@ -52,6 +52,8 @@ After the user agrees to the browser download: `npx playwright install chromium`
 
 Ask before installing any of these. On Windows: `winget install OpenJS.NodeJS.LTS`, `winget install Gyan.FFmpeg`, `winget install BlenderFoundation.Blender`.
 
+`tools/hero-b-encode.mjs` (the footage for version B of the homepage, `docs/ab-homepage.md`) can use a project-local ffmpeg instead: `npm install --no-save ffmpeg-static` puts one in `node_modules` without touching `package.json`. It is deliberately not a dependency: it downloads a large GPL binary on every install, and the encoded files are committed, so a build never needs it.
+
 ## Deploy
 
 Cloudflare Workers with static assets, not Pages: Cloudflare now directs new projects there. The repo carries a `wrangler.jsonc` whose `assets.directory` is the build output, and `npm run deploy` runs the build and then `wrangler deploy`. Logging in (`npx wrangler login`) and the first deploy are done by a person, in their own browser.

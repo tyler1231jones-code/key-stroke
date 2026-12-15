@@ -73,6 +73,8 @@ const f = (name: string) => `${id}-${name}`;
     <input type="hidden" name="_subject" value={subject} />
     <input type="hidden" name="page" value={Astro.url.pathname.replace(/\.html$/, '')} />
     <input type="hidden" name="plan" value="" />
+    {/* Which homepage this tab was shown in the homepage test: a, b, or none. Filled as the form is sent (forms.ts). */}
+    <input type="hidden" name="homepage_version" value="none" />
     {kind === 'quiz' && (
       <>
         <input type="hidden" name="quiz_answers" value="" />

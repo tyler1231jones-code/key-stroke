@@ -20,6 +20,8 @@ function initHero(figures: { today: number; weekAgo: number } | null): void {
   const stage = $('.hero-stage');
   const strip = $('.hero-strip');
   if (!section || !pin || !track || !stage || !strip) return;
+  // In the homepage test, version B shows its own hero (#hero-b) and this one is not drawn at all: nothing to wire.
+  if (!section.getClientRects().length) return;
   if (reduced) {
     bus.hero.p = 1;
     return;

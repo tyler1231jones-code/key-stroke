@@ -1,5 +1,5 @@
 // The Worker in front of the site. Everything is still served as static files
-// from dist/; only /api/* reaches this code (see wrangler.jsonc).
+// from dist/; only /api/* and /media/* reach this code (see wrangler.jsonc).
 //
 //   POST /api/quiz          the one-box quiz (/quiz): what the visitor typed,
 //                           any follow-up answers and a reCAPTCHA token in;
@@ -14,6 +14,8 @@
 //                     onboarding form's acceptance of the terms
 //   POST /api/client  a client form's id and passcode in, the form out
 //                     (src/onboarding/sealed.ts, README "Client forms")
+//   GET  /media/*     the static file, but a Range request gets only the bytes
+//                     it asked for (see media() below)
 //
 // One classic quiz request works like this:
 //
@@ -279,9 +281,58 @@ async function quizResult(request: Request, env: Env): Promise<Response> {
 /* ---------- Client forms ---------- */
 // clientForm in src/onboarding/endpoint.ts.
 
+/* ---------- Video: byte ranges ---------- */
+// Workers static assets ignore a Range header and always answer 200 with the whole file (cloudflare/workers-sdk
+// issue 8967, closed as not planned in November 2026). Safari, on iPhones, iPads and Macs, will not play a video
+// served that way: it first asks for bytes 0-1 and needs a 206 with those two bytes. Version B of the homepage
+// (docs/ab-homepage.md) plays a video, so /media/* runs through here first and a Range request is answered with
+// the part it asked for. One range only; a request for several gets the whole file, which HTTP allows.
+const RANGE = /^bytes=(\d*)-(\d*)$/;
+
+async function media(request: Request, env: Env): Promise<Response> {
+  const asset = await env.ASSETS.fetch(request);
+  const range = request.headers.get('range')?.trim();
+  const ifRange = request.headers.get('if-range');
+  const whole = () => {
+    const res = new Response(asset.body, asset);
+    if (asset.status === 200) res.headers.set('accept-ranges', 'bytes');
+    return res;
+  };
+  if (asset.status !== 200 || request.method !== 'GET' || !range) return whole();
+  // If-Range: only a part of the same file. A changed file is sent whole.
+  if (ifRange && ifRange !== asset.headers.get('etag') && ifRange !== asset.headers.get('last-modified')) return whole();
+  const m = RANGE.exec(range);
+  if (!m || (m[1] === '' && m[2] === '')) return whole();
+
+  const bytes = await asset.arrayBuffer();
+  const size = bytes.byteLength;
+  let start: number;
+  let end: number;
+  if (m[1] === '') {
+    // "bytes=-N": the last N bytes.
+    start = Math.max(0, size - Number(m[2]));
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  const headers = new Headers(asset.headers);
+  headers.set('accept-ranges', 'bytes');
+  headers.delete('content-encoding');
+  if (size === 0 || start >= size || start > end) {
+    headers.set('content-range', `bytes */${size}`);
+    headers.set('content-length', '0');
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('content-range', `bytes ${start}-${end}/${size}`);
+  headers.set('content-length', String(end - start + 1));
+  return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
+    if (pathname.startsWith('/media/')) return media(request, env);
     if (pathname === '/api/quiz') {
       return handleAsk(request, env, { human: recaptchaV3, model: callClaude, now: () => Date.now(), log: (line) => console.log(line) });
     }

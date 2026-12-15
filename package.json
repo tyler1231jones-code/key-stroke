@@ -33,7 +33,9 @@
     "tour": "node tools/tour.mjs",
     "ledger": "node tools/verify-ledger.mjs",
     "deploy": "node tools/predeploy.mjs && astro build && node tools/check.mjs && wrangler deploy",
-    "astro": "astro"
+    "astro": "astro",
+    "ab": "node tools/ab-test.mjs",
+    "hero-b": "node tools/hero-b-test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",

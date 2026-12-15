@@ -1,6 +1,7 @@
 // Cloudflare Workers with static assets (not Pages). Cloudflare serves the
-// built site in dist/ directly; only /api/* runs the Worker (src/worker.ts),
-// which answers the quizzes with Claude and opens the client forms.
+// built site in dist/ directly; only /api/* and /media/* run the Worker
+// (src/worker.ts). /api/* answers the quizzes with Claude and opens the client
+// forms; /media/* answers Range requests, so Safari plays the homepage video.
 // Secrets (ANTHROPIC_API_KEY, RECAPTCHA_SECRET, ONBOARD_KEY, ONBOARD_PASSCODES)
 // are set in the dashboard, never here. For local runs, see .dev.vars.example.
 // Deploy with `npm run deploy` after `npx wrangler login` (done by a person).
@@ -15,7 +16,7 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/media/*"]
   },
   // One visitor (one IPv4 address, or one IPv6 /64, counted at each Cloudflare
   // location) can make 6 quiz calls a minute across both quizzes: a whole

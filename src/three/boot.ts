@@ -34,8 +34,12 @@ export async function bootStage(): Promise<void> {
   ]).catch(() => {});
 
   const defs: StillDef[] = [];
+  // Version B of the homepage (docs/ab-homepage.md) has a hero of its own (src/glass/): the 3D hero is hidden
+  // and is neither drawn nor prepared.
+  const heroB = document.documentElement.dataset.ab === 'b';
   document.querySelectorAll<HTMLElement>('[data-scene]').forEach((el) => {
     const key = el.dataset.scene ?? '';
+    if (heroB && key === 'hero') return;
     const def = SCENES[key];
     if (def) defs.push({ el, factory: def.factory, still: def.still });
   });

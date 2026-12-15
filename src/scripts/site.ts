@@ -70,7 +70,11 @@ export function initRolls(root: ParentNode = document): void {
  */
 export function initCtaBar(): void {
   const bar = document.querySelector<HTMLElement>('[data-cta-bar]');
-  const first = document.querySelector<HTMLElement>('main > section, main > article > section');
+  // The first screen is the first section that is drawn. In the homepage test only one of the two heroes is:
+  // version A's (#hero) or version B's (#hero-b).
+  const first = Array.from(document.querySelectorAll<HTMLElement>('main > section, main > article > section, #hero-b')).find(
+    (el) => el.getClientRects().length > 0,
+  );
   if (!bar || !first || !('IntersectionObserver' in window)) return;
   const blockers = Array.from(document.querySelectorAll<HTMLElement>('[data-form-wrap], .foot, [data-post-body]'));
   const onScreen = new Set<Element>();
