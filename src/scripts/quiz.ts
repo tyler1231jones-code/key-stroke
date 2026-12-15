@@ -1,8 +1,8 @@
-// The quiz. One question per screen; each screen advances like a counter
+// The classic quiz (/quiz/classic). One question per screen; each screen advances like a counter
 // indexing. The result has its own URL, with the answers in the hash, and
 // says three things: the read, the recommended items, and the next step.
 //
-// When the last question is answered the nine answers go to /api/quiz with a
+// When the last question is answered the nine answers go to /api/quiz/classic with a
 // reCAPTCHA token, and Claude writes the read and picks the items
 // (src/worker.ts). The page also works the result out itself by fixed rules
 // (src/lib/quiz.ts) and shows that if the request fails, is refused or is
@@ -52,7 +52,7 @@ let current = 0;
 let rolling = false;
 let asking = false;
 
-/** What /api/quiz sends back (src/worker.ts). */
+/** What /api/quiz/classic sends back (src/worker.ts). */
 interface Advice {
   read: string;
   picks: { product: string; why: string; tools: string[] }[];
@@ -138,15 +138,15 @@ async function ask(a: Answers, code: string): Promise<Advice | null> {
   const stop = new AbortController();
   const fetched = async (): Promise<Advice> => {
     const token = await tokenFor('quiz_result');
-    const response = await fetch('/api/quiz', {
+    const response = await fetch('/api/quiz/classic', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ answers: a, token }),
       signal: stop.signal,
     });
-    if (!response.ok) throw new Error(`/api/quiz answered ${response.status}`);
+    if (!response.ok) throw new Error(`/api/quiz/classic answered ${response.status}`);
     const { advice } = (await response.json()) as { advice?: Advice };
-    if (!advice?.read || !Array.isArray(advice.picks)) throw new Error('/api/quiz sent no advice');
+    if (!advice?.read || !Array.isArray(advice.picks)) throw new Error('/api/quiz/classic sent no advice');
     try {
       sessionStorage.setItem(kept(code), JSON.stringify(advice));
     } catch {}

@@ -1,0 +1,5 @@
+# The secret scan's files keep LF line endings on every checkout, so the
+# hook's first line and the ignore patterns work on Windows, macOS and Linux.
+.secretscanignore text eol=lf
+.githooks/* text eol=lf
+scripts/*.sh text eol=lf

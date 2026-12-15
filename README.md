@@ -15,8 +15,16 @@ Needs Node 22.12 or later.
 
 ```bash
 npm install
+git config core.hooksPath .githooks   # once per clone: the secret scan before every commit
 npm run dev        # http://localhost:4321
 ```
+
+The pre-commit hook (`.githooks/pre-commit`, from the Keystroke Build
+Standard) runs `scripts/secret-scan.sh --staged` and blocks a commit that holds
+a key, a token or a credential file. `sh scripts/secret-scan.sh --all` scans
+every tracked file. A false positive is marked `secret-scan:allow` on its line
+or listed in `.secretscanignore`, with a principal's approval and a reason;
+never bypass the hook.
 
 ## Build and check
 
@@ -66,6 +74,9 @@ Other scripts:
 | `npm run stills` | Re-renders the no-WebGL still for the audit page in `public/stills/` |
 | `npm run ledger` | Prints the totals the site computes from the ledger, for today or a given date |
 | `npm run check:types` | `astro check` |
+| `npm test` | The unit tests in `tests/` (the client forms endpoint; the one-box quiz: request limits, answer checks, the product allow-list, no prices on a result, the follow-up cap, the Worker handler). No network |
+| `npm run quiz:eval -- --runs 3 --aud 1.52` | Sends eight test inputs through the one-box quiz's handler and the real Claude, and reports each answer, follow-ups, tokens and cost. Spends a little on the key in `.dev.vars` |
+| `node tools/quiz-test.mjs` | Walks `/quiz` in Edge at desktop and phone size, by mouse, by keyboard and with JavaScript off, against `npx wrangler dev --local --port 8788` |
 | `node tools/browsers.mjs` | Every main page in Chrome, Edge, Firefox and Safari's engine (WebKit), at desktop and phone size: errors, failed requests, fonts, sideways scroll, 3D. `--live` for the live site, `--browser=edge` for one. See `AUDIT-browsers.md` |
 | `node tools/onboard-test.mjs` | Fills in every onboarding form in a browser, with Formspree and reCAPTCHA intercepted |
 | `npm run blog:build -- --drafts` | Builds with the blog's drafts included, to read them before they are published (see "Blog") |
@@ -90,7 +101,8 @@ ignores. All of them need `npm run build` first.
 | `/audit` | The Keystroke Audit (fixed price, quoted once scoped). Ends on the form, `/audit#book` |
 | `/crew` | The five AI agents |
 | `/savers` | Keystroke Savers: the retainer plans and website builds, with prices. Ends on the form, `/savers#enquire` |
-| `/quiz` | Nine questions. The form sits under the result |
+| `/quiz` | One box: "What do you want to get done?", at most three follow-up questions, then the result. The form sits under the result |
+| `/quiz/classic` | The nine-question quiz, kept for anyone who prefers it |
 | `/contact` | The form. Every "Book a free consultation" button comes here |
 | `/privacy` | The privacy policy, from `legal.json` |
 | `/terms` | The website terms of use, from `legal.json` |
@@ -163,48 +175,88 @@ mode is off and `npm run forms` sends real enquiries.
 |---|---|
 | `page` | The page the form was on, such as `/audit` |
 | `plan` | The Savers plan the visitor asked about, when there is one |
-| `quiz_answers`, `quiz_recommended`, `quiz_result` | On the quiz form only: the answers in words, the items recommended, and a link back to the result |
+| `quiz_answers`, `quiz_recommended`, `quiz_result` | On the quiz forms only. One-box quiz: what was typed and each follow-up answer, the products suggested with their reasons, and the summary. Classic quiz: the answers in words, the items recommended, and a link back to the result |
 | `_subject` | The subject line of the email Formspree sends |
 | `g-recaptcha-response` | The token, fetched at the moment of sending |
 | `_gotcha` | The honeypot. People never see it |
 
 The reCAPTCHA actions are `consultation`, `savers` and `quiz`, so the three
-kinds of enquiry can be told apart in Google's console. Google's script is
+kinds of enquiry can be told apart in Google's console. The quizzes' calls to
+the Worker have their own: `quiz_ask` for each turn of the one-box quiz and
+`quiz_result` for the classic quiz. Google's script is
 loaded only when a form comes near the viewport or takes focus. Its floating
 badge is hidden, and the line Google asks for in that case sits under every
 form.
 
-## The quiz result
+## The quiz
 
-When the last question is answered, the page sends the nine answers and a
-reCAPTCHA v3 token to `/api/quiz`, a small Worker (`src/worker.ts`) that is
-the only code running on Cloudflare; every page is still a static file. The
-Worker:
+`/quiz` is one box. The visitor types what they want done (up to 800
+characters). If that is enough, the result comes straight back; if one more
+detail would change which products we suggest, the page asks one follow-up
+question with tap answers and an "Other" box, at most three times. The
+result shows what to fix first and one to three products each with a reason,
+labelled an AI suggestion. It shows no prices: every product on it says
+"Quoted once scoped" (owner, 9 December 2026). The enquiry form under it is pre-filled from
+the result and can be changed before it is sent. The nine-question quiz is
+kept at `/quiz/classic`.
 
-1. accepts only the quiz's own option ids, never free text;
-2. checks the token with Google, and stops there if the check fails;
-3. asks Claude (`claude-opus-5-5`) to read the answers against the product
-   list. Claude can pick only from the ids it is given. Names, cases and
-   prices on the page come from the site's own content.
+Each turn, the page sends what was typed, the earlier follow-up answers and a
+reCAPTCHA v3 token to `POST /api/quiz`. The Worker (`src/quiz/handler.ts`):
 
-If any of that fails, or takes longer than 20 seconds, the page shows the
+1. accepts a JSON POST from this site's own pages only, no larger than 12 KB,
+   with the page's own limits (800 characters, three follow-ups);
+2. lets one visitor make 6 calls a minute across both quizzes (`QUIZ_LIMIT`
+   in `wrangler.jsonc`; an IPv6 visitor counts by their /64);
+3. checks the token with Google on every turn (action `quiz_ask`, score 0.5
+   or more, this host);
+4. asks Claude Haiku 5.5 (`claude-haiku-5-5`) to match the words to the
+   product list in `src/content/catalogue.json`, answering in a fixed JSON
+   shape (structured outputs). The model is never told a price. After the
+   third follow-up it may only finish;
+5. checks the answer (`src/quiz/ask.ts`): unknown product ids are dropped,
+   lengths and values are enforced, no price, link or contact details may
+   appear in the model's words, and a bad answer is asked for once more
+   inside the same 15 seconds;
+6. sends the page names and links from the catalogue, never from the model,
+   and no price. The page sets every model string as text, never as HTML.
+
+If anything fails, the page says so and offers the classic quiz, email and
+the consultation form, keeping what was typed. The Worker's own log lines
+hold result codes, timings and token counts only: never what was typed, a
+token or an address. Cloudflare's request logs (`observability` in
+`wrangler.jsonc`) separately keep each request's headers, which include the
+visitor's address, for a few days; never the body.
+
+The classic quiz sends its nine answers to `POST /api/quiz/classic`, which
+asks Claude (`claude-opus-5-5`) for a read; if that fails the page shows the
 result it works out itself by fixed rules (`src/lib/quiz.ts`).
 
-Two secrets, set by a person in the Cloudflare dashboard under the Worker's
-Settings, Variables and Secrets. They are never written in this project:
+Secrets, set by a person in the Cloudflare dashboard under the Worker's
+Settings, Variables and Secrets, as secrets, never as plain variables and
+never as `PUBLIC_` variables (Astro sends those to the browser). They are
+never written in this project:
 
 | Name | What |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | A key from the Claude Console. Set a monthly spend limit there. |
-| `RECAPTCHA_SECRET` | The reCAPTCHA v3 secret key, the same one given to Formspree. |
+| `ANTHROPIC_API_KEY` | A key made in a Claude Console workspace used only for this website, with a low monthly spend limit on that workspace |
+| `RECAPTCHA_SECRET` | The reCAPTCHA v3 secret key, the same one given to Formspree |
+| `ANTHROPIC_WORKSPACE_ID` | Optional. Only for a key that is not tied to one workspace |
 
 `/api/health` on the live site says whether each is set (yes or no, never the
-value). One visitor can ask for 5 results a minute. Errors are in the Worker's
-logs in the dashboard.
+value). Errors are in the Worker's logs in the dashboard.
+
+The rate limit counts per visitor address at each Cloudflare location, over
+60 seconds; the Workers binding offers 10 or 60 seconds only. A longer
+window, such as 10 calls in 10 minutes, needs a WAF rate limiting rule on
+`/api/quiz`, which needs the Business plan. The workspace spend limit is the
+backstop on cost.
 
 To run the Worker on this machine: `npm run build`, then
-`npx wrangler dev --local`. Local secrets go in `.dev.vars`, which is not
-committed.
+`npx wrangler dev --local --port 8788` (launch config `worker`). Copy
+`.dev.vars.example` to `.dev.vars` and fill it in; `.dev.vars` is not
+committed. Google issues reCAPTCHA tokens only to a page on a domain listed
+for the site key, so add `localhost` to the key's domains in the reCAPTCHA
+console to try a real turn locally.
 
 ## Prices
 
@@ -357,8 +409,11 @@ repository is public.
   (`POST /api/client`) checks it and sends the form back; the page draws it
   (`src/onboarding/render.ts`, which writes the same markup as
   `ObField.astro`). A wrong passcode and an unknown link get the same
-  answer, five tries a minute per address (`ONBOARD_LIMIT` in
-  `wrangler.jsonc`), and nothing about the request is logged.
+  answer, five tries a minute per address (an IPv6 address counts by its
+  /64; `ONBOARD_LIMIT` in `wrangler.jsonc`), and nothing about the request is
+  logged. The endpoint (`src/onboarding/endpoint.ts`) takes JSON only, from
+  the site's own pages only, no larger than 1 KB, with the same request checks
+  as the quiz (`src/lib/request.ts`).
 
 **Adding one.**
 
@@ -811,7 +866,7 @@ npm run build && npm run og && npm run build
 The target is **Cloudflare Workers with static assets**, not Pages.
 `wrangler.jsonc` points `assets.directory` at `dist/` and serves `404.html` for
 unknown addresses. The one Worker script, `src/worker.ts`, answers `/api/*`
-only (see "The quiz result").
+only (see "The quiz").
 
 **The live site deploys itself.** The Worker `key-stroke` is connected to the
 GitHub repository `tyler1231jones-code/key-stroke`. Every push to `main`

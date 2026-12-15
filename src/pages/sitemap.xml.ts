@@ -24,6 +24,7 @@ export const GET: APIRoute = async () => {
     ...(crew.length > 0 ? ['/crew'] : []),
     '/savers',
     '/quiz',
+    '/quiz/classic',
     '/contact',
     '/about',
     '/counting',

@@ -1,91 +1,128 @@
 ---
-// Nine questions, one per screen, tappable answers only, no email gate.
-// Answers are real radio and checkbox groups. The result has its own URL,
-// with the answers encoded in the hash. The result is written by Claude from
-// the answers (src/worker.ts), or worked out in the page if that fails.
+// The quiz, as one box. The visitor types what they want done; if that is
+// enough, the result comes straight back. If one more detail would change what
+// we recommend, one follow-up question is asked (three at most), then the
+// result. The nine-question quiz stays at /quiz/classic.
+//
+// The page holds the conversation and sends it to /api/quiz each turn with a
+// reCAPTCHA token (src/quiz/handler.ts). Names and links on the result come
+// from the catalogue on the Worker, and a result shows no price; the model only picks product ids and
+// writes plain-words text, which the script sets with textContent.
+//
+// Every failure lands on the fallback: a message, the classic quiz, the email
+// address and the consultation form. Without JavaScript, the noscript message
+// says the same.
 import Base from '../layouts/Base.astro';
-import Counter from '../components/Counter.astro';
-import Fig from '../components/Fig.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
-import { questions } from '../lib/quiz';
-import { products, cases } from '../lib/data';
-import { QUIZ_PRODUCT, productBySlug, productHref } from '../lib/catalogue';
+import { site, has, BOOK_HREF, BOOK_LABEL } from '../lib/data';
+import { MAX_ANSWER, MAX_FOLLOW_UPS, MAX_TEXT } from '../quiz/limits';
 import '../styles/pages.css';
 import '../styles/products.css';
 
-const available = products.items.length > 0;
-// Where to look instead of, or after, the quiz: the cases while one is published, otherwise the products.
-const elsewhere = cases.length > 0 ? { href: '/cases', name: 'the cases' } : { href: '/products', name: 'the products' };
-// Which product page and loop sit beside each quiz item in the result. Only
-// these few fields go into the page, so the catalogue (and its prices) stays
-// out of the quiz's script.
-const quizProducts = Object.fromEntries(
-  Object.entries(QUIZ_PRODUCT).flatMap(([item, slug]) => {
-    const p = productBySlug(slug);
-    return p ? [[item, { href: productHref(p), animation: p.animation, name: p.name }]] : [];
-  }),
-);
+/** Shown in the empty box in turn, so a visitor sees the kind of thing to write. */
+const examples = [
+  'Our quotes take hours and live in spreadsheets.',
+  'We type every job into the accounting system twice.',
+  'Our website is old and nobody enquires through it.',
+];
+const email = has('email') ? site.email : null;
 ---
 <Base
-  title="90-second quiz: what should your business fix?"
-  description="Nine questions, about 90 seconds, and no email needed. Find out which manual job in your business is worth fixing first."
-  crumbs={[{ name: 'Quiz', href: '/quiz' }]}
+  title="Tell us what you need: where should your business start?"
+  description="Type what you want done, in your own words. We suggest which of our products to start with, and ask a quick question only when it would change the answer."
+  crumbs={[{ name: 'Start here', href: '/quiz' }]}
   current="quiz"
   page="quiz"
   band="none"
 >
-  <section class="quiz">
+  <section class="quiz ask">
     <div class="wrap">
-      <div class="quiz-top load-in" id="quiz-top">
-        <h1 class="eyebrow">Nine questions: what should your business fix first?</h1>
-        <div class="plate quiz-progress" id="quiz-progress">
-          <Counter value={1} widest={questions.length} size="s" id="quiz-step" data-figure="other" />
-          <span>of <span>{questions.length}</span></span>
-        </div>
+      <div class="quiz-top load-in" id="ask-top">
+        <h1 class="eyebrow">Tell us what you need</h1>
+        <p class="plate quiz-progress" id="ask-progress" hidden>Follow-up <span class="fig" id="ask-step">1</span> of up to <span class="fig">{MAX_FOLLOW_UPS}</span></p>
       </div>
 
       <noscript>
-        <p class="quiz-noscript body">The quiz runs in the browser, so it needs JavaScript. Without it, <a href={elsewhere.href}>{elsewhere.name}</a> are the place to start.</p>
+        <div class="quiz-noscript">
+          <p class="body">This page needs JavaScript to suggest a starting point.</p>
+          <p class="body">
+            {email && <>Email us at <a href={`mailto:${email}`}>{email}</a> and tell us what you want done, or </>}
+            <a href={BOOK_HREF}>{email ? BOOK_LABEL.charAt(0).toLowerCase() + BOOK_LABEL.slice(1) : BOOK_LABEL}</a>.
+            The <a href="/quiz/classic">classic quiz</a> also needs JavaScript.
+          </p>
+        </div>
       </noscript>
 
-      {available ? (
-        <form class="load-in" style="--i:1" id="quiz-form" novalidate>
-          <div class="quiz-frame" id="quiz-frame">
-            {questions.map((q, i) => (
-              <fieldset class="quiz-screen" data-q={q.id} data-type={q.type} data-exclusive={'exclusive' in q ? q.exclusive : undefined} hidden={i > 0}>
-                <legend class="display-l quiz-q" tabindex="-1"><Fig text={q.text} /></legend>
-                {'hint' in q && <p class="body-s quiz-hint">{q.hint}</p>}
-                <div class="quiz-options">
-                  {q.options.map((o) => (
-                    <label class="quiz-option">
-                      <input type={q.type === 'multi' ? 'checkbox' : 'radio'} name={q.id} value={o.id} />
-                      <span><span class="quiz-label"><Fig text={o.label} /></span></span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
+      {/* Step 1: the box. Hidden until the script runs, so it is never shown where it cannot work. */}
+      <form class="ask-step load-in" style="--i:1" id="ask-form" novalidate hidden>
+        <label class="display-l quiz-q ask-q" for="ask-text">What do you want to get done?</label>
+        <p class="body ask-help" id="ask-help">Don't include passwords or personal details. What you type is sent to our AI provider to suggest a starting point.</p>
+        <div class="field ask-field">
+          <textarea
+            id="ask-text"
+            name="text"
+            rows="5"
+            maxlength={MAX_TEXT}
+            spellcheck="true"
+            aria-describedby="ask-help ask-count ask-text-error"
+            placeholder={`For example: ${examples[0]}`}
+            data-examples={JSON.stringify(examples.map((e) => `For example: ${e}`))}
+          ></textarea>
+          <div class="ask-meta">
+            <p class="field-error" id="ask-text-error" hidden></p>
+            <p class="body-s muted ask-count" id="ask-count"><span class="fig" id="ask-used">0</span> of <span class="fig">{MAX_TEXT}</span> characters</p>
           </div>
-          <div class="quiz-nav">
-            <button type="button" class="key key-l" id="quiz-next" hidden>Next</button>
-            <button type="button" class="body-s quiz-back" id="quiz-back" hidden>Back</button>
+          <p class="vh" id="ask-count-live" aria-live="polite"></p>
+        </div>
+        <div class="quiz-nav">
+          <button type="submit" class="key key-l" id="ask-send" data-label="Suggest where to start">Suggest where to start</button>
+          <a class="body-s quiz-back" href="/quiz/classic">Prefer the old quiz?</a>
+        </div>
+        <p class="form-legal">This site is protected by reCAPTCHA. <a href="/privacy">How we handle your details</a> · <a href="/terms">Terms</a></p>
+      </form>
+
+      {/* Step 2: one follow-up question. The script writes the question and its options. */}
+      <form class="ask-step" id="ask-follow" novalidate hidden>
+        <fieldset class="quiz-screen">
+          <legend class="display-l quiz-q" id="ask-follow-q" tabindex="-1"></legend>
+          <div class="quiz-options" id="ask-options"></div>
+          <div class="field ask-other" id="ask-other-wrap" hidden>
+            <label for="ask-other">In a few words</label>
+            <input id="ask-other" type="text" maxlength={MAX_ANSWER} autocomplete="off" aria-describedby="ask-other-error" />
+            <p class="field-error" id="ask-other-error" hidden></p>
           </div>
-        </form>
-      ) : (
-        <p class="body">The quiz is not open yet.</p>
-      )}
+        </fieldset>
+        <div class="quiz-nav">
+          <button type="submit" class="key key-l" id="ask-next" data-label="Next">Next</button>
+          <button type="button" class="body-s quiz-back" data-ask-restart>Start again</button>
+        </div>
+      </form>
 
-      <div class="result" id="quiz-result" hidden></div>
-      <script type="application/json" id="quiz-products" is:inline set:html={JSON.stringify(quizProducts)} />
+      <p class="body ask-status" id="ask-status" role="status"></p>
 
-      {/* Below the result, never in front of it. */}
-      <div class="quiz-enquiry result-block" id="quiz-enquiry" data-reveal hidden>
-        <h2 class="display-m">Send me this and get in touch.</h2>
-        <p class="body">Your answers and this result go to us with your details, and we reply to arrange a free conversation. So far only your nine answers have been read, to write this result. Nothing about you has been sent.</p>
-        <EnquiryForm kind="quiz" id="quiz-contact" submit="Send it and get in touch" />
+      {/* Whatever fails, the visitor has somewhere to go. */}
+      <div class="ask-fallback result-block" id="ask-fallback" tabindex="-1" hidden>
+        <h2 class="display-m">We could not suggest a starting point just now.</h2>
+        <p class="body" id="ask-fallback-why">Nothing you typed is lost. Try again in a minute, or take another way in.</p>
+        <ul class="ask-ways">
+          <li><a class="more" href="/quiz/classic">Take the classic quiz</a></li>
+          {email && <li><a class="more" href={`mailto:${email}`}>Email us at {email}</a></li>}
+          <li><a class="more" href={BOOK_HREF}>{BOOK_LABEL}</a></li>
+        </ul>
+      </div>
+
+      {/* Step 3: the result, written by the script. */}
+      <div class="result" id="ask-result" hidden></div>
+
+      {/* Step 4: below the result, never in front of it. */}
+      <div class="quiz-enquiry result-block" id="ask-enquiry" hidden>
+        <h2 class="display-m">Send us this and we will be in touch.</h2>
+        <p class="body">What you typed and this suggestion go to us with your details, and we reply to arrange a free conversation. Change anything below before you send it. Nothing you typed reaches us unless you send this form.</p>
+        <EnquiryForm kind="quiz" id="ask-contact" submit="Send it and get in touch" />
         <p class="result-back">
-          <a class="body-s" href={elsewhere.href}>See {elsewhere.name}</a>
-          <button class="body-s quiz-back" type="button" id="quiz-again">Start again</button>
+          <a class="body-s" href="/products">See everything we build</a>
+          <button class="body-s quiz-back" type="button" data-ask-restart>Start again</button>
+          <a class="body-s" href="/quiz/classic">Prefer the old quiz?</a>
         </p>
       </div>
     </div>
@@ -94,5 +131,5 @@ const quizProducts = Object.fromEntries(
 </Base>
 
 <script>
-  import '../scripts/quiz.ts';
+  import '../scripts/ask.ts';
 </script>

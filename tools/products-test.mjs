@@ -157,7 +157,7 @@ console.log('\nproduct pages');
   ok(live.every((p) => sitemap.includes(`/products/${p.slug}<`)) && hidden.every((h) => !sitemap.includes(`/products/${h.slug}<`)) && sitemap.includes('/products<'), 'the sitemap lists /products and every live product, and no other');
   // No standard price anywhere on the site.
   const everywhere = [];
-  for (const path of ['/', '/products', '/savers', '/quiz', '/services']) {
+  for (const path of ['/', '/products', '/savers', '/quiz', '/quiz/classic', '/services']) {
     const text = await (await page.goto(`${url}${path}`)).text();
     for (const p of catalogue.products) if (p.standardPrice && text.includes(p.standardPrice)) everywhere.push(`${path}: ${p.slug}`);
   }
@@ -213,14 +213,14 @@ for (const reduce of [true, false]) {
   await context.close();
 }
 
-/* ---------- Quiz result ---------- */
-console.log('\nquiz');
+/* ---------- Classic quiz result (/quiz/classic) ---------- */
+console.log('\nclassic quiz');
 {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await stub(context);
   const page = await context.newPage();
   const errors = watch(page).filter(() => true);
-  await page.goto(`${url}/quiz`, { waitUntil: 'load' });
+  await page.goto(`${url}/quiz/classic`, { waitUntil: 'load' });
   // A tap on a single-choice answer moves on by itself; a multiple choice needs Next.
   for (let i = 0; i < 12; i++) {
     if (!(await page.locator('#quiz-result').isHidden())) break;
@@ -244,7 +244,7 @@ console.log('\nquiz');
   ok(r.items > 0, `${r.items} recommended items`);
   ok(r.loops.length > 0 && r.loops.every((l) => l.drawn && l.href?.startsWith('/products/') && l.width <= 200), `loops beside the mapped items: ${r.loops.map((l) => l.href).join(', ')}`);
   ok(r.all === '/products', '"See everything we build" links to /products');
-  // reCAPTCHA is stubbed and /api/quiz is not served here, so a 404 for it is expected.
+  // reCAPTCHA is stubbed and /api/quiz/classic is not served here, so a 404 for it is expected.
   const real = errors.filter((e) => !/404|Failed to load resource/.test(e));
   ok(real.length === 0, `no console errors on the quiz result${real.length ? `: ${real.join(' | ')}` : ''}`);
   await page.screenshot({ path: join(out, 'quiz-result.png'), fullPage: true });

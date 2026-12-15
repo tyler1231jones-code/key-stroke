@@ -1,6 +1,8 @@
 // Cloudflare Workers with static assets (not Pages). Cloudflare serves the
 // built site in dist/ directly; only /api/* runs the Worker (src/worker.ts),
-// which writes the quiz result with Claude.
+// which answers the quizzes with Claude and opens the client forms.
+// Secrets (ANTHROPIC_API_KEY, RECAPTCHA_SECRET, ONBOARD_KEY, ONBOARD_PASSCODES)
+// are set in the dashboard, never here. For local runs, see .dev.vars.example.
 // Deploy with `npm run deploy` after `npx wrangler login` (done by a person).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -15,9 +17,12 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  // One visitor can ask for a quiz result 5 times a minute.
+  // One visitor (one IPv4 address, or one IPv6 /64, counted at each Cloudflare
+  // location) can make 6 quiz calls a minute across both quizzes: a whole
+  // one-box quiz is at most 4. This binding counts over 10 or 60 seconds only;
+  // a longer window needs a WAF rate limiting rule (README, "The quiz").
   "ratelimits": [
-    { "name": "QUIZ_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "QUIZ_LIMIT", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } },
     // One visitor can try a client form's passcode 5 times a minute.
     { "name": "ONBOARD_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
   ],

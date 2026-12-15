@@ -53,12 +53,14 @@ export async function open(sealed: Sealed, keyB64: string): Promise<string> {
  */
 export async function passcodeMatches(typed: string, stored: string): Promise<boolean> {
   const norm = (s: string) => enc.encode(s.toLowerCase().replace(/[\s\-‐-―]+/g, ''));
-  const [a, b] = await Promise.all([crypto.subtle.digest('SHA-256', norm(typed)), crypto.subtle.digest('SHA-256', norm(stored))]);
+  const kept = norm(stored);
+  const [a, b] = await Promise.all([crypto.subtle.digest('SHA-256', norm(typed)), crypto.subtle.digest('SHA-256', kept)]);
   const x = new Uint8Array(a);
   const y = new Uint8Array(b);
   let diff = 0;
   for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0 && stored.trim() !== '';
+  // A stored passcode that is only spaces or dashes counts as no passcode.
+  return diff === 0 && kept.length > 0;
 }
 
 /** A new random key, base64. */
