@@ -22,6 +22,7 @@ import { words, withArticle } from '../lib/format';
 import { posts } from '../lib/blog';
 import { socialGrid } from '../lib/social';
 import '../styles/home.css';
+import '../styles/home-b.css';
 import '../styles/blog.css';
 
 const today = dateInZone(site.timezone);
@@ -95,12 +96,34 @@ const crewCount = words(crew.length);
     </div>
   </section>
 
+  <!-- 1b. Hero, version B of the A/B test (docs/ab-homepage.md): the keyboard footage under liquid glass. Shown
+       only under html[data-ab="b"], in place of the hero above. The same headline, sentence and two buttons. The
+       canvas, the footage and the poster are all supplied by src/glass/ under B; under A nothing here is fetched.
+       The headline is a level-one heading by role: the page's one h1 element is the hero's above. -->
+  <section id="hero-b" class="hb on-900" aria-labelledby="hb-h">
+    <div class="hb-ground"></div>
+    <canvas class="hb-canvas" aria-hidden="true"></canvas>
+    <div class="hb-copy">
+      <p class="display-xl hb-h" id="hb-h" role="heading" aria-level="1">
+        {lines.map((line, i) => <><span class="hb-line" style={`--i:${i}`}><span>{line}</span></span>{' '}</>)}
+      </p>
+      <p class="lede hb-lede">{site.description}</p>
+      <div class="keys hb-keys">
+        <span style="--i:0"><BookButton /></span>
+        <span style="--i:1"><QuizButton secondary /></span>
+      </div>
+    </div>
+    <!-- Stops the footage and the strokes that draw themselves (WCAG 2.2.2). src/glass/hero.ts shows it when there
+         is motion to stop; pressed means paused. -->
+    <button type="button" class="plate hb-pause" aria-pressed="false" hidden>Pause motion</button>
+  </section>
+
   <!-- The header has no bar behind it while it sits on the hero. As soon as the hero starts to pass under it (at
        the end of the scroll sequence on a desktop, at the first scroll anywhere else) it gets its bar back. -->
   <script is:inline>
     (function () {
       var d = document.documentElement;
-      var pin = document.querySelector('.hero-pin');
+      var pin = document.querySelector(d.getAttribute('data-ab') === 'b' ? '#hero-b' : '.hero-pin');
       var bar = document.querySelector('.bar');
       if (!pin || !bar) { d.classList.remove('bar-bare'); return; }
       var bare = null;
@@ -264,4 +287,6 @@ const crewCount = words(crew.length);
 
 <script>
   import '../scripts/home.ts';
+  import { bootGlass } from '../glass/boot';
+  bootGlass();
 </script>
