@@ -1,6 +1,7 @@
 # Homepage A/B test: version B, the liquid glass hero
 
-Branch `homepage-ab`. Not deployed. Tyler's decisions (14 December 2026):
+Branch `homepage-ab`, merged into main and deployed on 16 December 2026, with the one-box quiz.
+Tyler's decisions (14 December 2026):
 
 | Question | Decision |
 | --- | --- |
@@ -70,11 +71,11 @@ Not counted yet: how many visitors saw each version. Without it nobody can check
 even, or notice if one version is broken in some browser. Options are in the final report to Tyler;
 until one is chosen, a version that is silently failing would show only as fewer enquiries.
 
-## Privacy Policy wording [DECIDE: Tyler to approve]
+## Privacy Policy wording (live in v1.7, 16 December 2026)
 
 The test stores which version a tab was shown (`ks-ab`), and the enquiry forms now send it. The
-Privacy Policy must say so before B goes live. Written on top of the approved v1.5 (branch
-`quiz-one-box`), as a v1.6:
+Privacy Policy says so from v1.7, effective 16 December 2026, which went live with the test and
+the one-box quiz:
 
 - **Cookies and browser storage**, replacing the sentence that begins "Your browser keeps two small
   items": "Your browser keeps three small items until you close the tab: which of two homepage designs
@@ -84,8 +85,9 @@ Privacy Policy must say so before B goes live. Written on top of the approved v1
 - **What we collect**, in the row for someone who sends an enquiry form, added: "Which of our two
   homepage designs you were shown, if you saw the homepage, so we can compare them."
 
-Then follow the policy pack's own change procedure: Markdown sources first, version and
-effective date, archive, knowledge base.
+Made through the policy pack's own change procedure: Markdown sources first, then the version
+and effective date, the archive and the knowledge base. `tools/legal-from-md.mjs` wrote it into
+`src/content/legal.json`.
 
 ## The footage
 

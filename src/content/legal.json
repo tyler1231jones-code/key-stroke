@@ -2,8 +2,8 @@
   "version": "1.4",
   "privacy": {
     "title": "Privacy Policy",
-    "version": "1.6",
-    "effective": "15 December 2026",
+    "version": "1.7",
+    "effective": "16 December 2026",
     "lede": "This policy explains what personal information Keystroke collects, why, where it goes, how long we keep it, how we protect it, and how to get it corrected or deleted. It covers our website (including the quiz, the enquiry forms and the client onboarding forms), our emails and calls, our social media accounts, and the work we do for clients.",
     "sections": [
       {
@@ -36,11 +36,11 @@
                 ],
                 [
                   "Quiz user",
-                  "Your nine answers, chosen from fixed options. The quiz does not ask for your name or email, and you can see your result without giving either"
+                  "What you type in the quiz box and any answers you give to its follow-up questions, or, in the classic quiz, your nine answers chosen from fixed options. The quiz does not ask for your name or email, and you can see your result without giving either. Please do not type passwords or personal details"
                 ],
                 [
                   "Someone who sends us an enquiry form",
-                  "Your name and email address. Your phone number, business name and message, if you choose to give them. Which service you asked about and the page you sent the form from. If you send the form under a quiz result, your nine answers and the result go with it"
+                  "Your name and email address. Your phone number, business name and message, if you choose to give them. Which service you asked about and the page you sent the form from. If you send the form under a quiz result, what you typed in the quiz (or your nine answers in the classic quiz) and the result go with it. Which of our two homepage designs you were shown, if you saw the homepage, so we can compare them"
                 ],
                 [
                   "Client using an onboarding form",
@@ -95,7 +95,7 @@
             "p": "If we collect your details from a public source, our first message tells you who we are, where we found your details, and how to stop hearing from us."
           },
           {
-            "p": "**Cookies and browser storage.** The site sets no cookies of its own. Google reCAPTCHA, which tells people from automated senders on the forms and the quiz, sets a cookie it needs to work on pages where a form or the quiz is used. Your browser keeps two small items until you close the tab: whether the homepage opening animation has played, and the quiz result it has just shown you. An onboarding form keeps your unsent answers in your browser on that device, so you can come back to them; they are removed when you send the form or clear your browser data. None of these holds your name or contact details for us to read."
+            "p": "**Cookies and browser storage.** The site sets no cookies of its own. Google reCAPTCHA, which tells people from automated senders on the forms and the quiz, sets a cookie it needs to work on pages where a form or the quiz is used. Your browser keeps three small items until you close the tab: which of two homepage designs it was shown (we are comparing them, and each tab is given one at random), whether the homepage opening animation has played, and the quiz result it has just shown you, with what you typed to get it. \"Start again\" clears the quiz result and what you typed. An onboarding form keeps your unsent answers in your browser on that device, so you can come back to them; they are removed when you send the form or clear your browser data. None of these holds your name or contact details for us to read."
           }
         ]
       },
@@ -157,11 +157,11 @@
         "h": "Software agents and AI",
         "blocks": [
           {
-            "p": "**The quiz.** The quiz result is written by a software agent built on Anthropic's Claude models. When you answer the last question, your nine answers go to our website and on to Claude, which writes the result you see. The quiz accepts only its own fixed options, so nothing you type reaches the model. Tyler and Kieran see a result only if you send it to us with the form beneath it."
+            "p": "**The quiz.** The quiz result is written by a software agent built on Anthropic's Claude models. What you type in the quiz box, and any answer you give to a follow-up question, goes to our website and on to Anthropic, an AI provider that may process it outside Australia (see \"Overseas disclosure\"). It is used only to suggest which of our products to start with, and to ask a follow-up question when the answer would change that suggestion. We do not store it: the website passes it on and keeps nothing once your result is shown. Tyler and Kieran see what you typed, and the result, only if you send them to us with the form beneath it; then we keep them as part of your enquiry. Please do not type passwords or personal details. In the classic quiz, only your nine answers from fixed options are sent."
           },
           {
             "ul": [
-              "**What the agent does.** It reads your answers, names the problem back to you, and recommends up to three items from our product list. Names and prices on the page come from the site's own content, not from the model. It cannot quote, commit to dates or agree to anything on our behalf.",
+              "**What the agent does.** It reads what you wrote, may ask up to three short follow-up questions, and recommends up to three items from our product list. Names and any figures on the page come from the site's own content, not from the model, and a result from the quiz box shows no prices. It cannot quote, commit to dates or agree to anything on our behalf.",
               "**No decisions about you.** A result is a suggestion. Nothing is approved, refused or priced for you by a computer program (see \"Automated decisions\" below).",
               "**Not used to train AI models.** Under Anthropic's commercial terms, information we send through its API is not used to train its models. Anthropic deletes API inputs and outputs within 30 days, except where it has to keep them longer to enforce its usage policy or comply with the law."
             ]
@@ -337,7 +337,7 @@
               "rows": [
                 [
                   "Quiz answers",
-                  "Not kept by the website. They are sent to Anthropic to write your result, and Anthropic deletes them within 30 days (section 5). If you send the form under the result, they are kept with your enquiry"
+                  "Not kept by the website. What you type and your answers are sent to Anthropic to write your result, and Anthropic deletes them within 30 days (section 5). If you send the form under the result, they are kept with your enquiry"
                 ],
                 [
                   "Enquiry forms and quiz results you send us",
@@ -431,8 +431,8 @@
   },
   "terms": {
     "title": "Website Terms of Use",
-    "version": "1.6",
-    "effective": "15 December 2026",
+    "version": "1.7",
+    "effective": "16 December 2026",
     "lede": "These terms apply to anyone using key-stroke.com.au, including the quiz, the enquiry forms and the client onboarding forms. By using the site you agree to them. Paid work is covered by our Client Terms of Engagement (KS-POL-03), not by these terms.",
     "sections": [
       {
@@ -471,8 +471,9 @@
           },
           {
             "ul": [
-              "**A result is a suggestion, not advice or a quote.** It is based only on your nine answers. Any hours figure is an estimate and is labelled as one. Only a written quote from us is a price.",
-              "**The agent can be wrong.** It is limited to our product list, and names and prices on the page come from the site's own content. If anything in a result conflicts with a written quote or these terms, the quote and the terms win.",
+              "**A result is a suggestion, not advice or a quote.** It is based only on what you tell the quiz: the words you type and any answers you give, or your nine answers in the classic quiz. A result from the quiz box shows no prices: we quote a fixed total once we have scoped the work. Any hours figure is an estimate and is labelled as one. Only a written quote from us is a price.",
+              "**The agent can be wrong.** It is limited to our product list, and names and any figures on the page come from the site's own content. If anything in a result conflicts with a written quote or these terms, the quote and the terms win.",
+              "**What you type.** Do not type passwords, other people's personal details or anything confidential. What you type is sent to our AI provider to write your result.",
               "**Nothing in a result binds either of us.** A contract exists only when you accept a written quote under our Client Terms of Engagement.",
               "**Limits.** To keep the quiz available, we limit how often one visitor can ask for a result."
             ]
@@ -827,8 +828,8 @@
   },
   "ai": {
     "title": "AI Use Policy",
-    "version": "1.0",
-    "effective": "15 December 2026",
+    "version": "1.1",
+    "effective": "16 December 2026",
     "lede": "We use AI every day: to build software, run agents for clients, write and check documents, and make images. This policy sets out the rules we follow when we do. It is based on the six practices in the Australian Government's Guidance for AI Adoption: decide who is accountable, understand the impacts, manage the risks, share essential information, test and monitor, and keep a person in control.",
     "sections": [
       {
@@ -856,7 +857,7 @@
                 [
                   "Anthropic's Claude, through its API",
                   "The website quiz, and the agents we build and run for clients",
-                  "The visitor's quiz answers. For client work, only the information the task needs"
+                  "What a visitor types into the quiz, or their answers in the classic quiz. For client work, only the information the task needs"
                 ],
                 [
                   "Anthropic's Claude apps and Claude Code, on a paid plan with model training turned off",
@@ -866,12 +867,12 @@
                 [
                   "Higgsfield",
                   "Images and video for the website, the blog and social media, and design work a client asks for",
-                  "Written prompts and our own images, and a client's logo or brand material when the client has agreed. Never personal information"
+                  "Written prompts and our own images, and a client's published logo or brand material when the client has agreed. Never personal or confidential information, because Higgsfield's terms let it use what it is given to improve its models"
                 ],
                 [
                   "Canva",
                   "Social media and design work, including its AI features",
-                  "Our own content, and a client's brand material when the client has agreed. Never personal information"
+                  "Our own content, and a client's published brand material when the client has agreed. Never personal or confidential information"
                 ]
               ]
             }
@@ -893,7 +894,7 @@
                 [
                   "The website quiz",
                   "A wrong or unsuitable suggestion",
-                  "It chooses only from our product list, and names and prices on the page come from the site's own content. The result says it is a suggestion, written by software. We re-run our test answers after any change"
+                  "It chooses only from our product list, and names and any figures on the page come from the site's own content. A result is labelled as an AI suggestion, and a result from the quiz box shows no prices. We re-run our test questions after any change"
                 ],
                 [
                   "Researching businesses we might contact",
@@ -908,7 +909,7 @@
                 [
                   "Blog posts and their images",
                   "Something untrue, or an image taken as real",
-                  "The person named on a post reviews and approves it. Images illustrate a point and do not show real clients, people, places or results"
+                  "Tyler or Kieran reviews and approves each post before it is published. Images illustrate a point and do not show real clients, people, places or results"
                 ],
                 [
                   "Agents and automations for clients",
@@ -944,10 +945,10 @@
         "blocks": [
           {
             "ul": [
-              "**The quiz** says its result is written by a software agent built on Anthropic's Claude, not by a person.",
+              "**The quiz** labels its result as an AI suggestion. Our Website Terms say it is written by a software agent built on Anthropic's Claude, not by a person.",
               "**Agents that talk to people,** on our website or in a client's business, say they are not a person, and offer a way to reach one.",
               "**Emails to businesses** are drafted with AI, as section 3 explains.",
-              "**Blog posts** are researched and drafted with AI. The person named on a post reviews and approves it, and stands behind what it says.",
+              "**Blog posts** are researched and drafted with AI. Tyler or Kieran reviews and approves each post before it is published, and we stand behind what it says.",
               "**Images and video** made with AI, such as the blog covers, illustrate a point. They do not show real clients, people, places or results. We show a client's work as a case only when it is real and the client has agreed, or when the material is ours to show.",
               "**Client designs** made with AI image or video tools are identified as such when we deliver them."
             ]
@@ -1004,7 +1005,7 @@
         "h": "Copyright",
         "blocks": [
           {
-            "p": "We do not train AI models on client data, and we do not scrape other people's websites to do so. Australian copyright needs a human author, so material produced by an AI tool may have no copyright. Our Client Terms (A8.2) say what that means for work we deliver."
+            "p": "We do not train AI models on client data, and we do not scrape other people's websites to do so. Australian copyright needs a human author, so material produced by an AI tool may have no copyright. Our Client Terms (section A8) set out who owns the work we deliver."
           }
         ]
       },

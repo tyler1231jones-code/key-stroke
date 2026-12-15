@@ -1,6 +1,8 @@
 # The one-box quiz
 
-Branch `quiz-one-box`, 9 December 2026. Not committed, not deployed.
+Branch `quiz-one-box`, 9 December 2026. Merged into main and deployed on 16 December 2026,
+with the homepage test. The v1.5 wording below went live as Privacy Policy and Website Terms
+v1.7, effective 16 December 2026, on top of v1.6 (15 December).
 
 The nine-question quiz at `/quiz` is replaced by one box: the visitor types
 what they want done, and gets a suggestion straight away, or after one to
@@ -17,7 +19,7 @@ three quick follow-up questions. The nine-question quiz stays at
 | A real reCAPTCHA token end to end | **Not run.** Needs a real secret, and `localhost` on the site key's domains |
 | Classic quiz at `/quiz/classic`, `POST /api/quiz/classic` | Implemented, Tested (`tools/products-test.mjs`), Verified in Edge |
 | Buttons, nav, footer, home band, `llms.txt`, README | Implemented, Verified (build and `npm run check`) |
-| Privacy Policy and Terms wording | Approved by Tyler, 9 December 2026. In `src/content/legal.json` as v1.5, in this change, so it goes live with the quiz |
+| Privacy Policy and Terms wording | Approved by Tyler, 9 December 2026. Live as v1.7, 16 December 2026, converted from the policy sources |
 | No prices on a result | Implemented, Tested (unit), Verified in Edge |
 | Client forms endpoint `POST /api/client` | Audited and fixed in this change. Implemented, Tested (unit, and the Worker's code probed before and after) |
 | Pre-commit secret scan (Build Standard) | Installed, Tested (blocks a planted fake key; the repository scans clean) |
