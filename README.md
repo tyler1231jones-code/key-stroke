@@ -726,9 +726,12 @@ npm run social:save -- new-posts.json
 ```
 
 Each picture is cut square to 640 by 640 and saved as WebP, the newest six
-posts are kept, and pictures no longer used are deleted. Claude does this
-from Metricool after each blog post goes out and in the monthly routine, then
-builds, checks and asks before pushing. The helper is `src/lib/social.ts`,
+posts are kept, and pictures no longer used are deleted. A weekly scheduled
+task does this from Metricool (owner's decision, 15 Dec 2026): it takes the
+newest published posts, builds and checks, and pushes to main only when the
+change is limited to `src/content/social.json` and `public/social/`. A week
+with no new post changes nothing. Its runbook is kept outside the repository,
+in the operating folder (Socials/Website grid). The helper is `src/lib/social.ts`,
 the tiles `src/components/SocialGrid.astro`.
 
 ## Share images
