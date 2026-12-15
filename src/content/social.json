@@ -1,7 +1,8 @@
 {
   "profiles": {
     "instagram": "https://www.instagram.com/keystroke_au",
-    "tiktok": "https://www.tiktok.com/@user6109743311226"
+    "tiktok": "https://www.tiktok.com/@keystroke_au",
+    "facebook": "https://www.facebook.com/people/Keystroke-AI-Solutions/61597262091725/"
   },
   "posts": [
     {
@@ -23,7 +24,7 @@
       "url": "https://facebook.com/reel/1210410321432436",
       "date": "2026-12-07",
       "image": "facebook-901aed087e.webp",
-      "alt": "Reel: an animated explainer, the words 'AI agent actually' over app panels for a chat, an inbox, a calendar, a reply draft and a task list."
+      "alt": "Reel: an animated explainer, the words 'That's an agent' above app panels for a chat, an inbox, a calendar, a reply draft, a task list and an approval box."
     },
     {
       "network": "instagram",
@@ -44,7 +45,7 @@
       "url": "https://facebook.com/reel/2562268030925526",
       "date": "2026-12-05",
       "image": "facebook-fa70cdb953.webp",
-      "alt": "Reel: an animated explainer, the word 'You've' above a bank app's list of transactions and an empty bank feed in an accounting app."
+      "alt": "Reel: an animated explainer, the words 'That's an API' above three linked boxes labelled Bank, API and Accounts, with a rules panel below."
     }
   ]
 }
