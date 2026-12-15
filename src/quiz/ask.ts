@@ -189,14 +189,34 @@ export function forbidden(s: string, ours: boolean): string | null {
 }
 
 /**
+ * The summary the page shows and pre-fills into the form. The schema cannot
+ * hold a length, and a model may run over: one that does is cut at the last
+ * full sentence that fits, or else at the last whole word with an ellipsis,
+ * never mid-word. Empty is refused.
+ */
+export function fitSummary(v: unknown): string | null {
+  if (typeof v !== 'string') return null;
+  const s = v.trim().replace(/\s+/g, ' ');
+  if (!s) return null;
+  if (s.length <= MAX_SUMMARY) return s;
+  const head = s.slice(0, MAX_SUMMARY);
+  const ends = [...head.matchAll(/[.?!](?= |$)/g)].map((m) => m.index ?? -1);
+  const end = ends.length ? ends[ends.length - 1] : -1;
+  if (end >= 40) return head.slice(0, end + 1);
+  const cut = s.slice(0, MAX_SUMMARY - 1).replace(/\s+\S*$/, '').trim();
+  return cut ? `${cut}…` : null;
+}
+
+/**
  * Every answer passes here before the page sees it. Unknown product ids are
  * dropped; a length or value out of bounds fails the answer, and the handler
  * asks once more before it gives up.
  */
-export function checkAnswer(raw: unknown, final: boolean): Checked {
+export function checkAnswer(raw: unknown, final: boolean, visitorText?: string): Checked {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, why: 'shape' };
   const r = raw as Record<string, unknown>;
-  const summary = within(r.summary, MAX_SUMMARY);
+  // No summary from the model: the visitor's own words, which are accurate by definition.
+  const summary = fitSummary(r.summary) ?? fitSummary(visitorText);
   if (!summary) return { ok: false, why: 'summary' };
   const badSummary = forbidden(summary, false);
   if (badSummary) return { ok: false, why: badSummary };

@@ -130,6 +130,7 @@ export async function handleAsk(request: Request, env: AskEnv, deps: AskDeps): P
   let tokensOut = 0;
   let attempts = 0;
   let last = 'none';
+  let seen = 'none';
   while (attempts < 2) {
     const left = TURN_MS - (deps.now() - started);
     if (attempts > 0 && left < RETRY_MIN_MS) break;
@@ -152,7 +153,10 @@ export async function handleAsk(request: Request, env: AskEnv, deps: AskDeps): P
     let checked: Checked = { ok: false, why: `stop-${reply.stopReason}` };
     if (reply.stopReason === 'end_turn' && reply.json) {
       try {
-        checked = checkAnswer(JSON.parse(reply.json), final);
+        const parsed = JSON.parse(reply.json);
+        // TEMPORARY (16 Dec 2026): the shape of the answer, never its text. Remove once the live quiz answers.
+        seen = `status=${parsed?.status} summary=${typeof parsed?.summary === 'string' ? parsed.summary.length : typeof parsed?.summary} out=${reply.outputTokens}`;
+        checked = checkAnswer(parsed, final, req.text);
       } catch {
         checked = { ok: false, why: 'json' };
       }
@@ -161,7 +165,9 @@ export async function handleAsk(request: Request, env: AskEnv, deps: AskDeps): P
       const answer = checked.answer;
       const recs = answer.status === 'done' ? answer.recommendations.length : 0;
       done(answer.status, ` turn=${turn} attempts=${attempts} recs=${recs} in=${tokensIn} out=${tokensOut}`);
-      return json(toPublic(answer));
+      const answered = json(toPublic(answer));
+      answered.headers.set('x-quiz-why', `ok; attempts=${attempts}; ${seen}`);
+      return answered;
     }
     last = checked.why;
   }
@@ -170,7 +176,7 @@ export async function handleAsk(request: Request, env: AskEnv, deps: AskDeps): P
   done('fallback', ` turn=${turn} attempts=${attempts} why=${last} in=${tokensIn} out=${tokensOut}`);
   // TEMPORARY (16 Dec 2026): the reason code, never the text, to diagnose the live fallback. Remove once fixed.
   const fellBack = refuse.unavailable();
-  fellBack.headers.set('x-quiz-why', `${last}; attempts=${attempts}`);
+  fellBack.headers.set('x-quiz-why', `${last}; attempts=${attempts}; ${seen}`);
   return fellBack;
 }
 

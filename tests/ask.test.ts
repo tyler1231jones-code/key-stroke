@@ -209,12 +209,28 @@ describe('checkAnswer', () => {
   });
 
   it('enforces the text lengths the schema cannot', () => {
-    assert.deepEqual(checkAnswer(done({ summary: long(MAX_SUMMARY + 1) }), false), { ok: false, why: 'summary' });
     assert.ok(checkAnswer(done({ summary: long(MAX_SUMMARY) }), false).ok);
     assert.deepEqual(checkAnswer(done({ recommendations: [{ product_id: WEBSITE, reason: long(MAX_REASON + 1) }] }), false), { ok: false, why: 'reason' });
     assert.deepEqual(checkAnswer(needMore({ question: { text: long(MAX_QUESTION + 1), options: ['a', 'b'] } }), false), { ok: false, why: 'question-text' });
     assert.deepEqual(checkAnswer(needMore({ question: { text: 'Which?', options: ['a', long(MAX_OPTION + 1)] } }), false), { ok: false, why: 'option-length' });
     assert.deepEqual(checkAnswer(done({ summary: '   ' }), false), { ok: false, why: 'summary' });
+  });
+
+  it('cuts a long summary at the last full sentence, or the last whole word, and never refuses it', () => {
+    const sentences = 'We quote every job by hand in Excel. ' + 'It takes hours and the numbers are often wrong. '.repeat(10);
+    const a = checkAnswer(done({ summary: sentences }), false);
+    assert.ok(a.ok && a.answer.summary.length <= MAX_SUMMARY && a.answer.summary.endsWith('wrong.'));
+    const words = 'quote '.repeat(80);
+    const b = checkAnswer(done({ summary: words }), false);
+    assert.ok(b.ok && b.answer.summary.length <= MAX_SUMMARY && b.answer.summary.endsWith('quote…'));
+    const c = checkAnswer(done({ summary: long(MAX_SUMMARY + 1) }), false);
+    assert.ok(c.ok && c.answer.summary.length === MAX_SUMMARY && c.answer.summary.endsWith('…'));
+  });
+
+  it('uses the visitor\'s own words when the model gives no summary', () => {
+    const a = checkAnswer(done({ summary: '' }), false, '  Our quotes take hours. ');
+    assert.ok(a.ok && a.answer.summary === 'Our quotes take hours.');
+    assert.deepEqual(checkAnswer(done({ summary: '' }), false), { ok: false, why: 'summary' });
   });
 
   it('enforces the enums', () => {
@@ -473,7 +489,7 @@ describe('handleAsk', () => {
   });
 
   it('retries once on a bad answer, then succeeds', async () => {
-    const { d, calls, logs } = deps([reply(done({ summary: long(MAX_SUMMARY + 1) })), reply(done())]);
+    const { d, calls, logs } = deps([reply(done({ recommendations: [{ product_id: WEBSITE, reason: long(MAX_REASON + 1) }] })), reply(done())]);
     const res = await handleAsk(post(), ENV, d);
     assert.equal(res.status, 200);
     assert.equal(calls.length, 2);
