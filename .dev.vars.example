@@ -1,0 +1,19 @@
+# Local secrets for `npx wrangler dev`. Copy this file to .dev.vars (which git
+# ignores) and fill in your own values. Never commit real values, and never put
+# a secret in a PUBLIC_ variable: Astro ships those to the browser.
+# On Cloudflare, set the same names as secrets in the dashboard
+# (Worker > Settings > Variables and Secrets), not as plain variables.
+
+# An API key from the Claude Console, made in a workspace used only for this
+# website, with a low monthly spend limit set on that workspace.
+ANTHROPIC_API_KEY=
+
+# The reCAPTCHA v3 secret key that pairs with recaptchaSiteKey in src/content/site.json.
+RECAPTCHA_SECRET=
+
+# Optional. Only for an API key that is not tied to one workspace: the workspace to bill.
+# ANTHROPIC_WORKSPACE_ID=
+
+# The client onboarding forms (README, "Client forms"). Not needed for the quiz.
+# ONBOARD_KEY=
+# ONBOARD_PASSCODES={}

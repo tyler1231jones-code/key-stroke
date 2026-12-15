@@ -13,9 +13,10 @@ yarn-error.log*
 pnpm-debug.log*
 
 
-# environment variables
+# environment variables: every .env file but the example
 .env
-.env.production
+.env.*
+!.env.example
 
 # macOS-specific files
 .DS_Store
@@ -28,8 +29,10 @@ pnpm-debug.log*
 /renders/
 .wrangler/
 
-# local Worker secrets
+# local Worker secrets: .dev.vars and its per-environment copies, but not the example
 .dev.vars
+.dev.vars.*
+!.dev.vars.example
 
 # The repository is public. These stay on this computer and never go to git:
 # the internal business documents, anything that holds personal details, and

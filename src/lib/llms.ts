@@ -61,7 +61,7 @@ export function llmsIndex(blog: Post[] = []): string {
     `- [Book a free consultation](${abs('/contact')}): tell us what you need help with. ${products.audit.free}`,
     `- [${products.audit.name}](${abs('/audit')}): ${products.audit.what}`,
     `- [Keystroke Savers and prices](${abs('/savers')}): ${products.savers.what} The page lists every published price.`,
-    `- [The quiz](${abs('/quiz')}): nine questions that suggest what your business should fix first.`,
+    `- [Tell us what you need](${abs('/quiz')}): type what you want done and get a suggestion of which product to start with. The nine-question quiz is at ${abs('/quiz/classic')}.`,
     '',
     '## Case studies',
     '',

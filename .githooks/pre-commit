@@ -1,0 +1,13 @@
+#!/bin/sh
+# Keystroke Build Standard: pre-commit hook.
+# Blocks any commit that contains a secret or a credential file.
+# Enable once per clone with:  git config core.hooksPath .githooks
+
+root=$(git rev-parse --show-toplevel) || exit 1
+
+if [ ! -f "$root/scripts/secret-scan.sh" ]; then
+  echo "pre-commit: scripts/secret-scan.sh is missing. Restore it before committing." >&2
+  exit 1
+fi
+
+exec sh "$root/scripts/secret-scan.sh" --staged

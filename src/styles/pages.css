@@ -124,6 +124,29 @@
 .result-cost .figure { font-size: 19px; line-height: 28px; font-weight: 500; }
 .result-back { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); align-items: center; }
 
+/* ============ Quiz: the one box (/quiz) ============ */
+.ask-step[hidden], .ask-fallback[hidden], .ask-other[hidden], .quiz-progress[hidden] { display: none; }
+.ask-step { display: grid; gap: var(--space-6); justify-items: start; }
+.ask-q { display: block; margin-bottom: 0; }
+.ask-help { margin: 0; }
+.ask-field { width: 100%; max-width: 760px; }
+.ask-field textarea { min-height: 176px; }
+/* The examples are hints worth reading: muted ink, at full contrast (4.5:1 or more). */
+.ask-field textarea::placeholder { color: var(--ink-muted); opacity: 1; }
+.ask-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--space-2) var(--space-4); }
+.ask-count { margin-left: auto; }
+.ask-step .quiz-nav { margin-top: 0; flex-wrap: wrap; }
+.ask-other { width: 100%; max-width: 760px; margin-top: var(--space-4); }
+.ask-status:empty { display: none; }
+.ask-status { color: var(--ink-muted); margin-top: var(--space-6); }
+.ask-fallback { margin-top: var(--space-12); }
+.ask-ways { display: grid; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+.ask-ways .more { margin-top: 0; }
+.ask .quiz-noscript { display: grid; gap: var(--space-4); }
+.ask-told { display: grid; gap: var(--space-2); border-left: 2px solid var(--readout); padding-left: var(--space-4); max-width: 760px; }
+.ask-told .plate { color: var(--ink-muted); }
+.ask-label { color: var(--ink-muted); }
+
 /* ============ 404 ============ */
 .lost { min-height: 50svh; }
 .lost-more { margin-top: 0; }

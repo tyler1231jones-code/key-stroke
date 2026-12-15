@@ -118,9 +118,9 @@ const base = {
   await context.close();
 }
 
-/* Quiz: nothing is sent until the form under the result is sent */
+/* The classic quiz (/quiz/classic): nothing is sent until the form under the result is sent */
 {
-  const { context, page, payloads, external } = await open('/quiz#r=a.c.ab.c.d.c.c.a.b');
+  const { context, page, payloads, external } = await open('/quiz/classic#r=a.c.ab.c.d.c.c.a.b');
   await page.waitForTimeout(400);
   if (payloads.length) bad('Quiz: a payload was produced before the form was sent');
   if (external.length) bad(`Quiz: requests before the form was touched: ${external.join(', ')}`);
@@ -133,7 +133,7 @@ const base = {
   await fillAndSend(page, 'quiz-contact', 'Quiz');
   report('Quiz result', payloads, {
     ...base,
-    page: (v) => v === '/quiz',
+    page: (v) => v === '/quiz/classic',
     quiz_answers: (v) => typeof v === 'string' && v.split('\n').length === 9,
     quiz_recommended: (v) => typeof v === 'string' && v.includes('1.'),
     quiz_result: (v) => typeof v === 'string' && v.includes('#r=a.c.ab.c.d.c.c.a.b'),

@@ -1,7 +1,7 @@
 ---
 // How every page ends: one sentence and the two buttons. The free
-// consultation is the primary action; the quiz is the way in for someone who
-// is not ready to talk yet.
+// consultation is the primary action; telling us what you need (the one-box
+// quiz) is the way in for someone who is not ready to talk yet.
 import BookButton from './BookButton.astro';
 import QuizButton from './QuizButton.astro';
 
@@ -13,7 +13,7 @@ const { service } = Astro.props;
 ---
 <section class="band on-900" aria-labelledby="close-h" data-reveal>
   <div class="wrap band-inner">
-    <h2 class="display-l" id="close-h">Book a free consultation, or start with the quiz.</h2>
+    <h2 class="display-l" id="close-h">Book a free consultation, or tell us what you need.</h2>
     <div class="keys">
       <BookButton service={service} />
       <QuizButton secondary />

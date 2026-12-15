@@ -1,6 +1,6 @@
-// The quiz interpreter: deterministic rules over quiz.json and products.json.
+// The classic quiz's interpreter (/quiz/classic): deterministic rules over quiz.json and products.json.
 // No model call here. This is the result the page can always work out itself;
-// when /api/quiz answers, Claude's read of the same answers is shown in its
+// when /api/quiz/classic answers, Claude's read of the same answers is shown in its
 // place (src/worker.ts, src/scripts/quiz.ts). It recommends only from the product list, never more than
 // three items, never a price beyond the published ranges, and nothing the
 // answers do not support. When no item qualifies it says buy nothing yet.
@@ -70,7 +70,7 @@ function recommendation(item: Item, businessType: string | null): Recommendation
   return { id: item.id, name: item.name, service: s.name, serviceSlug: s.slug, range: band?.range ?? '', case: linked };
 }
 
-/** The same, for a product chosen by id (the picks that come back from /api/quiz). */
+/** The same, for a product chosen by id (the picks that come back from /api/quiz/classic). */
 export function recommendationFor(id: string, a: Answers): Recommendation | null {
   const item = products.items.find((x) => x.id === id);
   return item ? recommendation(item, businessTypeOf(a)) : null;

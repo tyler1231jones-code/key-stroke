@@ -1,8 +1,13 @@
 // The Worker in front of the site. Everything is still served as static files
 // from dist/; only /api/* reaches this code (see wrangler.jsonc).
 //
-//   POST /api/quiz    the nine quiz answers and a reCAPTCHA token in, a read
-//                     of the answers written by Claude out
+//   POST /api/quiz          the one-box quiz (/quiz): what the visitor typed,
+//                           any follow-up answers and a reCAPTCHA token in;
+//                           a follow-up question or a result out. See
+//                           src/quiz/handler.ts.
+//   POST /api/quiz/classic  the nine-question quiz (/quiz/classic): the nine
+//                           answers and a reCAPTCHA token in, a read of the
+//                           answers written by Claude out
 //   GET  /api/health  whether the two secrets are set. Says yes or no, never
 //                     the values.
 //   GET  /api/stamp   the time and the visitor's IP address, recorded with an
@@ -10,8 +15,10 @@
 //   POST /api/client  a client form's id and passcode in, the form out
 //                     (src/onboarding/sealed.ts, README "Client forms")
 //
-// One quiz request works like this:
+// One classic quiz request works like this:
 //
+//   0. JSON only, from this site's pages only, no larger than 8 KB, and
+//      within the visitor's allowance (shared with the one-box quiz).
 //   1. The answers are checked against quiz.json. Only the quiz's own option
 //      ids are accepted, never free text, so nothing a visitor types reaches
 //      the model.
@@ -31,7 +38,10 @@
 //   ONBOARD_KEY         the key the client forms are sealed with (clients/.key)
 //   ONBOARD_PASSCODES   each client form's passcode, as JSON: {"<id>": "<passcode>"}
 import Anthropic from '@anthropic-ai/sdk';
-import { open, passcodeMatches } from './onboarding/sealed';
+import { handleAsk, recaptchaV3 } from './quiz/handler';
+import { isJson, json, rateKey, readCapped, sameOrigin } from './lib/request';
+import { callClaude } from './quiz/claude';
+import { clientForm } from './onboarding/endpoint';
 import { sealedForms } from './onboarding/sealed/index';
 import quiz from './content/quiz.json';
 import productsJson from './content/products.json';
@@ -63,16 +73,12 @@ export interface Advice {
 
 const MODEL = 'claude-opus-5-5';
 const MAX_PICKS = quiz.sizing.maxItems;
-const MIN_SCORE = 0.5;
 /** The reCAPTCHA action the page asks for. A token for another action is refused. */
 const QUIZ_ACTION = 'quiz_result';
 
 const items = productsJson.items.filter((item) => site.demo || !item.demo);
 const serviceOf = (practice: string) => servicesJson.find((s) => s.practice === practice);
 const toolNames = servicesJson.flatMap((s) => s.products.map((p) => p.name));
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
 /* ---------- 1. The answers ---------- */
 function checkAnswers(input: unknown): Answers | null {
@@ -92,21 +98,8 @@ function checkAnswers(input: unknown): Answers | null {
 }
 
 /* ---------- 2. reCAPTCHA ---------- */
-async function human(token: string, secret: string, ip: string | null): Promise<boolean> {
-  const body = new URLSearchParams({ secret, response: token });
-  if (ip) body.set('remoteip', ip);
-  const response = await fetch('https://www.google.com/recaptcha/api/siteverify', { method: 'POST', body });
-  if (!response.ok) return false;
-  const verdict = (await response.json()) as { success?: boolean; score?: number; action?: string; 'error-codes'?: string[] };
-  if (!verdict.success) {
-    console.warn('reCAPTCHA refused the token:', verdict['error-codes']);
-    return false;
-  }
-  const passed = verdict.action === QUIZ_ACTION && (verdict.score ?? 0) >= MIN_SCORE;
-  // Why a visitor was turned away, for the Worker's logs.
-  if (!passed) console.warn(`reCAPTCHA turned a visitor away: score ${verdict.score}, action "${verdict.action}" (needs ${MIN_SCORE} and "${QUIZ_ACTION}").`);
-  return passed;
-}
+// recaptchaV3 in src/quiz/handler.ts, shared with the one-box quiz: right
+// site, right action (QUIZ_ACTION), score 0.5 or more, five-second limit.
 
 /* ---------- 3. Claude ---------- */
 const SYSTEM = `You write the result of a short quiz on the website of ${site.name}, a two-person Australian firm that finds the admin a small business does by hand and rebuilds it so it runs itself. The visitor owns or runs a business and has just answered nine multiple-choice questions. They read your reply on the result page, straight after the last question.
@@ -228,33 +221,43 @@ async function quizResult(request: Request, env: Env): Promise<Response> {
   const secret = env.RECAPTCHA_SECRET ?? env.RECAPTCHA_SECRET_KEY;
   if (!env.ANTHROPIC_API_KEY || !secret) {
     console.error('The quiz cannot run: ANTHROPIC_API_KEY or RECAPTCHA_SECRET is not set on this Worker.');
-    return json({ error: 'not-configured' }, 503);
+    return json({ error: 'unavailable' }, 503);
   }
-  // The site's own pages only.
-  const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: 'forbidden' }, 403);
+  // JSON, from the site's own pages only, and small: the same checks as /api/quiz (src/quiz/handler.ts).
+  if (!isJson(request)) return json({ error: 'bad-request' }, 415);
+  if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
   if (Number(request.headers.get('content-length') ?? 0) > 8192) return json({ error: 'too-large' }, 413);
+  const read = await readCapped(request, 8192);
+  if (!read.ok) return read.why === 'too-large' ? json({ error: 'too-large' }, 413) : json({ error: 'bad-request' }, 400);
 
   let body: { answers?: unknown; token?: unknown };
   try {
-    body = await request.json();
+    body = JSON.parse(read.text);
   } catch {
     return json({ error: 'bad-request' }, 400);
   }
+  if (!body || typeof body !== 'object') return json({ error: 'bad-request' }, 400);
   const answers = checkAnswers(body.answers);
   if (!answers || typeof body.token !== 'string' || body.token.length < 20 || body.token.length > 4096) return json({ error: 'bad-request' }, 400);
 
   const ip = request.headers.get('cf-connecting-ip');
-  if (env.QUIZ_LIMIT && !(await env.QUIZ_LIMIT.limit({ key: ip ?? 'unknown' })).success) return json({ error: 'slow-down' }, 429);
+  // One allowance for both quizzes (rateKey).
+  if (env.QUIZ_LIMIT && !(await env.QUIZ_LIMIT.limit({ key: rateKey(ip) })).success) return json({ error: 'slow-down' }, 429);
 
-  if (!(await human(body.token, secret, ip))) return json({ error: 'recaptcha' }, 403);
+  // Right site, right action, score 0.5 or more, with a time limit; any failure turns the visitor away.
+  let passed = false;
+  try {
+    passed = await recaptchaV3(body.token, secret, ip, new URL(request.url).hostname, QUIZ_ACTION);
+  } catch {
+    passed = false;
+  }
+  if (!passed) return json({ error: 'forbidden' }, 403);
 
   try {
     const advice = await advise(answers, env.ANTHROPIC_API_KEY, env.ANTHROPIC_WORKSPACE_ID);
-    return advice ? json({ advice }) : json({ error: 'no-advice', reason: 'empty' }, 502);
+    return advice ? json({ advice }) : json({ error: 'no-advice' }, 502);
   } catch (err) {
-    // The kind of failure goes back with the error, so one can be told from
-    // another without the logs. The full message stays in the logs.
+    // The kind of failure goes to the logs only. The page is told nothing about the inside.
     let reason = 'worker';
     if (err instanceof Anthropic.AuthenticationError) {
       reason = 'api-key';
@@ -268,67 +271,31 @@ async function quizResult(request: Request, env: Env): Promise<Response> {
     } else {
       console.error('The quiz result failed:', err);
     }
-    return json({ error: 'no-advice', reason }, 502);
+    console.warn(`quiz-classic result=fallback why=${reason}`);
+    return json({ error: 'no-advice' }, 502);
   }
 }
 
 /* ---------- Client forms ---------- */
-// A wrong passcode and an unknown id get the same answer, in about the same
-// time, so the reply says nothing about which forms exist. Nothing about the
-// request is logged: not the id, not what was typed.
-async function clientForm(request: Request, env: Env): Promise<Response> {
-  let passcodes: Record<string, unknown> = {};
-  try {
-    passcodes = JSON.parse(env.ONBOARD_PASSCODES ?? '{}');
-  } catch {
-    console.error('ONBOARD_PASSCODES is not valid JSON.');
-  }
-  if (!env.ONBOARD_KEY || !passcodes || typeof passcodes !== 'object') return json({ error: 'not-configured' }, 503);
-  const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: 'forbidden' }, 403);
-  if (Number(request.headers.get('content-length') ?? 0) > 1024) return json({ error: 'too-large' }, 413);
-
-  const ip = request.headers.get('cf-connecting-ip');
-  if (env.ONBOARD_LIMIT && !(await env.ONBOARD_LIMIT.limit({ key: ip ?? 'unknown' })).success) return json({ error: 'slow-down' }, 429);
-
-  let body: { id?: unknown; passcode?: unknown };
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: 'bad-request' }, 400);
-  }
-  const { id, passcode } = body;
-  if (typeof id !== 'string' || !/^[a-z0-9-]{6,64}$/.test(id) || typeof passcode !== 'string' || passcode.length > 200) return json({ error: 'bad-request' }, 400);
-
-  const sealed = Object.hasOwn(sealedForms, id) ? sealedForms[id] : undefined;
-  const stored = Object.hasOwn(passcodes, id) && typeof passcodes[id] === 'string' ? (passcodes[id] as string) : '';
-  // Always compare, even with nothing to compare against, so timing tells nothing.
-  const matches = await passcodeMatches(passcode, stored || '\u0000no form');
-  if (!sealed || !stored || !matches) return json({ error: 'no-match' }, 403);
-  try {
-    return json({ form: JSON.parse(await open(sealed, env.ONBOARD_KEY)) });
-  } catch {
-    console.error('A client form would not open with ONBOARD_KEY. Was it sealed with a different key?');
-    return json({ error: 'not-configured' }, 503);
-  }
-}
+// clientForm in src/onboarding/endpoint.ts.
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/quiz') {
-      return request.method === 'POST' ? quizResult(request, env) : json({ error: 'method' }, 405);
+      return handleAsk(request, env, { human: recaptchaV3, model: callClaude, now: () => Date.now(), log: (line) => console.log(line) });
     }
-    if (pathname === '/api/client') {
-      return request.method === 'POST' ? clientForm(request, env) : json({ error: 'method' }, 405);
+    if (pathname === '/api/quiz/classic') {
+      return request.method === 'POST' ? quizResult(request, env) : json({ error: 'method' }, 405, { allow: 'POST' });
     }
+    if (pathname === '/api/client') return clientForm(request, env, sealedForms);
     // The onboarding forms record when, and from which address, a client
     // accepted the terms. Read by the page just before it sends.
     if (pathname === '/api/stamp') {
       return json({ at: new Date().toISOString(), ip: request.headers.get('cf-connecting-ip') ?? null });
     }
     if (pathname === '/api/health') {
-      return json({ anthropicKey: Boolean(env.ANTHROPIC_API_KEY), recaptchaSecret: Boolean(env.RECAPTCHA_SECRET ?? env.RECAPTCHA_SECRET_KEY), rateLimit: Boolean(env.QUIZ_LIMIT), onboardKey: Boolean(env.ONBOARD_KEY), onboardPasscodes: Boolean(env.ONBOARD_PASSCODES) });
+      return json({ anthropicKey: Boolean(env.ANTHROPIC_API_KEY), recaptchaSecret: Boolean(env.RECAPTCHA_SECRET ?? env.RECAPTCHA_SECRET_KEY), rateLimit: Boolean(env.QUIZ_LIMIT), onboardKey: Boolean(env.ONBOARD_KEY), onboardPasscodes: Boolean(env.ONBOARD_PASSCODES), onboardLimit: Boolean(env.ONBOARD_LIMIT) });
     }
     if (pathname.startsWith('/api/')) return json({ error: 'not-found' }, 404);
     return env.ASSETS.fetch(request);
