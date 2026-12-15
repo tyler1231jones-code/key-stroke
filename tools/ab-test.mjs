@@ -351,7 +351,9 @@ const FORMS = [
   { path: '/contact', id: 'contact-form' },
   { path: '/audit', id: 'audit-form' },
   { path: '/savers', id: 'savers-form' },
-  { path: '/quiz#r=a.c.ab.c.d.c.c.a.b', id: 'quiz-contact' },
+  // The classic quiz's form. The one-box quiz's form (/quiz, #ask-contact) is the same EnquiryForm, wired by the same
+  // src/scripts/forms.ts, but it shows only after the Worker answers, and this server has no Worker.
+  { path: '/quiz/classic#r=a.c.ab.c.d.c.c.a.b', id: 'quiz-contact' },
 ];
 // Reduced motion keeps the 3D stage off: under the software renderer these tools use, the audit page's live scene
 // takes so long a frame that Playwright's "is it still moving" check before typing never settles. The forms
