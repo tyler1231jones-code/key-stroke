@@ -782,6 +782,13 @@ the site at key-stroke.com.au updates in about a minute. That build does not
 run `npm run ready`, so nothing stops demo content going live; run
 `npm run build && npm run check` before pushing.
 
+A push to any other branch builds a Preview instead (`npx wrangler preview`,
+in open beta), which leaves the live site alone. That command needs the
+`previews` block in `wrangler.jsonc`: it repeats the two rate limits with
+their own namespaces (2001 and 2002), because a Preview gets none of the live
+Worker's bindings. A new binding added at the top level needs a Preview copy
+there too.
+
 `npm run deploy` (ready check, build, check, then `wrangler deploy`) is for a
 deploy from this computer instead. It needs `npx wrangler login` first, done
 by a person in their own browser, and it refuses while any demo content
