@@ -195,6 +195,13 @@ still in the page (hidden).
   lost: the same, and the glass comes back if the context is restored. Off screen or in a hidden tab,
   nothing is drawn and the video pauses. If the device cannot keep up while the trail is drawn, the
   canvas drops its pixel ratio.
+- **Serving the video.** Safari (iPhone, iPad, Mac) plays a video only from a server that answers a
+  Range request with a 206 and just the bytes asked for. Cloudflare's static assets do not: they send
+  the whole file with a 200, on Cloudflare and in `wrangler dev`. So `wrangler.jsonc` runs the Worker
+  first for `/media/*`, and `src/worker.ts` (`media()`) cuts the range out of the file. Without it,
+  Safari would show B's poster and never the footage. After a deploy, check with
+  `curl.exe -s -D - -o NUL -r 0-1 https://key-stroke.com.au/media/hero-b/keys-720.mp4`: it should say
+  `206`, `content-range: bytes 0-1/367770` and `content-length: 2`.
 - **Test.** `node tools/hero-b-test.mjs` (`npm run hero-b`; add `--no-fps` to skip the 15-second
   headed frame-rate run). First the files: `public/media/hero-b/` holds the two videos and the two
   posters and nothing else. Then both versions in Edge at desktop and phone sizes. It reads the trail

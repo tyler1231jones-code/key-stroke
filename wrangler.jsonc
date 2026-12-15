@@ -1,6 +1,7 @@
 // Cloudflare Workers with static assets (not Pages). Cloudflare serves the
 // built site in dist/ directly; only /api/* runs the Worker (src/worker.ts),
-// which writes the quiz result with Claude.
+// which writes the quiz result with Claude, and /media/*, where it answers
+// Range requests so Safari plays the homepage video.
 // Deploy with `npm run deploy` after `npx wrangler login` (done by a person).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -13,7 +14,7 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/media/*"]
   },
   // One visitor can ask for a quiz result 5 times a minute.
   "ratelimits": [

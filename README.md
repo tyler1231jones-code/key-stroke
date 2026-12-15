@@ -811,7 +811,9 @@ npm run build && npm run og && npm run build
 The target is **Cloudflare Workers with static assets**, not Pages.
 `wrangler.jsonc` points `assets.directory` at `dist/` and serves `404.html` for
 unknown addresses. The one Worker script, `src/worker.ts`, answers `/api/*`
-only (see "The quiz result").
+(see "The quiz result") and `/media/*`, where it answers Range requests
+itself: Cloudflare's static assets ignore them, and Safari will not play a
+video without them (`docs/ab-homepage.md`, "Serving the video").
 
 **The live site deploys itself.** The Worker `key-stroke` is connected to the
 GitHub repository `tyler1231jones-code/key-stroke`. Every push to `main`
