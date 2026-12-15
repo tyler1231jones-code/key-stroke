@@ -32,7 +32,7 @@ const live = process.argv.includes('--live');
 const local = live ? null : await serve();
 const base = live ? 'https://key-stroke.com.au' : local.url;
 
-const PAGES = ['/', '/services', '/services/websites-and-software', '/cases', '/cases/001', '/audit', '/crew', '/savers', '/quiz', '/contact', '/counting', '/privacy', '/onboard/website-build'];
+const PAGES = ['/', '/services', '/services/websites-and-software', '/audit', '/crew', '/savers', '/quiz', '/contact', '/counting', '/privacy', '/onboard/website-build'];
 const ALL = [
   { name: 'chrome', type: chromium, options: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } },
   { name: 'edge', type: chromium, options: { channel: 'msedge' } },

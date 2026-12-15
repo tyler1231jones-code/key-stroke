@@ -2,7 +2,7 @@
 // The footer: what KEYSTROKE is, where everything lives, and how to reach it.
 // A contact detail that is not set yet in site.json is left out.
 import Logotype from './Logotype.astro';
-import { site, services, crew, has, serviceHref, BOOK_HREF, BOOK_LABEL } from '../lib/data';
+import { site, services, crew, cases, has, serviceHref, BOOK_HREF, BOOK_LABEL } from '../lib/data';
 import { posts } from '../lib/blog';
 
 interface Props {
@@ -27,6 +27,7 @@ const company = [
   { label: 'Security', href: '/security' },
   { label: 'Client terms', href: '/legal/client-terms-v1.6.pdf' },
 ]
+  .filter((link) => link.href !== '/cases' || cases.length > 0) // Cases while a case is published
   .filter((link) => link.href !== '/crew' || crew.length > 0) // Crew once an agent runs for clients
   .filter((link) => link.href !== '/blog' || blog); // the blog once a post is published
 ---

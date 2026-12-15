@@ -69,17 +69,17 @@ for (const [path, sel] of [['/savers#enquire', '#enquire'], ['/products#clear', 
 // 4. Home, scroll well down, follow a link, come back: the page is where it was left.
 await page.goto(`${url}/`, { waitUntil: 'load' });
 await settle(1500);
-const more = page.locator('a.more[href="/cases"]').first();
+const more = page.locator('a.more[href="/savers"]').first();
 await more.scrollIntoViewIfNeeded();
 await page.waitForTimeout(600);
-const before = await where('a.more[href="/cases"]');
+const before = await where('a.more[href="/savers"]');
 await shot('home-before-leaving');
 await more.tap();
 await settle();
-ok((await where('h1')).path === '/cases', 'the link opens /cases');
+ok((await where('h1')).path === '/savers', 'the link opens /savers');
 await page.goBack();
 await settle(1800);
-const after = await where('a.more[href="/cases"]');
+const after = await where('a.more[href="/savers"]');
 ok(after.path === '/' && Math.abs(after.y - before.y) < 120, `back returns to the same place on the homepage (was ${before.y}px down, now ${after.y}px)`);
 ok(after.sideways <= 0, 'no sideways scroll after coming back');
 await shot('home-after-back');

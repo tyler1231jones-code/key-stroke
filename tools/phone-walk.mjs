@@ -17,7 +17,7 @@ await mkdir(out, { recursive: true });
 const { server, url } = await serve();
 const browser = await launch();
 
-const ROUTES = ['/', '/services', '/services/automation-and-ai-agents', '/services/reporting-and-dashboards', '/services/websites-and-software', '/services/branding-and-graphic-design', '/products', '/products/inbox-intake', '/products/website-build', '/cases', '/cases/002', '/cases/011', '/audit', '/savers', '/quiz', '/counting', '/contact', '/privacy', '/terms', '/missing-page'];
+const ROUTES = ['/', '/services', '/services/automation-and-ai-agents', '/services/reporting-and-dashboards', '/services/websites-and-software', '/services/branding-and-graphic-design', '/products', '/products/inbox-intake', '/products/website-build', '/audit', '/savers', '/quiz', '/counting', '/contact', '/privacy', '/terms', '/missing-page'];
 const SIZES = [
   { name: '360', width: 360, height: 740 },
   { name: '390', width: 390, height: 844 },

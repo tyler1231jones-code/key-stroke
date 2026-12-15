@@ -1,6 +1,6 @@
 ---
 import Logotype from './Logotype.astro';
-import { BOOK_HREF, BOOK_LABEL, crew } from '../lib/data';
+import { BOOK_HREF, BOOK_LABEL, crew, cases } from '../lib/data';
 import { posts, MENU_AT } from '../lib/blog';
 
 interface Props {
@@ -14,9 +14,11 @@ interface Props {
 const { current, minimal = false, section } = Astro.props;
 
 // Each item is its own page. The live underline marks the one the visitor is on.
-// Crew is listed only once an agent runs for clients (a crew.json record not
-// marked demo). Blog joins once there are MENU_AT posts (owner, 28 November
-// 2026); until then the footer and the pages link to it.
+// Cases is listed only while a case is published (a cases.json record not
+// marked demo); with none, /cases is not built. Crew is listed only once an
+// agent runs for clients (a crew.json record not marked demo). Blog joins once
+// there are MENU_AT posts (owner, 28 November 2026); until then the footer and
+// the pages link to it.
 const inMenu = (await posts()).length >= MENU_AT;
 const all = [
   { key: 'services', label: 'Services', href: '/services' },
@@ -29,6 +31,7 @@ const all = [
   { key: 'quiz', label: 'Quiz', href: '/quiz' },
 ];
 const items = all
+  .filter((item) => item.key !== 'cases' || cases.length > 0)
   .filter((item) => item.key !== 'crew' || crew.length > 0)
   .filter((item) => item.key !== 'blog' || inMenu);
 // Once the menu is folded away, the header names the section the page is in, by its menu name where it has one, and

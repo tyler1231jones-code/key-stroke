@@ -3,8 +3,9 @@
 // content files as the pages, so they never drift from the site.
 //
 // Rules this file keeps:
-//   - Nothing still marked demo is described: the crew, the counter figures
-//     and the sample report stay out until the principals mark them real.
+//   - Nothing still marked demo is described: the cases, the crew, the counter
+//     figures and the sample report stay out until the principals mark them
+//     real. With no case published there is no "Case studies" section at all.
 //   - No prices. The published ones (the retainer plans and the website
 //     builds) are on /savers; these files point there.
 //   - Contact details, location and service area appear only once they are
@@ -63,11 +64,16 @@ export function llmsIndex(blog: Post[] = []): string {
     `- [Keystroke Savers and prices](${abs('/savers')}): ${products.savers.what} The page lists every published price.`,
     `- [The quiz](${abs('/quiz')}): nine questions that suggest what your business should fix first.`,
     '',
-    '## Case studies',
-    '',
-    `- [All cases](${abs('/cases')}): what was built for each business, and what it changed.`,
-    ...realCases.map((c) => `- [${sentenceCase(c.headline)}](${caseUrl(c.id)}): ${c.descriptor}. ${c.summary} Before: ${figure(c.before)}. After: ${figure(c.after)}.`),
-    '',
+    // The cases while one is published; with none there is no /cases to point to.
+    ...(realCases.length
+      ? [
+          '## Case studies',
+          '',
+          `- [All cases](${abs('/cases')}): what was built for each business, and what it changed.`,
+          ...realCases.map((c) => `- [${sentenceCase(c.headline)}](${caseUrl(c.id)}): ${c.descriptor}. ${c.summary} Before: ${figure(c.before)}. After: ${figure(c.after)}.`),
+          '',
+        ]
+      : []),
     ...(blog.length
       ? [
           '## Blog',
@@ -79,7 +85,7 @@ export function llmsIndex(blog: Post[] = []): string {
       : []),
     '## Optional',
     '',
-    `- [Everything in one file](${abs('/llms-full.txt')}): every service, its products and questions, the audit, Savers and each case in full.`,
+    `- [Everything in one file](${abs('/llms-full.txt')}): every service, its products and questions, the audit${realCases.length ? ', Savers and each case' : ' and Savers'} in full.`,
     `- [About us](${abs('/about')}): the two founders, who are KEYSTROKE.`,
     `- [How we count keystrokes](${abs('/counting')}): the published counting method.`,
     `- [Privacy policy](${abs('/privacy')})`,
@@ -167,23 +173,27 @@ export function llmsFull(blog: Post[] = []): string {
     `Prices for the Keystroke Savers plans, hosting and maintenance, and the website builds are published at ${abs('/savers')}.`,
     ...qa('savers'),
     '',
-    '## Case studies',
-    '',
-    ...realCases.flatMap((c) => [
-      `### ${sentenceCase(c.headline)}`,
-      '',
-      caseUrl(c.id),
-      '',
-      `${c.descriptor}. Service: ${serviceName(c.service)}.`,
-      '',
-      `What was wrong: ${c.wrong}`,
-      '',
-      `What we built: ${c.built}`,
-      '',
-      `Before: ${figure(c.before)}. ${c.before.note}`,
-      `After: ${figure(c.after)}. ${c.after.note}`,
-      '',
-    ]),
+    ...(realCases.length
+      ? [
+          '## Case studies',
+          '',
+          ...realCases.flatMap((c) => [
+            `### ${sentenceCase(c.headline)}`,
+            '',
+            caseUrl(c.id),
+            '',
+            `${c.descriptor}. Service: ${serviceName(c.service)}.`,
+            '',
+            `What was wrong: ${c.wrong}`,
+            '',
+            `What we built: ${c.built}`,
+            '',
+            `Before: ${figure(c.before)}. ${c.before.note}`,
+            `After: ${figure(c.after)}. ${c.after.note}`,
+            '',
+          ]),
+        ]
+      : []),
     ...(blog.length
       ? [
           '## Blog',

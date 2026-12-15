@@ -24,6 +24,9 @@
 //   - US spelling (color, organize, center, percent and so on) on any page
 //   - a client's name, people or domain, read from clients/ (kept out of git)
 //     when that folder is on this computer, on any page or in the AI files
+//   - while no case is published (every cases.json record marked demo): a
+//     built case page, or a link to /cases from a page, the sitemap or the AI
+//     files
 // A figure that is sourced in a post may be repeated elsewhere on the site
 // (in the post's description, or a list of posts) without its link.
 // Text inside [data-artefact] is skipped for the figure checks: artefacts show
@@ -517,6 +520,22 @@ for (const name of ['llms.txt', 'llms-full.txt']) {
     if (/\p{Extended_Pictographic}/u.test(text.replace(/[©®™]/g, ''))) fail('rss.xml', 'emoji');
     const client = namesClient(text);
     if (client) fail('rss.xml', `names a client from clients/${client.file}. The name is not printed here`);
+  }
+}
+
+/* ---------- Cases ---------- */
+// The twelve cases were taken off the site on 15 December 2026: they were shown as real client work with no record
+// that they are. While none is published, no page is built for one and nothing links to /cases.
+if (cases.length === 0) {
+  for (const built of ['cases', 'cases.html']) {
+    if (existsSync(join(dist, built))) fail(built, 'a cases page is built, but no case is published');
+  }
+  for (const file of walk(dist, '.html')) {
+    if (/href="\/cases(?:[/?#"])/.test(readFileSync(file, 'utf8'))) fail(relative(dist, file).replace(/\\/g, '/'), 'links to /cases, but no case is published');
+  }
+  for (const name of ['sitemap.xml', 'llms.txt', 'llms-full.txt']) {
+    const file = join(dist, name);
+    if (existsSync(file) && /\/cases\b/.test(readFileSync(file, 'utf8'))) fail(name, 'lists /cases, but no case is published');
   }
 }
 

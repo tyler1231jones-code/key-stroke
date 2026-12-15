@@ -80,13 +80,13 @@ ignores. All of them need `npm run build` first.
 
 | Route | Page |
 |---|---|
-| `/` | The homepage: hero, proof, four services each with a small looping demonstration, the audit in three steps, three cases, the crew, Savers, the quiz band |
+| `/` | The homepage: hero, proof, four services each with a small looping demonstration, the audit in three steps, three cases (while any is published), the crew, Savers, the quiz band |
 | `/services` | The four services |
 | `/services/automation-and-ai-agents` | Automation and AI agents |
 | `/services/reporting-and-dashboards` | Reporting and dashboards |
 | `/services/websites-and-software` | Websites and software |
 | `/services/branding-and-graphic-design` | Branding and graphic design |
-| `/cases`, `/cases/[id]` | Every case as a card, and each case in full |
+| `/cases`, `/cases/[id]` | Every case as a card, and each case in full. Built only while a case is published; none is at present (see "Cases") |
 | `/audit` | The Keystroke Audit (fixed price, quoted once scoped). Ends on the form, `/audit#book` |
 | `/crew` | The five AI agents |
 | `/savers` | Keystroke Savers: the retainer plans and website builds, with prices. Ends on the form, `/savers#enquire` |
@@ -852,7 +852,7 @@ agent, price, question or product is written into a template.
 |---|---|
 | `site.json` | Demo switch, tagline, description, origin line, years of experience, location, service area, contact email, domain, the three form values, the analytics token, the three featured cases, logotype, time zone |
 | `services.json` | The four services: name, address, page title and description, one line, what it is, and the list of products with one line each |
-| `cases.json` | The twelve cases. `service` files a case under a service; `summary` is the one sentence on its card |
+| `cases.json` | The twelve cases, all marked demo and so off the site (see "Cases"). `service` files a case under a service; `summary` is the one sentence on its card |
 | `ledger.json` | One row per cleared task. Every counter is computed from this |
 | `crew.json` | The five AI agents: name, role, character, schedule |
 | `products.json` | The price switch and the quote line, the audit and its three steps, the build ranges, the quiz items, the estimate bands, Keystroke Savers |
@@ -868,6 +868,19 @@ agent, price, question or product is written into a template.
 | `people.json` | The two principals: name, role, a line each, and the services each knows (their `knowsAbout` in the search data). The blog's authors and the About page |
 | `blog/*.md` | The blog's posts, one Markdown file each (see "Blog"); their covers in `blog/covers/` |
 | `social.json` | The latest social posts for the social grid, and the profiles it links to (see "Social grid") |
+
+### Cases
+
+On 15 December 2026 all twelve cases in `cases.json` were marked
+`"demo": true` and so taken off the live site: they were shown as real client
+work, and there is no record that they are. They stay in the file. With no
+case published, `/cases` and `/cases/[id]` are not built (the addresses give
+the 404), and the menu, the footer, the homepage, the service pages, the quiz,
+the sitemap and the `llms` files leave out every link to them and every
+section that shows one. A case that is real, with the client's written
+agreement or material that is ours to show, comes back by setting its
+`"demo"` to `false`; then the pages and links return by themselves. Run
+`npm run build && npm run og && npm run build` so it gets its share image.
 
 ### Replace mock rows
 

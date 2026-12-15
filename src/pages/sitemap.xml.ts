@@ -17,8 +17,8 @@ export const GET: APIRoute = async () => {
     // Live products only: the catalogue leaves the rest out.
     '/products',
     ...products.map(productHref),
-    '/cases',
-    ...cases.map((c) => `/cases/${c.id}`),
+    // The cases while one is published; with none, /cases is not built.
+    ...(cases.length > 0 ? ['/cases', ...cases.map((c) => `/cases/${c.id}`)] : []),
     '/audit',
     // The crew page once an agent runs for clients; until then it is noindex.
     ...(crew.length > 0 ? ['/crew'] : []),
