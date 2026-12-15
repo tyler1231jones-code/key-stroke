@@ -130,7 +130,6 @@ export async function handleAsk(request: Request, env: AskEnv, deps: AskDeps): P
   let tokensOut = 0;
   let attempts = 0;
   let last = 'none';
-  let seen = 'none';
   while (attempts < 2) {
     const left = TURN_MS - (deps.now() - started);
     if (attempts > 0 && left < RETRY_MIN_MS) break;
@@ -153,10 +152,7 @@ export async function handleAsk(request: Request, env: AskEnv, deps: AskDeps): P
     let checked: Checked = { ok: false, why: `stop-${reply.stopReason}` };
     if (reply.stopReason === 'end_turn' && reply.json) {
       try {
-        const parsed = JSON.parse(reply.json);
-        // TEMPORARY (16 Dec 2026): the shape of the answer, never its text. Remove once the live quiz answers.
-        seen = `status=${parsed?.status} summary=${typeof parsed?.summary === 'string' ? parsed.summary.length : typeof parsed?.summary} out=${reply.outputTokens}`;
-        checked = checkAnswer(parsed, final, req.text);
+        checked = checkAnswer(JSON.parse(reply.json), final, req.text);
       } catch {
         checked = { ok: false, why: 'json' };
       }
@@ -165,19 +161,14 @@ export async function handleAsk(request: Request, env: AskEnv, deps: AskDeps): P
       const answer = checked.answer;
       const recs = answer.status === 'done' ? answer.recommendations.length : 0;
       done(answer.status, ` turn=${turn} attempts=${attempts} recs=${recs} in=${tokensIn} out=${tokensOut}`);
-      const answered = json(toPublic(answer));
-      answered.headers.set('x-quiz-why', `ok; attempts=${attempts}; ${seen}`);
-      return answered;
+      return json(toPublic(answer));
     }
     last = checked.why;
   }
 
   // 6. Nothing usable: the page shows its fallback.
   done('fallback', ` turn=${turn} attempts=${attempts} why=${last} in=${tokensIn} out=${tokensOut}`);
-  // TEMPORARY (16 Dec 2026): the reason code, never the text, to diagnose the live fallback. Remove once fixed.
-  const fellBack = refuse.unavailable();
-  fellBack.headers.set('x-quiz-why', `${last}; attempts=${attempts}; ${seen}`);
-  return fellBack;
+  return refuse.unavailable();
 }
 
 /** Google's check of a reCAPTCHA v3 token: right site, right action, score of 0.5 or more. */

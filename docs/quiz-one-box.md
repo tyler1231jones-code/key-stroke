@@ -15,7 +15,7 @@ three quick follow-up questions. The nine-question quiz stays at
 | --- | --- |
 | Page, follow-ups, result, pre-filled form, Start again, fallback (`src/pages/quiz.astro`, `src/scripts/ask.ts`) | Implemented, Tested, Verified in Edge (desktop, phone, keyboard, JavaScript off) |
 | Endpoint `POST /api/quiz` (`src/quiz/`) | Implemented, Tested (unit), Verified locally with `wrangler dev` for every refusal and the rate limit |
-| Claude's answers to the eight test inputs | **Not run.** `.dev.vars` holds placeholder values, not a real API key. One command once a key is there (see "Tests") |
+| Claude's answers to the eight test inputs | **Not run** (no real key locally; see "Tests"). Live check, 16 December 2026: the first live requests all fell back, because Claude Haiku leaves the summary empty while it asks a follow-up and the check refused that. Fixed the same day (a long summary is cut at a sentence, an empty one uses the visitor's words); three live requests then answered: one asked a follow-up, two finished with a suggestion |
 | A real reCAPTCHA token end to end | **Not run.** Needs a real secret, and `localhost` on the site key's domains |
 | Classic quiz at `/quiz/classic`, `POST /api/quiz/classic` | Implemented, Tested (`tools/products-test.mjs`), Verified in Edge |
 | Buttons, nav, footer, home band, `llms.txt`, README | Implemented, Verified (build and `npm run check`) |
