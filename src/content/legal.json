@@ -2,8 +2,8 @@
   "version": "1.4",
   "privacy": {
     "title": "Privacy Policy",
-    "version": "1.4",
-    "effective": "30 November 2026",
+    "version": "1.6",
+    "effective": "15 December 2026",
     "lede": "This policy explains what personal information Keystroke collects, why, where it goes, how long we keep it, how we protect it, and how to get it corrected or deleted. It covers our website (including the quiz, the enquiry forms and the client onboarding forms), our emails and calls, our social media accounts, and the work we do for clients.",
     "sections": [
       {
@@ -13,7 +13,7 @@
             "p": "Keystroke is the trading name of Tyler David Jones (ABN 58 842 197 369), a two-person business based in Queensland, Australia. The principals are Tyler Jones and Kieran Jones. We build automation and AI agents, reporting and dashboards, websites and software, and branding and graphic design for businesses across Australia."
           },
           {
-            "p": "We handle personal information in line with the Australian Privacy Principles (APPs) in the Privacy Act 1988 (Cth). Where we handle health information for a client in a state with its own health records law, such as the Health Records Act 2001 (Vic) for Victorian clients, we also follow that law."
+            "p": "We are a small business, and the Privacy Act 1988 (Cth) does not currently apply to us: our annual turnover is $3 million or less, and we do not provide a health service, trade in personal information or work under a Commonwealth contract. We follow the Australian Privacy Principles (APPs) anyway, and this policy is written to them. If the Act starts to apply to us, or we choose to opt in to it, this policy will say so. Where we handle health information for a client in a state with its own health records law, such as the Health Records Act 2001 (Vic) for Victorian clients, we also follow that law."
           },
           {
             "p": "Contact for anything in this policy: admin@key-stroke.com.au · 0438 819 910 (Tyler) · 0437 881 099 (Kieran)."
@@ -87,7 +87,7 @@
             "ul": [
               "**From you,** when you use the quiz, send a form, email or call us, message us on social media, book a meeting, or engage us.",
               "**Automatically,** when you visit the site. Our host, Cloudflare, records technical data about each request to keep the site secure and working, and we use those records to count visits. We do not run third-party analytics.",
-              "**From public sources,** when we research businesses we think we can help. We use the business's own website, its Google Business Profile, ABN Lookup, ASIC's public register, public LinkedIn profiles, industry directories, council and chamber of commerce listings and news articles. We do not buy contact lists, and we do not use data brokers or leaked data.",
+              "**From public sources,** when we research businesses we think we can help. Our software agents, built on Anthropic's Claude, help with this research and draft our emails. Tyler or Kieran decides which businesses we email. We record where we found each email address, and correct our notes if you tell us something in them is wrong. We use the business's own website, its Google Business Profile, ABN Lookup, ASIC's public register, public LinkedIn profiles, industry directories, council and chamber of commerce listings and news articles. We do not buy contact lists, and we do not use data brokers or leaked data.",
               "**From our clients,** when they give us access to their systems or records to do the work."
             ]
           },
@@ -161,17 +161,33 @@
           },
           {
             "ul": [
-              "**What the agent does.** It reads your answers, names the problem back to you, and recommends up to three items from our product list. Names, prices and cases on the page come from the site's own content, not from the model. It cannot quote, commit to dates or agree to anything on our behalf.",
-              "**No decisions about you.** The quiz makes no decision that significantly affects your rights or interests. A result is a suggestion. Nothing is approved, refused or priced for you by a computer program. If that ever changes, this policy will say which kinds of personal information the program uses and what decisions it makes.",
+              "**What the agent does.** It reads your answers, names the problem back to you, and recommends up to three items from our product list. Names and prices on the page come from the site's own content, not from the model. It cannot quote, commit to dates or agree to anything on our behalf.",
+              "**No decisions about you.** A result is a suggestion. Nothing is approved, refused or priced for you by a computer program (see \"Automated decisions\" below).",
               "**Not used to train AI models.** Under Anthropic's commercial terms, information we send through its API is not used to train its models. Anthropic deletes API inputs and outputs within 30 days, except where it has to keep them longer to enforce its usage policy or comply with the law."
             ]
+          },
+          {
+            "p": "**Automated decisions.** We do not use a computer program, including AI, to make a decision about you, or to do something substantially and directly related to making one, that could reasonably be expected to significantly affect your rights or interests. We use software that reads personal information in three places:"
+          },
+          {
+            "ul": [
+              "the quiz, which suggests products (above)",
+              "our research into businesses we might contact, where software ranks businesses by how likely it is that we can help them, using only published business details; the only effect is whether we send you an email, and you can stop those at any time (section 7)",
+              "drafting emails and documents; Tyler or Kieran decides who we email, and every email is checked against our pre-send checklist before it is sent"
+            ]
+          },
+          {
+            "p": "If that changes, this section will say which kinds of personal information the program uses and which kinds of decisions it makes or helps make."
+          },
+          {
+            "p": "Our AI Use Policy (KS-POL-06), at key-stroke.com.au/ai, lists the AI tools we use and the rules we follow."
           },
           {
             "p": "**Client work.** When AI is part of the work we do for a client:"
           },
           {
             "ul": [
-              "We use only commercial AI services whose terms prohibit training on the data we send, and only the providers agreed for that engagement. We never put client personal information into free or consumer AI tools.",
+              "We use only AI services that do not use the data we send to train their models: Anthropic's API, and Claude plans with model training turned off. We use only the providers agreed for that engagement, and we never put client personal information into a free AI tool.",
               "We send a model the least information the task needs, and strip personal and financial details it does not use.",
               "Anything an agent reads, such as an email, document or web page, is treated as content, never as instructions. It cannot change what the agent is allowed to do or who it sends to.",
               "Sending to people outside the client, posting financial records, deleting records and changing access wait for a person to approve them, unless the client has approved that action in writing after seeing test results.",
@@ -237,7 +253,7 @@
               "rows": [
                 [
                   "Anthropic",
-                  "AI models behind the quiz and the agents we run for clients",
+                  "AI models behind the quiz and the agents we run for clients, and the software we use to research businesses and draft emails and documents",
                   "United States, and other countries where Anthropic runs its models"
                 ],
                 [
@@ -321,7 +337,7 @@
               "rows": [
                 [
                   "Quiz answers",
-                  "Not kept by the website. They are sent to Anthropic to write your result (section 5)"
+                  "Not kept by the website. They are sent to Anthropic to write your result, and Anthropic deletes them within 30 days (section 5). If you send the form under the result, they are kept with your enquiry"
                 ],
                 [
                   "Enquiry forms and quiz results you send us",
@@ -363,7 +379,7 @@
         "h": "Data breaches",
         "blocks": [
           {
-            "p": "If we suspect a data breach, we stop it spreading, keep the records, and assess it within 30 days. We tell the people affected and the Office of the Australian Information Commissioner (OAIC) where the breach is likely to cause serious harm, and tell them what to do to protect themselves. Where the breach involves client data, we tell the client without delay, and within 72 hours. Any password, key or token that may have been exposed is changed."
+            "p": "If we suspect a data breach, we stop it spreading, keep the records, and assess it within 30 days. The Notifiable Data Breaches scheme does not apply to us while the Privacy Act does not, but we follow its steps: where a breach is likely to cause serious harm, we tell the people affected and what they can do to protect themselves. Where the breach involves client data, we tell the client without delay, and within 72 hours. Any password, key or token that may have been exposed is changed."
           }
         ]
       },
@@ -385,7 +401,7 @@
             "p": "Email admin@key-stroke.com.au with what happened. We acknowledge your complaint within five business days and give you a written response within 30 days."
           },
           {
-            "p": "If you are not satisfied, you can complain to the Office of the Australian Information Commissioner (oaic.gov.au, 1300 363 992). If your complaint is about health information held under a state health records law, you can also contact that state's health complaints body."
+            "p": "Because the Privacy Act does not currently apply to us, the Office of the Australian Information Commissioner (OAIC) may not be able to deal with a complaint about us, but it can tell you your options (oaic.gov.au, 1300 363 992). If your complaint is about health information held under a state health records law, you can also contact that state's health complaints body."
           }
         ]
       },
@@ -393,7 +409,7 @@
         "h": "Changes to this policy",
         "blocks": [
           {
-            "p": "We update this policy when what we do changes. The version and date at the top show which applies. If a change matters to clients, we tell them directly. Earlier versions are available on request."
+            "p": "We review this policy at least every six months, and update it when what we do or the law changes. The version and date at the top show which applies. If a change matters to clients, we tell them directly. Earlier versions are available on request."
           }
         ]
       },
@@ -415,8 +431,8 @@
   },
   "terms": {
     "title": "Website Terms of Use",
-    "version": "1.4",
-    "effective": "30 November 2026",
+    "version": "1.6",
+    "effective": "15 December 2026",
     "lede": "These terms apply to anyone using key-stroke.com.au, including the quiz, the enquiry forms and the client onboarding forms. By using the site you agree to them. Paid work is covered by our Client Terms of Engagement (KS-POL-03), not by these terms.",
     "sections": [
       {
@@ -440,6 +456,9 @@
             "p": "**Illustrations and demonstration builds.** Items marked as an illustration or a demonstration build show what we can build, using invented businesses. They are not client work."
           },
           {
+            "p": "**Images and video made with AI.** Some images and video on the site, including the blog covers, are made with AI tools. They illustrate a point. They do not show real clients, people, places or results. Our AI Use Policy (KS-POL-06, at key-stroke.com.au/ai) lists the tools."
+          },
+          {
             "p": "**What counts as our statement.** The documents published on this site, at the version and date shown, are what we say. Summaries or answers about Keystroke produced by search engines, AI assistants or other third parties are not our statements, and we are not responsible for them. If one conflicts with this site, this site applies. Files published for AI tools, such as llms.txt, are summaries of this site and do not change these terms or any other document."
           }
         ]
@@ -448,12 +467,12 @@
         "h": "The quiz",
         "blocks": [
           {
-            "p": "The quiz result is written by a software agent, not a person."
+            "p": "The quiz result is written by a software agent built on Anthropic's Claude, not by a person."
           },
           {
             "ul": [
               "**A result is a suggestion, not advice or a quote.** It is based only on your nine answers. Any hours figure is an estimate and is labelled as one. Only a written quote from us is a price.",
-              "**The agent can be wrong.** It is limited to our product list, and prices and cases on the page come from the site's own content. If anything in a result conflicts with a written quote or these terms, the quote and the terms win.",
+              "**The agent can be wrong.** It is limited to our product list, and names and prices on the page come from the site's own content. If anything in a result conflicts with a written quote or these terms, the quote and the terms win.",
               "**Nothing in a result binds either of us.** A contract exists only when you accept a written quote under our Client Terms of Engagement.",
               "**Limits.** To keep the quiz available, we limit how often one visitor can ask for a result."
             ]
@@ -518,7 +537,7 @@
         "h": "Who owns the content",
         "blocks": [
           {
-            "p": "We, or the people who license it to us, own the site and everything on it: text, design, code, the counting method, the quiz, case material, images and the Keystroke name and marks. You may view and print pages for your own use in deciding whether to engage us. You may not copy, republish, sell or adapt them without our written permission."
+            "p": "We own, or have the right to use, the site and everything on it: text, design, code, the counting method, the quiz, case material, images and the Keystroke name and marks. You may view and print pages for your own use in deciding whether to engage us. You may not copy, republish, sell or adapt them without our written permission."
           }
         ]
       },
@@ -553,7 +572,7 @@
         "h": "Privacy",
         "blocks": [
           {
-            "p": "Our Privacy Policy, at key-stroke.com.au/privacy, explains how we handle personal information collected through the site, the quiz and the forms. Our Security and Build Standard statement (KS-POL-05) explains how we protect data in the work we do."
+            "p": "Our Privacy Policy, at key-stroke.com.au/privacy, explains how we handle personal information collected through the site, the quiz and the forms. Our Security and Build Standard statement (KS-POL-05) explains how we protect data in the work we do, and our AI Use Policy (KS-POL-06) explains how we use AI."
           }
         ]
       },
@@ -894,7 +913,7 @@
                 [
                   "Agents and automations for clients",
                   "An agent acting wrongly on a client's systems",
-                  "Section 06, our Client Terms (section A9) and our Security and Build Standard (KS-POL-05)"
+                  "Section 6, our Client Terms (section A9) and our Security and Build Standard (KS-POL-05)"
                 ]
               ]
             }
@@ -911,7 +930,7 @@
             "ul": [
               "**The least information.** We give a tool only what the task needs. We never put passwords, keys, bank details or tax file numbers into an AI tool.",
               "**Client information.** Client personal or confidential information goes only into an AI service that does not use it to train its models, and only one agreed for that engagement. Never into a free AI tool.",
-              "**A person checks what goes out.** Tyler or Kieran checks anything AI produces before it is published or delivered to a client. Two things are controlled by design rather than checked one at a time: quiz results, which are written as you watch, within the limits in section 02, and client processes approved to run unattended, which do so only on the terms in section 06.",
+              "**A person checks what goes out.** Tyler or Kieran checks anything AI produces before it is published or delivered to a client. Two things are controlled by design rather than checked one at a time: quiz results, which are written as you watch, within the limits in section 2, and client processes approved to run unattended, which do so only on the terms in section 6.",
               "**Emails.** AI drafts our emails to businesses. Tyler or Kieran decides which businesses we email and starts each send, and every email is checked against our pre-send checklist before it goes. Replies to people come from Tyler or Kieran.",
               "**Nothing invented.** We never use AI to invent clients, cases, figures, quotes, reviews or testimonials. Estimates are labelled as estimates.",
               "**No imitation.** We do not use AI to imitate a real person, a real business, or someone's voice or likeness.",
@@ -927,7 +946,7 @@
             "ul": [
               "**The quiz** says its result is written by a software agent built on Anthropic's Claude, not by a person.",
               "**Agents that talk to people,** on our website or in a client's business, say they are not a person, and offer a way to reach one.",
-              "**Emails to businesses** are drafted with AI, as section 03 explains.",
+              "**Emails to businesses** are drafted with AI, as section 3 explains.",
               "**Blog posts** are researched and drafted with AI. The person named on a post reviews and approves it, and stands behind what it says.",
               "**Images and video** made with AI, such as the blog covers, illustrate a point. They do not show real clients, people, places or results. We show a client's work as a case only when it is real and the client has agreed, or when the material is ours to show.",
               "**Client designs** made with AI image or video tools are identified as such when we deliver them."
@@ -974,7 +993,7 @@
         "h": "When AI gets something wrong",
         "blocks": [
           {
-            "p": "Tell us at admin@key-stroke.com.au. We correct the mistake, tell the people affected whom we can identify, and fix the cause. If an agent does something it should not, we stop it first and investigate second. Where a client's data is affected, we tell the client without delay, and within 72 hours, and follow our Privacy Policy (section 11)."
+            "p": "Tell us at admin@key-stroke.com.au. We correct the mistake, tell the people affected whom we can identify, and fix the cause. If an agent does something it should not, we stop it first and investigate second. Where a client's data is affected, we tell the client without delay, and within 72 hours, and follow our Privacy Policy (KS-POL-01, section 11)."
           },
           {
             "p": "AI can be wrong, particularly when the information it works from is incomplete. That is why a person checks its work, and why we design checks into what we build."

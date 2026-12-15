@@ -11,7 +11,8 @@
 //     old audience limit, internal terms (ledger, baseline, unit and practice
 //     numbers) anywhere but the counting page
 //   - a dollar figure on any page but /savers, the one place prices are shown,
-//     apart from the website builds' prices on the products pages
+//     apart from the website builds' prices on the products pages and a
+//     threshold in law ("$3 million") on the legal pages
 //   - the word GST on any page but /terms: no price or plan names it
 //   - a disabled control
 //   - a crew card without the tag "AI agent"
@@ -417,7 +418,11 @@ for (const { where, page } of built) {
   // The products pages may show the website builds' prices and no other: since
   // 16 November 2026 every other product is quoted once scoped.
   const savers = /^savers(\.html|\/|$)/.test(where) || /^onboard(\.html|\/)/.test(where);
+  // A legal page may name a threshold in law, such as the Privacy Act's $3 million turnover test in the privacy
+  // policy (v1.6, 15 December 2026). That is not a price. Any other dollar figure on a legal page still fails.
+  const inLaw = (m) => legalDoc && /^ million\b/.test(page.all.slice(m.index + m[0].length));
   for (const m of page.all.matchAll(/\$\s?\d[\d,]*(?:\.\d+)?/g)) {
+    if (inLaw(m)) continue;
     if (catalogue && !buildDollars.has(m[0])) fail(where, `dollar figure ${m[0]}: the products pages show the website builds' prices and no other`);
     else if (!savers && !catalogue) fail(where, `dollar figure ${m[0]}: prices appear on /savers and nowhere else`);
     else if (!allowedDollars.has(m[0])) fail(where, `dollar figure ${m[0]} is not in a content file`);
