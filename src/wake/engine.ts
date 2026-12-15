@@ -309,10 +309,22 @@ function onGround(el: Element | null): boolean {
   return ground;
 }
 
+/** An element that is drawn: there, and not display: none. */
+function drawn(id: string): HTMLElement | null {
+  const el = document.getElementById(id);
+  return el && el.getClientRects().length ? el : null;
+}
+
+/**
+ * The hero on show. In the homepage test (docs/ab-homepage.md) only one of the two is drawn: version A's
+ * keyboard (#hero), which has a wake of its own, or version B's (#hero-b), which has none.
+ */
+const shownHero = () => drawn('hero') ?? drawn('hero-b');
+
 /** Where the page's wake begins: under the header, and under the hero while any of it is on screen. */
 function pageTop(): number {
   const bar = document.querySelector<HTMLElement>('.bar');
-  const hero = document.getElementById('hero');
+  const hero = shownHero();
   return Math.max(bar ? bar.getBoundingClientRect().bottom : 0, hero ? hero.getBoundingClientRect().bottom : 0);
 }
 
@@ -321,7 +333,7 @@ function pageTop(): number {
  * The hero's is made at once where there is a hero. The page's waits for the pointer to move somewhere it draws.
  */
 export function startWake(first?: PointerEvent): void {
-  if (document.getElementById('hero')) create('hero', first);
+  if (drawn('hero')) create('hero', first);
   if (first && first.clientY >= pageTop() && onGround(first.target as Element | null)) {
     create('page', first);
     return;

@@ -8,6 +8,10 @@
 // whichever comes first. Until then the hero shows its drawn key, which is in
 // the same place.
 export function loadStage(): void {
+  // Nothing to draw, nothing to fetch: a scene's section has to be on the page and drawn. Under version B of the
+  // homepage test, version A's hero (and its scene) is not drawn.
+  const scenes = Array.from(document.querySelectorAll<HTMLElement>('[data-scene]'));
+  if (!scenes.some((el) => el.getClientRects().length > 0)) return;
   let started = false;
   const start = () => {
     if (started) return;
