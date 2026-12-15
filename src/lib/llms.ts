@@ -91,6 +91,7 @@ export function llmsIndex(blog: Post[] = []): string {
     `- [Privacy policy](${abs('/privacy')})`,
     `- [Website terms of use](${abs('/terms')})`,
     `- [Security and build standard](${abs('/security')}): how we protect client data and access, how we build and check work, and what we do not claim.`,
+    `- [AI use policy](${abs('/ai')}): which AI tools we use, what goes into them, who checks what they produce, what we tell people, and what happens when AI gets something wrong.`,
     `- [Client terms of engagement, v1.6](${abs('/legal/client-terms-v1.6.pdf')}): the contract for paid work.`,
     '',
   ].join('\n');

@@ -1,0 +1,21 @@
+---
+// The AI use policy (KS-POL-06): which AI tools Keystroke uses, what goes
+// into them, who checks what they produce, what we tell people, and what
+// happens when AI gets something wrong. Text in src/content/legal.json,
+// converted from the policy source with tools/legal-from-md.mjs.
+import Base from '../layouts/Base.astro';
+import LegalDoc from '../components/LegalDoc.astro';
+import '../styles/pages.css';
+---
+<Base
+  title="AI use policy"
+  description="Which AI tools KEYSTROKE uses, what goes into them, who checks what they produce, what we tell people, and what happens when AI gets something wrong."
+  page="ai"
+  crumbs={[{ name: 'AI use', href: '/ai' }]}
+>
+  <LegalDoc doc="ai" />
+</Base>
+
+<script>
+  import '../scripts/page.ts';
+</script>

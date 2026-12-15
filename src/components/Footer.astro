@@ -25,6 +25,7 @@ const company = [
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
   { label: 'Security', href: '/security' },
+  { label: 'AI use', href: '/ai' },
   { label: 'Client terms', href: '/legal/client-terms-v1.6.pdf' },
 ]
   .filter((link) => link.href !== '/cases' || cases.length > 0) // Cases while a case is published
@@ -61,7 +62,7 @@ const company = [
     </div>}
     <div class="foot-line">
       <p>{site.origin}{has('location') && <> Based in {site.location}.</>}</p>
-      {minimal && <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/security">Security</a> · <a href="/legal/client-terms-v1.6.pdf">Client terms</a></p>}
+      {minimal && <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/security">Security</a> · <a href="/ai">AI use</a> · <a href="/legal/client-terms-v1.6.pdf">Client terms</a></p>}
       <p>&copy; <span class="fig" data-copy-year>{year}</span> {site.name}</p>
     </div>
   </div>

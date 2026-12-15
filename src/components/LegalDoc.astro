@@ -1,15 +1,16 @@
 ---
-// A legal document: the privacy policy, the website terms or the security
-// and build standard statement. The text is in
+// A legal document: the privacy policy, the website terms, the security
+// and build standard statement or the AI use policy. The text is in
 // src/content/legal.json, as the principals supplied it, numbered section by
-// section. The business's own details (entity, ABN, address, emails, phone,
+// section; tools/legal-from-md.mjs converts a policy-pack source into it.
+// The business's own details (entity, ABN, address, emails, phone,
 // effective date) come from "legal" in site.json. One that is still TODO
 // is left out, and the sentence that needed it falls back to the contact form.
 import legal from '../content/legal.json';
 import { site, has, BOOK_HREF } from '../lib/data';
 
 interface Props {
-  doc: 'privacy' | 'terms' | 'security';
+  doc: 'privacy' | 'terms' | 'security' | 'ai';
 }
 const { doc } = Astro.props;
 const text = legal[doc] as { title: string; version: string; effective?: string; lede: string; intro?: string[]; sections: { h: string; blocks: unknown[] }[] };
@@ -39,8 +40,26 @@ const TOKENS: Record<string, string> = {
   privacyLink: '<a href="/privacy">Privacy Policy</a>',
   analytics: has('analyticsToken') ? ' We use cookieless analytics that count visits without identifying you.' : '',
 };
-// **bold** in the source text becomes <strong>, after escaping.
-const fill = (s: string) => esc(s).replace(/\{(\w+)\}/g, (all, key) => TOKENS[key] ?? all).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// The policies with a page on this site, by their code in the policy pack. Where the text names one with its code,
+// such as "Security and Build Standard (KS-POL-05)" or "AI Use Policy (KS-POL-06, at key-stroke.com.au/ai)", the
+// name links to its page and the words stay as written. A page does not link to itself, and a name already inside
+// a link is left alone. The Client Terms (KS-POL-03) are a PDF of one version, so they are not linked from the text.
+const POLICY_PAGES: Record<string, string> = { 'KS-POL-01': '/privacy', 'KS-POL-02': '/terms', 'KS-POL-05': '/security', 'KS-POL-06': '/ai' };
+const OWN_CODE: Record<Props['doc'], string> = { privacy: 'KS-POL-01', terms: 'KS-POL-02', security: 'KS-POL-05', ai: 'KS-POL-06' };
+const NAMED_POLICY = /\b(Privacy Policy|Website Terms of Use|Security and Build Standard(?: statement)?|AI Use Policy) \((KS-POL-0\d)\b/g;
+const policyLinks = (html: string) =>
+  html.replace(NAMED_POLICY, (all, name: string, code: string, at: number) => {
+    const inLink = html.lastIndexOf('<a ', at) > html.lastIndexOf('</a>', at);
+    return POLICY_PAGES[code] && code !== OWN_CODE[doc] && !inLink ? `<a href="${POLICY_PAGES[code]}">${name}</a> (${code}` : all;
+  });
+// After escaping: **bold** becomes <strong>, and [words](/address) a link (an address on this site, https:// or mailto:).
+const fill = (s: string) =>
+  policyLinks(
+    esc(s)
+      .replace(/\{(\w+)\}/g, (all, key) => TOKENS[key] ?? all)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/|mailto:)[^\s)"<>]*)\)/g, '<a href="$2">$1</a>'),
+  );
 
 type Block = { p?: string; ul?: string[]; table?: { head: string[]; rows: string[][] } };
 const head = [entity && who, abn && `ABN ${abn}`, (text.effective ?? set('effective')) && `Effective ${text.effective ?? set('effective')}`, `Version ${text.version ?? legal.version}`].filter(Boolean).join(' · ');

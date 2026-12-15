@@ -805,5 +805,204 @@
     "intro": [
       "This statement describes our practice. It is not a promise that anything is free of vulnerabilities: no process can promise that. Our contractual commitments are in the Client Terms of Engagement (KS-POL-03). How we handle personal information is in the Privacy Policy (KS-POL-01)."
     ]
+  },
+  "ai": {
+    "title": "AI Use Policy",
+    "version": "1.0",
+    "effective": "15 December 2026",
+    "lede": "We use AI every day: to build software, run agents for clients, write and check documents, and make images. This policy sets out the rules we follow when we do. It is based on the six practices in the Australian Government's Guidance for AI Adoption: decide who is accountable, understand the impacts, manage the risks, share essential information, test and monitor, and keep a person in control.",
+    "sections": [
+      {
+        "h": "Who is responsible",
+        "blocks": [
+          {
+            "p": "Tyler Jones is accountable for how Keystroke uses AI. Kieran Jones runs the agents we build and operate day to day. Either of them can switch off any agent we run."
+          },
+          {
+            "p": "We review this policy at least every six months, and whenever we add a tool, a provider changes its terms, or the law changes."
+          }
+        ]
+      },
+      {
+        "h": "The AI we use",
+        "blocks": [
+          {
+            "table": {
+              "head": [
+                "Tool",
+                "What we use it for",
+                "What goes into it"
+              ],
+              "rows": [
+                [
+                  "Anthropic's Claude, through its API",
+                  "The website quiz, and the agents we build and run for clients",
+                  "The visitor's quiz answers. For client work, only the information the task needs"
+                ],
+                [
+                  "Anthropic's Claude apps and Claude Code, on a paid plan with model training turned off",
+                  "Writing and checking code, research, and drafting documents, emails and blog posts",
+                  "Our own business information, published business details, and client information when the work needs it"
+                ],
+                [
+                  "Higgsfield",
+                  "Images and video for the website, the blog and social media, and design work a client asks for",
+                  "Written prompts and our own images, and a client's logo or brand material when the client has agreed. Never personal information"
+                ],
+                [
+                  "Canva",
+                  "Social media and design work, including its AI features",
+                  "Our own content, and a client's brand material when the client has agreed. Never personal information"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "Anthropic does not use what we send through its API to train its models. We have turned model training off on our Claude plan, so Anthropic does not use our chats or coding sessions to train its models either. We do not use any other AI tool for Keystroke's work until it has been added to this table."
+          },
+          {
+            "p": "Where we use AI, what could go wrong, and how we control it:"
+          },
+          {
+            "table": {
+              "head": [
+                "Use",
+                "What could go wrong",
+                "How we control it"
+              ],
+              "rows": [
+                [
+                  "The website quiz",
+                  "A wrong or unsuitable suggestion",
+                  "It chooses only from our product list, and names and prices on the page come from the site's own content. The result says it is a suggestion, written by software. We re-run our test answers after any change"
+                ],
+                [
+                  "Researching businesses we might contact",
+                  "A wrong detail about a business or a person",
+                  "We use only published business details, record where we found each email address, and correct our notes when told"
+                ],
+                [
+                  "Emails to businesses",
+                  "An email that is wrong, unwanted or breaks the Spam Act",
+                  "Tyler or Kieran decides who we email and starts each send. Every email is checked against our pre-send checklist. Unsubscribe requests are actioned within five business days"
+                ],
+                [
+                  "Blog posts and their images",
+                  "Something untrue, or an image taken as real",
+                  "The person named on a post reviews and approves it. Images illustrate a point and do not show real clients, people, places or results"
+                ],
+                [
+                  "Agents and automations for clients",
+                  "An agent acting wrongly on a client's systems",
+                  "Section 06, our Client Terms (section A9) and our Security and Build Standard (KS-POL-05)"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "We review each use when we review this policy."
+          }
+        ]
+      },
+      {
+        "h": "The rules we follow",
+        "blocks": [
+          {
+            "ul": [
+              "**The least information.** We give a tool only what the task needs. We never put passwords, keys, bank details or tax file numbers into an AI tool.",
+              "**Client information.** Client personal or confidential information goes only into an AI service that does not use it to train its models, and only one agreed for that engagement. Never into a free AI tool.",
+              "**A person checks what goes out.** Tyler or Kieran checks anything AI produces before it is published or delivered to a client. Two things are controlled by design rather than checked one at a time: quiz results, which are written as you watch, within the limits in section 02, and client processes approved to run unattended, which do so only on the terms in section 06.",
+              "**Emails.** AI drafts our emails to businesses. Tyler or Kieran decides which businesses we email and starts each send, and every email is checked against our pre-send checklist before it goes. Replies to people come from Tyler or Kieran.",
+              "**Nothing invented.** We never use AI to invent clients, cases, figures, quotes, reviews or testimonials. Estimates are labelled as estimates.",
+              "**No imitation.** We do not use AI to imitate a real person, a real business, or someone's voice or likeness.",
+              "**Content is not instructions.** An agent treats what it reads, such as an email, a document or a web page, as content. It cannot change what the agent is allowed to do."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "What we tell people",
+        "blocks": [
+          {
+            "ul": [
+              "**The quiz** says its result is written by a software agent built on Anthropic's Claude, not by a person.",
+              "**Agents that talk to people,** on our website or in a client's business, say they are not a person, and offer a way to reach one.",
+              "**Emails to businesses** are drafted with AI, as section 03 explains.",
+              "**Blog posts** are researched and drafted with AI. The person named on a post reviews and approves it, and stands behind what it says.",
+              "**Images and video** made with AI, such as the blog covers, illustrate a point. They do not show real clients, people, places or results. We show a client's work as a case only when it is real and the client has agreed, or when the material is ours to show.",
+              "**Client designs** made with AI image or video tools are identified as such when we deliver them."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Decisions about people",
+        "blocks": [
+          {
+            "p": "We do not use AI, or any other computer program, to make a decision that could significantly affect someone's rights or interests, or to do something substantially and directly related to making one. Our Privacy Policy (KS-POL-01, section 5) lists where we use software that reads personal information: the quiz, our research into businesses we might contact, and drafting."
+          },
+          {
+            "p": "When we build something a client may use to make, or help make, decisions about people, such as hiring, rostering, pricing or credit, we tell the client, and give it a plain description of what the system does and which kinds of personal information it uses, so it can meet its own obligations (Client Terms A9.4)."
+          }
+        ]
+      },
+      {
+        "h": "AI in the work we do for clients",
+        "blocks": [
+          {
+            "p": "Our Client Terms of Engagement (section A9) set out the commitments. In short:"
+          },
+          {
+            "ul": [
+              "An agent gets only the tools and permissions its job needs, enforced in code and by its credentials.",
+              "Sending to people outside the client's business, posting financial records, deleting records and changing access wait for a person's approval, unless the client has approved that action in writing after seeing test results. Changes to bank or payee details are never applied automatically.",
+              "Tyler or Kieran reviews every deliverable before handover. A process runs unattended only after four consecutive weeks in production with no manual fallback, and with the client's written agreement.",
+              "We develop and test with made-up or anonymised data, never copies of real records."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Testing and monitoring",
+        "blocks": [
+          {
+            "p": "Before an agent or the quiz goes live, we test it with made-up data and with cases where we know the right answer. We test it again after any change to its model, its instructions or its tools, and at least every three months. The website does not keep quiz results, so for the quiz we also read the results visitors send us with the enquiry form. Agents keep a log of what they did, without passwords, tokens or personal details, under our Security and Build Standard (KS-POL-05)."
+          }
+        ]
+      },
+      {
+        "h": "When AI gets something wrong",
+        "blocks": [
+          {
+            "p": "Tell us at admin@key-stroke.com.au. We correct the mistake, tell the people affected whom we can identify, and fix the cause. If an agent does something it should not, we stop it first and investigate second. Where a client's data is affected, we tell the client without delay, and within 72 hours, and follow our Privacy Policy (section 11)."
+          },
+          {
+            "p": "AI can be wrong, particularly when the information it works from is incomplete. That is why a person checks its work, and why we design checks into what we build."
+          }
+        ]
+      },
+      {
+        "h": "Copyright",
+        "blocks": [
+          {
+            "p": "We do not train AI models on client data, and we do not scrape other people's websites to do so. Australian copyright needs a human author, so material produced by an AI tool may have no copyright. Our Client Terms (A8.2) say what that means for work we deliver."
+          }
+        ]
+      },
+      {
+        "h": "Changes and contact",
+        "blocks": [
+          {
+            "p": "The version and date at the top show which version applies. Earlier versions are available on request."
+          },
+          {
+            "p": "Tyler David Jones trading as Keystroke · ABN 58 842 197 369 · admin@key-stroke.com.au · 0438 819 910 (Tyler) · 0437 881 099 (Kieran)"
+          }
+        ]
+      }
+    ],
+    "intro": [
+      "A mistake made by an AI tool we use is our mistake. We are responsible for what our tools say and do on our behalf."
+    ]
   }
 }

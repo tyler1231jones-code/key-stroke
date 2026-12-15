@@ -94,6 +94,8 @@ ignores. All of them need `npm run build` first.
 | `/contact` | The form. Every "Book a free consultation" button comes here |
 | `/privacy` | The privacy policy, from `legal.json` |
 | `/terms` | The website terms of use, from `legal.json` |
+| `/security` | The security and build standard statement (KS-POL-05), from `legal.json` |
+| `/ai` | The AI use policy (KS-POL-06), from `legal.json` |
 | `/counting` | The counting method and the ledger. Linked from the footer |
 | `/about` | The two principals, by name and role, with a line on each and their latest posts. Every post's byline links here |
 | `/blog`, `/blog/[post]` | The blog (see "Blog"). Built only once a post is published |
@@ -734,6 +736,39 @@ with no new post changes nothing. Its runbook is kept outside the repository,
 in the operating folder (Socials/Website grid). The helper is `src/lib/social.ts`,
 the tiles `src/components/SocialGrid.astro`.
 
+## Legal pages
+
+`/privacy`, `/terms`, `/security` and `/ai` are drawn by
+`src/components/LegalDoc.astro` from one entry each in
+`src/content/legal.json`. The principals write each policy as Markdown in the
+policy pack's `Source` folder; `tools/legal-from-md.mjs` turns a source
+into its entry, so the page says exactly what the source says:
+
+```bash
+node tools/legal-from-md.mjs "<policy source>.md" --doc=ai            # print the entry
+node tools/legal-from-md.mjs "<policy source>.md" --doc=ai --check    # list how legal.json differs from the source
+node tools/legal-from-md.mjs "<policy source>.md" --doc=ai --write    # write it into legal.json
+```
+
+The header of the script lists how each part of a source maps onto the entry.
+In short: the first paragraph is the lede, `## 01 Heading` is a section,
+paragraphs, `- ` lists (a numbered list becomes a plain one, in order) and
+tables are its blocks, `**bold**` stays as
+written, and an address `@key-stroke.com.au` becomes the general address in
+`site.json`. The Effective date goes on the page; the Status, including
+"draft", never does. The script refuses what the page cannot show or must
+never publish (`###` clauses, callouts, `[[drafting notes]]`,
+`[PLACEHOLDERS]`) and writes nothing until the source is fixed. It
+reproduces the privacy policy and terms v1.4 and the security statement v1.0
+exactly from their sources.
+
+Where the text names a policy with its code, such as "Security and Build
+Standard (KS-POL-05)" or "AI Use Policy (KS-POL-06)", the page links the name
+to that policy's page. The words in `legal.json` stay as written.
+
+After writing a new version: `npm run build && npm run check`, and for a new
+page `npm run og` too (see "Share images").
+
 ## Share images
 
 Each page has its own 1200 by 630 share image in `public/og/`, drawn from the
@@ -857,7 +892,7 @@ agent, price, question or product is written into a template.
 | `crew.json` | The five AI agents: name, role, character, schedule |
 | `products.json` | The price switch and the quote line, the audit and its three steps, the build ranges, the quiz items, the estimate bands, Keystroke Savers |
 | `prices.json` | The published price list, read by `/savers` only |
-| `legal.json` | The privacy policy and the website terms of use |
+| `legal.json` | The privacy policy, the website terms of use, the security and build standard statement and the AI use policy (see "Legal pages") |
 | `onboarding.json` | Settings shared by the onboarding forms: the access address, the privacy note, file limits, the terms clients accept |
 | `signatures.example.json` | The shape of `signatures.json` (kept out of git), which `npm run signatures` reads |
 | `faqs.json` | The questions and answers on `/audit`, `/savers` and the four service pages |
