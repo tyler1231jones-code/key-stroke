@@ -206,16 +206,15 @@ Write one page and agree it with the team.
 
 ## How we handle client data
 
-Our [client terms](/legal/client-terms-v1.6.pdf) say we use commercial AI
-models, currently Anthropic's Claude, only under business terms that prohibit
-the provider training on your data. Under those terms, what we send through
+We build and run client work on Anthropic's Claude. What we send through
 Anthropic's API is not used to train its models, and Anthropic deletes API
 inputs and outputs within 30 days unless it has to keep them longer to
 enforce its usage policy or comply with the law, as our
-[privacy policy](/privacy) sets out. We never put a client's personal
-information into a free or consumer AI tool, and where we can, the agents we
-build work inside the client's own systems instead of copying the data out
-([security standard](/security)).
+[privacy policy](/privacy) sets out. Our Claude plan has model training
+turned off, and a client's personal information goes only into AI that does
+not train on it, never into a free AI tool ([AI use policy](/ai)). Where we
+can, the agents we build work inside the client's own systems instead of
+copying the data out ([security standard](/security)).
 
 ## Questions people ask
 
@@ -257,6 +256,6 @@ covered can still say it in a line on its website or in its engagement
 letter.
 
 Our [automation and AI agents](/services/automation-and-ai-agents) work runs
-on business terms, inside the client's own systems where we can, and nothing
+on AI that does not train on client data, inside the client's own systems where we can, and nothing
 goes to people outside the business without a person's approval unless the
 client has agreed in writing, after testing, that it can.
