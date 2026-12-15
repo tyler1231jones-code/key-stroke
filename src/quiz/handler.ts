@@ -168,7 +168,10 @@ export async function handleAsk(request: Request, env: AskEnv, deps: AskDeps): P
 
   // 6. Nothing usable: the page shows its fallback.
   done('fallback', ` turn=${turn} attempts=${attempts} why=${last} in=${tokensIn} out=${tokensOut}`);
-  return refuse.unavailable();
+  // TEMPORARY (16 Dec 2026): the reason code, never the text, to diagnose the live fallback. Remove once fixed.
+  const fellBack = refuse.unavailable();
+  fellBack.headers.set('x-quiz-why', `${last}; attempts=${attempts}`);
+  return fellBack;
 }
 
 /** Google's check of a reCAPTCHA v3 token: right site, right action, score of 0.5 or more. */
