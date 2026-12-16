@@ -120,18 +120,6 @@ const shownTrail = trail === false ? [] : (trail ?? (crumbs.length > 1 ? crumbs 
     <link rel="preload" as="font" type="font/woff2" href={archivo400} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={plex500} crossorigin />
     {jsonLd.map((item) => <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />)}
-    {/*
-      The homepage test (docs/ab-homepage.md) is decided here too, before first paint: version A's hero or version
-      B's, set as html[data-ab]. The first homepage view in a tab picks one at random and the tab keeps it
-      (sessionStorage "ks-ab"); the enquiry forms send which one it was (src/scripts/forms.ts). ?ab=a or ?ab=b picks
-      by hand and is kept; any other ?ab= is ignored. A browser driven by a program gets A unless it has asked for B
-      in that tab, so the project's own tools see A. With storage blocked the page still picks; the tab just
-      remembers nothing.
-
-      The intro (src/components/Pitch.astro) is version A's. It plays on the first view of A in a browser session,
-      at the top of the page, and ?intro plays it again; a program is not shown it unless it asks. Under B it
-      neither plays nor counts as seen, so a tab switched to A later still gets it.
-    */}
     <script is:inline>
       // Decide before first paint whether motion runs, so nothing flashes.
       // If the page script never arrives, fall back to the resting state.
@@ -142,21 +130,6 @@ const shownTrail = trail === false ? [] : (trail ?? (crumbs.length > 1 ? crumbs 
         if (d.getAttribute('data-page') === 'home') {
           // The homepage's header starts with no bar behind it. The script after the hero keeps this up to date.
           d.classList.add('bar-bare');
-          var get = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
-          var put = function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} };
-          // Version A or B of the homepage test (see the note above this script).
-          var m = /[?&]ab=([ab])(&|$)/.exec(location.search);
-          var ab = m ? m[1] : get('ks-ab');
-          if (ab !== 'a' && ab !== 'b') ab = (navigator.webdriver || Math.random() < 0.5) ? 'a' : 'b';
-          put('ks-ab', ab);
-          d.setAttribute('data-ab', ab);
-          // The intro is version A's.
-          if (ab === 'a') {
-            var asked = /[?&]intro\b/.test(location.search);
-            var seen = get('ks-intro') === '1';
-            put('ks-intro', '1');
-            if (asked || (!seen && !location.hash && !navigator.webdriver)) d.classList.add('pitch-on');
-          }
         }
         if (reduce) return;
         setTimeout(function () {

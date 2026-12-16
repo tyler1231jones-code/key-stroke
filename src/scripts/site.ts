@@ -70,8 +70,7 @@ export function initRolls(root: ParentNode = document): void {
  */
 export function initCtaBar(): void {
   const bar = document.querySelector<HTMLElement>('[data-cta-bar]');
-  // The first screen is the first section that is drawn. In the homepage test only one of the two heroes is:
-  // version A's (#hero) or version B's (#hero-b).
+  // The first screen is the first section that is drawn (on the homepage, its hero, #hero-b).
   const first = Array.from(document.querySelectorAll<HTMLElement>('main > section, main > article > section, #hero-b')).find(
     (el) => el.getClientRects().length > 0,
   );

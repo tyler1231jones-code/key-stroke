@@ -316,8 +316,8 @@ function drawn(id: string): HTMLElement | null {
 }
 
 /**
- * The hero on show. In the homepage test (docs/ab-homepage.md) only one of the two is drawn: version A's
- * keyboard (#hero), which has a wake of its own, or version B's (#hero-b), which has none.
+ * The hero on show: the homepage's glass hero (#hero-b), which has no wake of its own. The hero's own wake
+ * (#hero) belonged to the 3D keyboard hero, taken out on 16 December 2026; its code below is not reached.
  */
 const shownHero = () => drawn('hero') ?? drawn('hero-b');
 

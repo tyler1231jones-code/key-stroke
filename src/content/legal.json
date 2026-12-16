@@ -2,7 +2,7 @@
   "version": "1.4",
   "privacy": {
     "title": "Privacy Policy",
-    "version": "1.7",
+    "version": "1.8",
     "effective": "16 December 2026",
     "lede": "This policy explains what personal information Keystroke collects, why, where it goes, how long we keep it, how we protect it, and how to get it corrected or deleted. It covers our website (including the quiz, the enquiry forms and the client onboarding forms), our emails and calls, our social media accounts, and the work we do for clients.",
     "sections": [
@@ -40,7 +40,7 @@
                 ],
                 [
                   "Someone who sends us an enquiry form",
-                  "Your name and email address. Your phone number, business name and message, if you choose to give them. Which service you asked about and the page you sent the form from. If you send the form under a quiz result, what you typed in the quiz (or your nine answers in the classic quiz) and the result go with it. Which of our two homepage designs you were shown, if you saw the homepage, so we can compare them"
+                  "Your name and email address. Your phone number, business name and message, if you choose to give them. Which service you asked about and the page you sent the form from. If you send the form under a quiz result, what you typed in the quiz (or your nine answers in the classic quiz) and the result go with it"
                 ],
                 [
                   "Client using an onboarding form",
@@ -95,7 +95,7 @@
             "p": "If we collect your details from a public source, our first message tells you who we are, where we found your details, and how to stop hearing from us."
           },
           {
-            "p": "**Cookies and browser storage.** The site sets no cookies of its own. Google reCAPTCHA, which tells people from automated senders on the forms and the quiz, sets a cookie it needs to work on pages where a form or the quiz is used. Your browser keeps three small items until you close the tab: which of two homepage designs it was shown (we are comparing them, and each tab is given one at random), whether the homepage opening animation has played, and the quiz result it has just shown you, with what you typed to get it. \"Start again\" clears the quiz result and what you typed. An onboarding form keeps your unsent answers in your browser on that device, so you can come back to them; they are removed when you send the form or clear your browser data. None of these holds your name or contact details for us to read."
+            "p": "**Cookies and browser storage.** The site sets no cookies of its own. Google reCAPTCHA, which tells people from automated senders on the forms and the quiz, sets a cookie it needs to work on pages where a form or the quiz is used. Your browser keeps one small item until you close the tab: the quiz result it has just shown you, with what you typed to get it. \"Start again\" clears the quiz result and what you typed. An onboarding form keeps your unsent answers in your browser on that device, so you can come back to them; they are removed when you send the form or clear your browser data. None of these holds your name or contact details for us to read."
           }
         ]
       },

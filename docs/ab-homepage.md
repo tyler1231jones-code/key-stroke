@@ -1,4 +1,13 @@
-# Homepage A/B test: version B, the liquid glass hero
+# The homepage hero: liquid glass over keyboard footage (version B of the homepage test)
+
+**Status: the test is over. On 16 December 2026, the day it went live, Tyler and Kieran chose version B
+without waiting for a result, and it became the one homepage.** Version A (the intro, the 3D K keyboard
+and its scroll sequence), the random split (`html[data-ab]`, `sessionStorage` `ks-ab`, `?ab=`), the
+`homepage_version` field on the enquiry forms, `tools/ab-test.mjs`, `tools/hero-test.mjs` and
+`tools/intro-test.mjs` were taken out the same day. Privacy Policy v1.8 dropped the wording the test
+needed. Everything below "The footage" still describes the hero as it is; the sections before it are
+kept as the record of the test.
+
 
 Branch `homepage-ab`, merged into main and deployed on 16 December 2026, with the one-box quiz.
 Tyler's decisions (14 December 2026):
@@ -18,7 +27,7 @@ no pinned scroll sequence (the desktop page is about 3,850 px shorter), no XL co
 sell transformation" line. So a difference between A and B says which hero works better as a whole;
 it cannot say whether the glass, or the faster way in, made it.
 
-## The contract between the parts
+## The contract between the parts (while the test ran)
 
 - `<html data-ab="a">` or `<html data-ab="b">` is set on the homepage by the head script in
   `src/layouts/Base.astro`, before first paint. With no script it is absent, and the page is A.
@@ -37,7 +46,7 @@ it cannot say whether the glass, or the faster way in, made it.
   tablets), `/media/hero-b/keys-poster.webp` and `/media/hero-b/keys-poster.jpg` (first frame).
   See "The footage" below.
 
-## How to read the result
+## How to read the result (never used: the test ended the day it began)
 
 With a 50/50 random split the two versions get the same number of visitors on average, so the
 comparison is enquiries carrying `homepage_version=a` against those carrying `b` over the same weeks.
@@ -71,7 +80,12 @@ Not counted yet: how many visitors saw each version. Without it nobody can check
 even, or notice if one version is broken in some browser. Options are in the final report to Tyler;
 until one is chosen, a version that is silently failing would show only as fewer enquiries.
 
-## Privacy Policy wording (live in v1.7, 16 December 2026)
+## Privacy Policy wording
+
+v1.8, effective 16 December 2026, took the test's wording out again: the cookies and browser storage
+paragraph now names one item (the quiz result), and the enquiry row no longer mentions a homepage
+version. What v1.7 said while the test ran:
+
 
 The test stores which version a tab was shown (`ks-ab`), and the enquiry forms now send it. The
 Privacy Policy says so from v1.7, effective 16 December 2026, which went live with the test and
@@ -105,12 +119,12 @@ reveals is drawn from the same video in the shader, so there is no second file. 
 clip and the drafts are kept out of git in `renders/hero-b/`. Before going live, check that
 Higgsfield's terms allow commercial use of the output on Tyler's plan.
 
-## Version B: how it is built
+## How it is built
 
-Version B's hero is `<section id="hero-b">` in `src/pages/index.astro`, styled by
-`src/styles/home-b.css` (every class starts `hb-`). It holds the same copy as version A. Its headline
-is a `<p role="heading" aria-level="1">`, because the page may only have one `h1` and version A's is
-still in the page (hidden).
+The hero is `<section id="hero-b">` in `src/pages/index.astro`, styled by
+`src/styles/home-b.css` (every class starts `hb-`). It holds the same copy version A had. Its headline
+is the page's one `h1` (while the test ran it was a `<p role="heading" aria-level="1">`, because
+version A's `h1` was still in the page, hidden).
 
 - **Footage.** One clip: `public/media/hero-b/keys-1080.mp4` (desktop) and `keys-720.mp4` (phones
   and tablets), silent, looping, greyscale, with `keys-poster.webp` and `keys-poster.jpg`. Nothing
@@ -221,6 +235,6 @@ still in the page (hidden).
   follows it at 0.78 and 0.92, where the footage at rest follows itself at 1.00, so it is distorted
   rather than copied. It also checks Data Saver and a refused autoplay over the poster, the context
   loss (the video as it is shows the frame the canvas drew, 0.95), measures contrast from the pixels
-  while strokes cross the copy, checks each fallback, checks that version A asks for nothing from
-  version B, and saves screenshots in `shots/hero-b/`, with a close crop of the glass's edge
+  while strokes cross the copy, checks each fallback, checks that a plain visit (a program's as much
+  as a person's) gets the glass, one `h1` and nothing in session storage, and saves screenshots in `shots/hero-b/`, with a close crop of the glass's edge
   (`desktop-reveal-edge.png`, `phone-reveal-edge.png`).

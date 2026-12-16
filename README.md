@@ -1,7 +1,7 @@
 # KEYSTROKE website
 
-A short sales site with one scroll-driven hero, real-time 3D on two pages,
-four animated service demonstrations and one enquiry form. Built with Astro,
+A short sales site with a liquid glass hero over keyboard footage, real-time 3D
+on the audit page, four animated service demonstrations and one enquiry form. Built with Astro,
 three.js, GSAP and Lenis, deployed to Cloudflare Workers as static assets.
 
 The brief is `docs/build-brief.md`. `docs/revision-1.md` revised it, and
@@ -460,128 +460,57 @@ reduced motion a demonstration shows its finished state and nothing plays.
 
 ## The homepage hero
 
-Three things happen in the hero, in this order, and they are built to read as
-one piece: the intro, the cursor wake, and the scroll sequence. The header
-sits on the hero with no bar behind it.
+The hero is the keyboard footage under liquid glass (`#hero-b` in
+`src/pages/index.astro`, styled by `src/styles/home-b.css`, drawn by
+`src/glass/`). The footage plays clean; where the pointer moves (or a finger
+drags, on a phone) a trail of glass shows the same frame of the same keyboard
+corrupted in code. How it is built, the footage, its fallbacks and how it is
+served are in `docs/ab-homepage.md`.
+
+It was version B of a homepage test that went live on 16 December 2026. The
+owners chose it the same day and the test ended: version A (the 3D K keyboard,
+its intro and its scroll sequence) was taken out, with the random split and the
+`homepage_version` field on the forms. It is all in the git history before
+that change if it is ever wanted again.
+
+`node tools/hero-b-test.mjs` checks the hero in Edge at a desktop and a phone
+(the load-in, the trail, the pause button, contrast over the footage, each
+fallback, and the frame rate in a visible window) and writes pictures to
+`shots/hero-b/`.
 
 ### The header on the hero
 
-At the top of the homepage the header has no ground and no rule: the hero's
-ground carries on up behind it. The bar's ground and rule are a plate behind
-its contents (`.bar::before` in `base.css`), and `html.bar-bare` slides the
-plate away. The head script in `Base.astro` sets the class for the homepage
-before first paint, and a small inline script after the hero in `index.astro`
-keeps it up to date: bare while the hero's pin is still below the header,
-plated as soon as the hero starts to pass under it. That is the end of the
-scroll sequence on a desktop and the first scroll anywhere else. Without
-script every page has its bar.
+At the top of the homepage the header has no ground and no rule: the hero
+carries on up behind it. The bar's ground and rule are a plate behind its
+contents (`.bar::before` in `base.css`), and `html.bar-bare` slides the plate
+away. The head script in `Base.astro` sets the class for the homepage before
+first paint, and a small inline script after the hero in `index.astro` keeps
+it up to date: bare while the hero is still below the header, plated as soon
+as it starts to pass under it (the first scroll). Without script every page
+has its bar.
 
 On a phone or a tablet the header's button is a small key (36px, inside a
 48px tap area) so it has room above and below it in the bar. Narrower than
 480px it reads "Free consultation"; its name for a screen reader is the full
 label everywhere.
 
-`node tools/hero-test.mjs` checks the header and the hero at a desktop, two
-phones and a tablet both ways up, and writes pictures to `shots/hero/`.
-
-### The intro
-
-On the first visit to the homepage in a browser session, a pitch of about
-three and a half seconds plays over the page before the hero
-(`src/components/Pitch.astro`, styles in `home.css`). A keyboard types the
-four things we do, by itself, while a counter keeps the tally of keystrokes
-the visitor did not type. Then every key drops away but the K, and the K
-travels to its place in the hero, where the page's own key takes over and the
-headline rises in.
-
-- The words are the first word of each service's name in `services.json`, and
-  the counter's total is the number of letters in them. `npm run check` fails
-  if the two disagree. Nothing in it is a client figure.
-- It is plain HTML and CSS animations of transform and opacity, with every
-  delay worked out at build time, so it starts with the first paint, waits for
-  no script and keeps its timing while the page loads underneath. A small
-  inline script does skip, the K's journey and the hand-over.
-- "Skip intro", the Escape key, a click, or starting to scroll ends it at
-  once. If its script never runs it removes itself after a few seconds.
-- With reduced motion it is one still frame, held under two seconds.
-- The head script in `Base.astro` decides whether it plays: the first visit
-  in a session (`sessionStorage`), at the top of the page. Add `?intro` to
-  the address to see it again. A browser driven by a program is not shown it
-  unless the address asks, so the project's tools see the page itself.
-
-`node tools/intro-test.mjs` checks all of this at desktop and phone sizes and
-writes film strips to `shots/intro/`.
-
 ### The cursor wake
 
-The hero is a keyboard seen from overhead, and it carries on under the
-headline, in the dark. On a computer with a mouse, the pointer leaves a liquid
-trail that shows it: the keys the trail passes light up, then go dark again. A
-click sends one ring out, and so does the hero's greeting when the page
-arrives (the worn key presses itself and the ring goes out behind the
-headline, then fades and leaves the hero clean).
-
-There are two of it, each on its own ground, both drawn by the same two small
-shader passes in `src/wake/engine.ts`.
-
-The hero's is one canvas straight after the 3D stage (`.wake` in
-`base.css`), so it is above the hero's keys and below its copy. It draws
-exactly the keys the 3D field left out to keep the copy on empty ground (the
-scene publishes its layout on the bus as `bus.hero.grid`), on the same grid,
-and keeps off every key that is really there. As the scroll sequence drops
-the field's keys away this wake fades out with them, and the hero settles
-with nothing moving in it.
-
-The page's is a second canvas over the page and under the header
-(`.wake-page`), for everything below the hero and for the other pages. It is
-the same keyboard at under a third of the strength (`PAGE_GAIN` in the
-engine: turn that one number to make it fainter or stronger), a trail and no
-rings. It is not made until the pointer first moves somewhere it draws.
+On a computer with a mouse, the pointer leaves a faint liquid trail over the
+page that lights the keys of a keyboard drawn behind it, then lets them go
+dark again (`src/wake/engine.ts`, a canvas over the page and under the
+header, `.wake-page`). `PAGE_GAIN` in the engine sets its strength. It stays
+out of the homepage hero, which has its own glass trail.
 
 `src/scripts/wake.ts`, loaded on every page from `Base.astro`, fetches the
-engine: on the homepage once the page has loaded and gone quiet, elsewhere at
-the first mouse movement. Neither wake runs on a touch screen, with reduced
-motion, on a light page (added light would not show) or on an onboarding
-form; each hides and stops a few seconds after the mouse stops; and a
-computer that cannot keep its frame rate loses it for that page. The hero's
-own keys still answer the pointer (`src/three/scenes/hero.ts`): a key under
-the mouse goes down, and a click or a tap sends a ring through the field.
+engine at the first mouse movement. It does not run on a touch screen, with
+reduced motion, on a light page (added light would not show) or on an
+onboarding form; it hides and stops a few seconds after the mouse stops; and
+a computer that cannot keep its frame rate loses it for that page. The engine
+still holds the code for the old hero's own wake, which is no longer reached.
 
 `node tools/wake-test.mjs` checks all of this in a browser and writes pictures
 to `shots/wake/`.
-
-### The scroll sequence
-
-Scrolling pulls the camera straight back from the worn key to the whole field,
-the field is typed by nobody, its rows drop out, and the camera comes back in
-to the one key left. The beats are in `HERO` in `src/scripts/bus.ts`.
-
-It is for a desktop only: a window at least 960px wide and 700px tall, with a
-mouse (the media query in `home.css` that makes the hero five screens long
-and pins it). On a phone, a tablet and in a small window there is no sequence
-and no extra scrolling. The hero is the copy, the worn key close up with the
-keys around it fading into the ground at the edges of its band, and the
-closing line. `home.ts` and `src/three/scenes/hero.ts` both ask the same
-question (is the pin sticky?) so they cannot disagree.
-
-There the key is part of the page. The 3D canvas is normally fixed over the
-screen and redrawn as the page moves, which is always a frame behind a
-phone's scrolling and shows as a shake. So where there is no sequence the
-scene docks the canvas (`LiveScene.dock` in `src/three/stage.ts`): it is laid
-in the document over the key's band, the browser scrolls it with the page,
-and nothing is redrawn while it does. `home.css` gives the canvas
-`position: absolute` from the first paint and the stage moves it into place
-with `translate`, so docking it is not a layout shift (`npm run qa` measures
-that; it must stay at 0).
-
-The strip at the foot of the hero is how the sequence ends. Until there are
-client figures in the ledger, its counter shows how many of the field's keys
-are still up. The scene counts them as it draws (`bus.hero.onKeys`), so the
-figure is always what is on the screen, wherever the scroll is stopped, and it
-runs down to nothing as the rows go. Beside it is the line the sequence has
-been making: "We don't sell transformation. We sell a smaller number than the
-one you've got." When the ledger has real rows the client counter takes the
-strip back, as before.
 
 ## Phones
 
@@ -1044,8 +973,9 @@ src/
   components/   form, questions, counter, cards, report, artefact, logotype, demos/
   pages/        the pages, plus sitemap.xml and robots.txt
   styles/       tokens.css (from the design system), motion.css, base, parts, home, pages, demos
-  scripts/      hero choreography, forms, demonstrations, reveals and rolling figures, quiz
-  three/        stage.ts (scene manager), still.ts, objects/, scenes/ (hero, audit)
+  scripts/      forms, demonstrations, reveals and rolling figures, quiz, the cursor wake
+  glass/        the homepage hero's liquid glass (shaders, footage, fallbacks)
+  three/        stage.ts (scene manager), still.ts, objects/, scenes/ (audit)
 tools/          check, predeploy, qa, forms, the three audits, lighthouse, og, tour, shots, stills, ledger
 public/         favicon, og/, stills/, _headers, _redirects
 ```
@@ -1053,12 +983,11 @@ public/         favicon, og/, stills/, _headers, _redirects
 - **First paint does not wait for 3D.** HTML, CSS and fonts come first.
   three.js is a separate chunk. On a desktop it loads when the browser is
   idle. On a phone it loads at the first touch or scroll, or after 3.5
-  seconds, whichever is first. Until the canvas is ready the hero shows a
-  token-drawn SVG key in the same place.
-- **One large set piece.** The homepage hero is driven by scroll: cameras and
-  objects follow it directly, and mechanisms (a digit rolling, a key being
-  struck) fire at a scroll position and undo on the way back up. The audit
-  page has one smaller scroll moment in its hero.
+  seconds, whichever is first. The homepage hero's glass is its own chunk too,
+  loaded after first paint over a poster frame.
+- **One set piece.** The homepage hero is the keyboard footage under liquid
+  glass (see "The homepage hero"). The audit page has one smaller scroll
+  moment in its 3D hero.
 - **One motion system.** `src/styles/motion.css` holds the three durations,
   the two easings and the standard arrivals. Everything below a page's first
   screen uses it: blocks rise in once as they are reached and figures roll

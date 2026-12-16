@@ -284,8 +284,8 @@ async function quizResult(request: Request, env: Env): Promise<Response> {
 /* ---------- Video: byte ranges ---------- */
 // Workers static assets ignore a Range header and always answer 200 with the whole file (cloudflare/workers-sdk
 // issue 8967, closed as not planned in November 2026). Safari, on iPhones, iPads and Macs, will not play a video
-// served that way: it first asks for bytes 0-1 and needs a 206 with those two bytes. Version B of the homepage
-// (docs/ab-homepage.md) plays a video, so /media/* runs through here first and a Range request is answered with
+// served that way: it first asks for bytes 0-1 and needs a 206 with those two bytes. The homepage hero plays a
+// video, so /media/* runs through here first and a Range request is answered with
 // the part it asked for. One range only; a request for several gets the whole file, which HTTP allows.
 const RANGE = /^bytes=(\d*)-(\d*)$/;
 

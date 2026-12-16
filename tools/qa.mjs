@@ -185,7 +185,7 @@ for (const route of ['/', '/audit', '/contact', '/savers', '/quiz', '/quiz/class
 {
   const context = await browser.newContext({ viewport: sizes.desktop });
   const page = await context.newPage();
-  await page.goto(url + '/?debug', { waitUntil: 'networkidle' });
+  await page.goto(url + '/audit?debug', { waitUntil: 'networkidle' }); // the homepage has no 3D scene
   await page.waitForTimeout(1500);
   const read = () => page.evaluate(() => (window.__stage ? { ...window.__stage.renderer.info.memory, programs: window.__stage.renderer.info.programs?.length ?? 0 } : null));
   const sweep = async () => {

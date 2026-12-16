@@ -1,4 +1,4 @@
-// The shaders of version B's hero (src/glass/hero.ts draws with them).
+// The shaders of the homepage hero (src/glass/hero.ts draws with them).
 //
 // Every pass draws one triangle over its target and works in the canvas's own
 // CSS pixels, y down, so the trail, the copy's box and the pointer share one

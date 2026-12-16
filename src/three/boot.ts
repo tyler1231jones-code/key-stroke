@@ -4,15 +4,11 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createStage, type SceneFactory } from './stage';
 import { bootStill, type StillDef } from './still';
-import { fontFamily, tokens } from './tokens';
-import { prepareKeyFace } from './textures';
-import { WORN_K } from './objects/keycap';
-import { heroScene } from './scenes/hero';
+import { fontFamily } from './tokens';
 import { auditScene } from './scenes/audit';
 import { bus } from '../scripts/bus';
 
 const SCENES: Record<string, { factory: SceneFactory; still?: boolean }> = {
-  hero: { factory: heroScene },
   audit: { factory: auditScene },
 };
 
@@ -34,20 +30,12 @@ export async function bootStage(): Promise<void> {
   ]).catch(() => {});
 
   const defs: StillDef[] = [];
-  // Version B of the homepage (docs/ab-homepage.md) has a hero of its own (src/glass/): the 3D hero is hidden
-  // and is neither drawn nor prepared.
-  const heroB = document.documentElement.dataset.ab === 'b';
   document.querySelectorAll<HTMLElement>('[data-scene]').forEach((el) => {
     const key = el.dataset.scene ?? '';
-    if (heroB && key === 'hero') return;
     const def = SCENES[key];
     if (def) defs.push({ el, factory: def.factory, still: def.still });
   });
   if (!defs.length) return;
-
-  // The hero key's worn face is the heaviest thing to draw. It is drawn here,
-  // a few rows at a turn, before the stage exists, so nothing waits on it.
-  if (defs.some((d) => d.el.dataset.scene === 'hero')) await prepareKeyFace(tokens(), 'K', phone ? 512 : 1024, WORN_K);
 
   const forceStill = new URLSearchParams(location.search).has('still');
   if (reduced || forceStill) {

@@ -1,7 +1,7 @@
 // node tools/hero-b-test.mjs            run after `npm run build`
 // node tools/hero-b-test.mjs --no-fps   skip the frame-rate run (it opens a visible Edge window)
 //
-// Version B of the homepage hero (docs/ab-homepage.md). First the files: public/media/hero-b/ holds the two videos
+// The homepage hero (version B of the homepage test until 16 Dec 2026, docs/ab-homepage.md). First the files: public/media/hero-b/ holds the two videos
 // and the poster, and nothing else (the reveal is drawn from the same video, not from a second file). Then in
 // Microsoft Edge, at 1440x900 and on a phone (390x844, touch):
 //   - the load-in: the copy arriving (0.2 and 0.8 seconds after the first paint), the demonstration stroke
@@ -33,7 +33,7 @@
 //   - reduced motion: no video, no trail, one still frame, no button; no WebGL2: the footage and a CSS shade, with
 //     the button; a lost WebGL context, where the video as it is shows the same frame the canvas did, then
 //     restored
-//   - version A (nothing forced): no request for anything in /media/hero-b/ or for the glass's chunk
+//   - a plain visit, by a program as much as a person: the glass hero is the one hero, and its chunk and footage load
 //   - no console errors in any of these
 //   - frame rate in a visible Edge window with the GPU, at 1440x900: 60 a second while a trail is drawn for 5
 //     seconds (the display may run faster), and only the footage's frames at rest
@@ -72,16 +72,6 @@ const VIDEO = { desktop: 'keys-1080.mp4', phone: 'keys-720.mp4' };
 const MEDIA_FILES = ['keys-1080.mp4', 'keys-720.mp4', 'keys-poster.jpg', 'keys-poster.webp'];
 const media = join(root, 'public', 'media', 'hero-b');
 
-// Asks for version B in every page of the context, in case the head script's pick is ever skipped.
-const FORCE_B = () => {
-  const set = () => {
-    const d = document.documentElement;
-    if (!d) return false;
-    d.dataset.ab = 'b';
-    return true;
-  };
-  if (!set()) new MutationObserver((_, o) => { if (set()) o.disconnect(); }).observe(document, { childList: true });
-};
 const NO_WEBGL = () => {
   const get = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
@@ -253,13 +243,13 @@ async function layoutCheck(page, label) {
     return {
       sideways: document.documentElement.scrollWidth - innerWidth,
       heroVisible: getComputedStyle(document.getElementById('hero-b')).display !== 'none',
-      aHidden: getComputedStyle(document.getElementById('hero')).display === 'none',
+      oldHero: Boolean(document.getElementById('hero')),
       copyTop: copy.top, copyBottom: copy.bottom, copyLeft: copy.left, copyRight: copy.right,
       heroBottom: hero.bottom, heroHeight: hero.height, barBottom: bar.bottom,
       keysBottom: Math.max(...keys.map((k) => k.bottom)), vh: innerHeight, vw: innerWidth,
     };
   });
-  if (!r.heroVisible || !r.aHidden) bad(`${label}: B's hero is not shown in place of A's`);
+  if (!r.heroVisible || r.oldHero) bad(`${label}: the glass hero is not the one shown`);
   if (r.sideways > 0) bad(`${label}: the page scrolls sideways by ${r.sideways}px`);
   if (r.copyTop < r.barBottom) bad(`${label}: the copy runs under the header`);
   if (r.copyBottom > r.heroBottom + 0.5) bad(`${label}: the copy overflows the hero`);
@@ -362,7 +352,7 @@ await mkdir(out, { recursive: true });
 const { server, url } = await serve();
 const browser = await chromium.launch({ channel: 'msedge' });
 
-// The glass's chunk, by its content, so version A can be checked for never asking for it.
+// The glass's chunk, by its content, so a plain visit can be checked for asking for it.
 const astroDir = join(root, 'dist', '_astro');
 let glassChunk = null;
 for (const f of await readdir(astroDir)) {
@@ -373,14 +363,13 @@ if (!glassChunk) bad('the glass chunk was not found in dist/_astro');
 
 /* ---------- B: load-in, rest, strokes, keystrokes, the button, contrast ---------- */
 for (const [size, opts] of Object.entries(SIZES)) {
-  note(`\n[${size}] version B`);
+  note(`\n[${size}] the hero`);
   const context = await browser.newContext({ ...opts, reducedMotion: 'no-preference' });
-  await context.addInitScript(FORCE_B);
   const page = await context.newPage();
   const done = watch(page, `${size} B`);
   const requests = [];
   page.on('request', (r) => requests.push(r.url()));
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'commit' });
+  await page.goto(`${url}/`, { waitUntil: 'commit' });
   const vw = opts.viewport.width;
   const vh = opts.viewport.height;
 
@@ -611,12 +600,11 @@ for (const [size, opts] of Object.entries(SIZES)) {
 
 /* ---------- The demonstration and a pointer that has not moved ---------- */
 for (const [label, extra] of [['a pointermove that has not moved', 0], ['a pointer that really moves', 40]]) {
-  note(`\n[desktop] version B, ${label} before the demonstration`);
+  note(`\n[desktop] ${label} before the demonstration`);
   const context = await browser.newContext({ ...SIZES.desktop });
-  await context.addInitScript(FORCE_B);
   const page = await context.newPage();
   const done = watch(page, `desktop B ${label}`);
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'commit' });
+  await page.goto(`${url}/`, { waitUntil: 'commit' });
   // The glass is listening by about 0.2 s; Edge's own pointermove under a resting cursor comes about then.
   await page.waitForFunction(() => Boolean(window.__hb), null, { polling: 10, timeout: 10000 });
   await page.mouse.move(1100, 500);
@@ -637,12 +625,11 @@ for (const [label, extra] of [['a pointermove that has not moved', 0], ['a point
 
 /* ---------- The reveal: the footage's own frame, distorted ---------- */
 for (const [size, opts] of Object.entries(SIZES)) {
-  note(`\n[${size}] version B, the reveal: the frame on screen, under the glass, distorted`);
+  note(`\n[${size}] the reveal: the frame on screen, under the glass, distorted`);
   const context = await browser.newContext({ ...opts });
-  await context.addInitScript(FORCE_B);
   const page = await context.newPage();
   const done = watch(page, `${size} B reveal`);
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'commit' });
+  await page.goto(`${url}/`, { waitUntil: 'commit' });
   await untilPaint(page, 5600);
   // The footage held on one frame, so the same place can be shot at rest, under the glass and at rest again.
   await page.evaluate(() => document.querySelector('.hb-pause').click());
@@ -720,13 +707,12 @@ for (const [size, opts] of Object.entries(SIZES)) {
 
 /* ---------- A phone: the button pauses the strokes that draw themselves, and there are three at most ---------- */
 {
-  note('\n[phone] version B, strokes that draw themselves, paused and counted (the wait shortened to 0.6 s)');
+  note('\n[phone] strokes that draw themselves, paused and counted (the wait shortened to 0.6 s)');
   const context = await browser.newContext({ ...SIZES.phone });
-  await context.addInitScript(FORCE_B);
   await context.addInitScript(() => { window.__hbIdle = 600; });
   const page = await context.newPage();
   const done = watch(page, 'phone B idle strokes');
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'commit' });
+  await page.goto(`${url}/`, { waitUntil: 'commit' });
   await page.waitForFunction(() => window.__hb?.state().ghost === 'idle', null, { polling: 30, timeout: 15000 }).catch(() => {});
   const first = await hb(page);
   if (first.ghost !== 'idle') bad('phone: no stroke drew itself (shortened wait)');
@@ -755,15 +741,14 @@ for (const [size, opts] of Object.entries(SIZES)) {
 
 /* ---------- Data Saver, and a refused autoplay ---------- */
 for (const [size, opts] of Object.entries(SIZES)) {
-  note(`\n[${size}] version B, Data Saver on`);
+  note(`\n[${size}] Data Saver on`);
   const context = await browser.newContext({ ...opts });
-  await context.addInitScript(FORCE_B);
   await context.addInitScript(SAVE_DATA);
   const page = await context.newPage();
   const done = watch(page, `${size} B Data Saver`);
   const requests = [];
   page.on('request', (r) => requests.push(r.url()));
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/`, { waitUntil: 'networkidle' });
   await untilPaint(page, 5600);
   const s = await hb(page);
   if (size === 'desktop') await mouseStroke(page, (t) => [900 + 400 * t, 300 + 250 * t]);
@@ -784,13 +769,12 @@ for (const [size, opts] of Object.entries(SIZES)) {
   await context.close();
 }
 for (const [size, opts] of Object.entries(SIZES)) {
-  note(`\n[${size}] version B, autoplay refused`);
+  note(`\n[${size}] autoplay refused`);
   const context = await browser.newContext({ ...opts });
-  await context.addInitScript(FORCE_B);
   await context.addInitScript(REFUSE_PLAY);
   const page = await context.newPage();
   const done = watch(page, `${size} B autoplay refused`);
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/`, { waitUntil: 'networkidle' });
   await untilPaint(page, 3000);
   const before = await page.evaluate(() => ({ marked: document.querySelector('.hb-video').classList.contains('is-playing'), ...window.__hb.state() }));
   const free = before.free;
@@ -812,14 +796,13 @@ for (const [size, opts] of Object.entries(SIZES)) {
 
 /* ---------- Reduced motion ---------- */
 for (const [size, opts] of Object.entries(SIZES)) {
-  note(`\n[${size}] version B, reduced motion`);
+  note(`\n[${size}] reduced motion`);
   const context = await browser.newContext({ ...opts, reducedMotion: 'reduce' });
-  await context.addInitScript(FORCE_B);
   const page = await context.newPage();
   const done = watch(page, `${size} B reduced`);
   const requests = [];
   page.on('request', (r) => requests.push(r.url()));
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(2600);
   if (size === 'desktop') await mouseStroke(page, (t) => [900 + 400 * t, 300 + 200 * t]);
   await page.screenshot({ path: join(out, `${size}-reduced.png`) });
@@ -852,13 +835,12 @@ for (const [size, opts] of Object.entries(SIZES)) {
 
 /* ---------- No WebGL, and a lost context ---------- */
 for (const [size, opts] of Object.entries(SIZES)) {
-  note(`\n[${size}] version B, no WebGL`);
+  note(`\n[${size}] no WebGL`);
   const context = await browser.newContext({ ...opts });
-  await context.addInitScript(FORCE_B);
   await context.addInitScript(NO_WEBGL);
   const page = await context.newPage();
   const done = watch(page, `${size} B no WebGL`);
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(2500);
   await page.screenshot({ path: join(out, `${size}-no-webgl.png`) });
   const r = await page.evaluate(() => ({
@@ -884,12 +866,11 @@ for (const [size, opts] of Object.entries(SIZES)) {
   await context.close();
 }
 {
-  note('\n[desktop] version B, WebGL context lost and restored');
+  note('\n[desktop] WebGL context lost and restored');
   const context = await browser.newContext({ ...SIZES.desktop });
-  await context.addInitScript(FORCE_B);
   const page = await context.newPage();
   const done = watch(page, 'desktop B context loss');
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(2000);
   // The footage held on one frame and shot through the canvas, then the context lost: the video as it is shows the
   // same frame in the same place.
@@ -927,28 +908,29 @@ for (const [size, opts] of Object.entries(SIZES)) {
   await context.close();
 }
 
-/* ---------- A: nothing of B is fetched ---------- */
+/* ---------- A plain visit: the glass hero is the homepage ---------- */
 for (const [size, opts] of Object.entries(SIZES)) {
-  note(`\n[${size}] version A`);
+  note(`\n[${size}] a plain visit`);
   const context = await browser.newContext({ ...opts });
   const page = await context.newPage();
-  const done = watch(page, `${size} A`);
+  const done = watch(page, `${size} plain`);
   const requests = [];
   page.on('request', (r) => requests.push(r.url()));
   await page.goto(`${url}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
-  await page.mouse.move(400, 400);
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: join(out, `${size}-version-a.png`) });
-  const leaks = requests.filter((u) => u.includes('/media/hero-b/') || (glassChunk && u.includes(glassChunk)));
   const shown = await page.evaluate(() => ({
-    ab: document.documentElement.dataset.ab ?? null,
-    a: getComputedStyle(document.getElementById('hero')).display,
+    old: Boolean(document.getElementById('hero')),
     b: getComputedStyle(document.getElementById('hero-b')).display,
+    h1: [...document.querySelectorAll('h1')].map((h) => h.id),
+    stored: Object.keys(sessionStorage),
   }));
-  note(`  data-ab: ${shown.ab}, #hero display: ${shown.a}, #hero-b display: ${shown.b}; ${requests.length} requests, ${leaks.length} of them for version B`);
-  if (leaks.length) bad(`${size} A: requested ${leaks.join(', ')}`);
-  if (shown.a === 'none' || shown.b !== 'none') bad(`${size} A: the wrong hero is shown`);
+  const chunk = Boolean(glassChunk && requests.some((u) => u.includes(glassChunk)));
+  const video = requests.some((u) => u.includes(`/media/hero-b/${VIDEO[size]}`));
+  note(`  #hero-b display: ${shown.b}, old hero: ${shown.old}, h1: ${shown.h1.join(', ')}, glass chunk: ${chunk}, video: ${video}, session storage: [${shown.stored.join(', ')}]`);
+  if (shown.old || shown.b === 'none') bad(`${size}: the glass hero is not the one shown`);
+  if (shown.h1.length !== 1 || shown.h1[0] !== 'hb-h') bad(`${size}: the page's one h1 should be the hero's headline`);
+  if (!chunk || !video) bad(`${size}: the glass chunk or the footage was not fetched`);
+  if (shown.stored.length) bad(`${size}: the homepage kept something in session storage`);
   done();
   await context.close();
 }
@@ -959,10 +941,9 @@ if (!args.includes('--no-fps')) {
   note('\n[desktop] frame rate, Edge with the GPU (a window opens for about 15 seconds)');
   const headed = await chromium.launch({ channel: 'msedge', headless: false, args: ['--window-size=1460,1000', '--ignore-gpu-blocklist'] });
   const context = await headed.newContext({ ...SIZES.desktop });
-  await context.addInitScript(FORCE_B);
   const page = await context.newPage();
   const done = watch(page, 'desktop B headed');
-  await page.goto(`${url}/?ab=b`, { waitUntil: 'networkidle' });
+  await page.goto(`${url}/`, { waitUntil: 'networkidle' });
   await untilPaint(page, 5600);
   const gpu = await page.evaluate(() => {
     const g = document.createElement('canvas').getContext('webgl2');

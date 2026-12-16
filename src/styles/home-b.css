@@ -1,18 +1,11 @@
-/* Version B of the homepage hero, for the A/B test (docs/ab-homepage.md): the keyboard footage, clean, with a
-   liquid glass trail that follows the pointer, drawn by src/glass/. html[data-ab="b"] is set before first paint
-   by the head script; without it the page is version A, exactly as it was, and nothing in this section is shown
-   or fetched.
+/* The homepage hero: the keyboard footage, clean, with a liquid glass trail that follows the pointer, drawn by
+   src/glass/. (It was version B of a homepage test until 16 December 2026; see docs/ab-homepage.md.)
 
    The hero is one screen high and is not pinned. Its canvas runs on up behind the header, which has no bar
    while it sits on the hero. */
 
-/* ============ Which hero ============ */
-#hero-b { display: none; }
-html[data-ab="b"] #hero { display: none; }
-/* Version B has no intro. The head script does not start it under B; this keeps it out of sight if it does. */
-html[data-ab="b"] .pitch { display: none; }
-
-html[data-ab="b"] #hero-b {
+/* ============ The hero ============ */
+#hero-b {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* Phones and tablets: the footage above, the copy at the foot of the screen. */
@@ -37,16 +30,16 @@ html[data-ab="b"] #hero-b {
 .hb-keys { margin-top: var(--space-8); }
 .hb-keys > span { display: flex; }
 
-/* A wide screen: the copy on the left, in the page's own column, as in version A; the keyboard to its right. */
+/* A wide screen: the copy on the left, in the page's own column; the keyboard to its right. */
 @media (min-width: 960px) {
-  html[data-ab="b"] #hero-b {
+  #hero-b {
     grid-template-rows: minmax(0, 1fr);
     padding: var(--space-12) max(var(--margin), calc((100vw - var(--wide)) / 2 + var(--margin)));
   }
   .hb-copy { grid-row: 1; align-self: center; justify-self: start; max-width: 600px; }
 }
 @media (min-width: 960px) and (max-height: 859px) {
-  html[data-ab="b"] #hero-b { padding-block: var(--space-8); }
+  #hero-b { padding-block: var(--space-8); }
   .hb .hb-h { font-size: 64px; line-height: 60px; letter-spacing: -0.005em; }
   .hb-lede { margin-top: var(--space-4); }
   .hb-keys { margin-top: var(--space-6); }
@@ -73,11 +66,12 @@ html[data-ab="b"] #hero-b {
 /* The headline rises into place a line at a time, then the sentence, then the two buttons. Each line is clipped
    at its own foot only while it arrives. Once they are in, the glass shows itself with one short stroke
    (src/glass/hero.ts, on the same clock: the first paint). */
+@keyframes ks-line { from { transform: translateY(112%); } }
 @keyframes hb-clip { from, to { clip-path: inset(-0.2em -0.1em 0 -0.1em); } }
-html[data-ab="b"].motion .hb-line { animation: hb-clip 1.2s linear; }
-html[data-ab="b"].motion .hb-line > span { animation: ks-line 0.55s var(--ease-out) both; animation-delay: calc(0.3s + var(--i) * 0.1s); }
-html[data-ab="b"].motion .hb-lede { animation: ks-rise var(--dur-2) var(--ease-out) 0.62s both; }
-html[data-ab="b"].motion .hb-keys > span { animation: ks-rise var(--dur-2) var(--ease-out) both; animation-delay: calc(0.78s + var(--i) * 0.08s); }
+.motion .hb-line { animation: hb-clip 1.2s linear; }
+.motion .hb-line > span { animation: ks-line 0.55s var(--ease-out) both; animation-delay: calc(0.3s + var(--i) * 0.1s); }
+.motion .hb-lede { animation: ks-rise var(--dur-2) var(--ease-out) 0.62s both; }
+.motion .hb-keys > span { animation: ks-rise var(--dur-2) var(--ease-out) both; animation-delay: calc(0.78s + var(--i) * 0.08s); }
 @media (prefers-reduced-motion: reduce) {
   .hb-canvas { transition: none; }
 }
@@ -85,7 +79,7 @@ html[data-ab="b"].motion .hb-keys > span { animation: ks-rise var(--dur-2) var(-
 /* ============ Without WebGL ============ */
 /* No WebGL2, a lost context, or the glass's chunk did not arrive: the poster (and the footage, where motion is
    allowed) as it is, with a soft shade behind the copy and under the header, in place of the canvas's. */
-html[data-ab="b"] .hb-flat .hb-ground { background-image: url("/media/hero-b/keys-poster.webp"); filter: brightness(0.86); }
+.hb-flat .hb-ground { background-image: url("/media/hero-b/keys-poster.webp"); filter: brightness(0.86); }
 .hb-flat .hb-video.is-playing { opacity: 1; filter: brightness(0.86); }
 .hb-flat .hb-canvas { display: none; }
 .hb-flat::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar-h) * -1); height: calc(var(--bar-h) * 2.4); z-index: -1; pointer-events: none; background: linear-gradient(var(--base-900) 40%, transparent); }

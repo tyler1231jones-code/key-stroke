@@ -1,4 +1,4 @@
-// The footage for version B of the homepage hero (docs/ab-homepage.md).
+// The footage for the homepage hero (docs/ab-homepage.md has its history).
 //
 //   node tools/hero-b-encode.mjs <clip>          encode a clip into the four files
 //   node tools/hero-b-encode.mjs --placeholder   make a grey stand-in clip first, then encode it

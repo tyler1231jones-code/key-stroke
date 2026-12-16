@@ -90,7 +90,7 @@ function mark(t, ink) {
   </svg>`;
 }
 
-// The drawn keycap, as src/components/KeySvg.astro draws it, unworn.
+// The drawn keycap, unworn (as the homepage's old drawn key was).
 function key(t, legend) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200">
     <rect x="6" y="6" width="188" height="188" rx="6" fill="${t.rule}"/>

@@ -85,19 +85,6 @@ function validate(form: HTMLFormElement): Field | null {
   return first;
 }
 
-/**
- * Which homepage this tab was shown, for the homepage test (docs/ab-homepage.md): "a" or "b", as the head script in
- * Base.astro kept it, or "none" when the tab never saw the homepage (or its storage is blocked).
- */
-function homepageVersion(): 'a' | 'b' | 'none' {
-  try {
-    const v = sessionStorage.getItem('ks-ab');
-    return v === 'a' || v === 'b' ? v : 'none';
-  } catch {
-    return 'none';
-  }
-}
-
 /* ---------- One form ---------- */
 function wire(form: HTMLFormElement): void {
   const wrap = form.closest<HTMLElement>('[data-form-wrap]');
@@ -149,8 +136,6 @@ function wire(form: HTMLFormElement): void {
       invalid.focus();
       return;
     }
-    const version = form.querySelector<HTMLInputElement>('input[name="homepage_version"]');
-    if (version) version.value = homepageVersion();
     const data = new FormData(form);
     // A filled honeypot is a bot. Say thank you and send nothing.
     if (data.get('_gotcha')) {

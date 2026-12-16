@@ -1,9 +1,8 @@
-// Version B of the homepage hero (docs/ab-homepage.md): the keyboard footage,
+// The homepage hero (docs/ab-homepage.md has its history): the keyboard footage,
 // clean, and a liquid glass trail wherever the pointer goes that reveals a
 // duplicate of the same footage behind it, corrupted: the same frame, the
 // same keys in the same places, glitched. Loaded as its own chunk by
-// src/glass/boot.ts, after first paint, and only when the page is showing
-// version B.
+// src/glass/boot.ts, after first paint.
 //
 // There is one video. The duplicate is its current frame read a second time
 // by the shader, at the same place, and distorted on the way, so it can never
